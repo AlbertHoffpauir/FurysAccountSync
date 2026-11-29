@@ -108,4 +108,7 @@ All free on ESOUI and in Minion.
 
 ## Credits
 
-By Furyous. Thanks to the authors of Synced Account Settings and Wizard's Wardrobe, whose addons showed which game functions do the job.
+By Furyous.
+
+- Account Sync is built from the idea of **Synced Account Settings** by Jodynn, kept alive by Masteroshi430. The code is my own; thank you for the idea.
+- **Wizard's Wardrobe** by STUDLETON, ownedbynico and JN_Slevin showed which game functions do the job.

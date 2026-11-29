@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.2
+- **Thanks:** the Start here page, this README and the ESOUI page now credit the addons this one's ideas came from: Synced Account Settings by Jodynn (kept alive by Masteroshi430) and Wizard's Wardrobe by STUDLETON, ownedbynico and JN_Slevin. Nothing else changed.
+
 ## 0.7.1
 - **Fury's Command Center tiles** (optional): with the Command Center installed, this addon can show your accounts that haven't copied the main's latest snapshot (on from the start), and when the last snapshot and copy were (starts turned off).
 - **Fury's Command Center isn't installed?** A small panel beside this addon's window says what it is and how to get it: in Minion, search for Fury's Command Center, or open its ESOUI page or copy the link. It shows only while the window is open and never pops up by itself. "Don't show again" hides it in every Fury addon.

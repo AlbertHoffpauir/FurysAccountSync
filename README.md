@@ -8,7 +8,7 @@ An Elder Scrolls Online addon for people who play more than one account on the s
 
 ## Downloads
 
-- **The addon:** get it from [ESOUI](https://www.esoui.com/downloads/info5106-FurysAccountSync.html) or Minion. The same files are in [`FurysAccountSync/`](FurysAccountSync/) here, and as [FurysAccountSync-0.7.1.zip](https://github.com/AlbertHoffpauir/FurysAccountSync/raw/main/downloads/FurysAccountSync-0.7.1.zip). It needs LibAddonMenu-2.0, free on ESOUI and in Minion. [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) is optional (tiles and a card).
+- **The addon:** get it from [ESOUI](https://www.esoui.com/downloads/info5106-FurysAccountSync.html) or Minion. The same files are in [`FurysAccountSync/`](FurysAccountSync/) here, and as [FurysAccountSync-0.7.2.zip](https://github.com/AlbertHoffpauir/FurysAccountSync/raw/main/downloads/FurysAccountSync-0.7.2.zip). It needs LibAddonMenu-2.0, free on ESOUI and in Minion. [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) is optional (tiles and a card).
 - **Windows tool** (optional): copies addon settings and the base game's window positions with the game closed, for every addon in the folder, with a full backup first. Copying addon settings can break an addon, so only a small set of well-known addons is ticked to begin with. **[Download FurysAccountSync-WindowsTool-0.2.2.zip](https://github.com/AlbertHoffpauir/FurysAccountSync/raw/main/downloads/FurysAccountSync-WindowsTool-0.2.2.zip)**, unzip it anywhere and double-click `Fury's Account Sync.cmd`.
 
 The tool is made of plain-text scripts (batch and PowerShell) you can open in Notepad. It only reads and writes the addon saved data files in `Documents\Elder Scrolls Online\live\SavedVariables`, keeps its backups and choices next to that folder, and never connects to the internet. It is a separate download because ESOUI addon zips may only hold addon files.
@@ -46,5 +46,7 @@ All free on ESOUI and in Minion.
 
 - Settings page uses **LibAddonMenu-2.0** by Seerah and sirinsidiator.
 - Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.
+- Account Sync is built from the idea of **Synced Account Settings** by Jodynn, kept alive by Masteroshi430. The code is my own; thank you for the idea.
+- **Wizard's Wardrobe** by STUDLETON, ownedbynico and JN_Slevin showed which game functions do the job.
 
 License: free to use and share for noncommercial purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE). Selling it, or any other commercial use, needs a separate license from me: open an issue here on GitHub or send me a private message on ESOUI.
