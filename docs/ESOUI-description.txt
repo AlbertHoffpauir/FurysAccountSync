@@ -70,7 +70,7 @@ Graphics and sound aren't copied because every account on the same PC already sh
 [*][B]HarvestMap[/B] is copied too: which pins show on the map, compass and in the world, the filters, pin sizes and colors. It needs "account-wide settings" turned on in HarvestMap on the main. Its gathered pin locations are not touched.
 [*][B]Data addons are never touched:[/B] Character Knowledge, Inventory Insight, CraftStore, LibHistoire, Awesome Guild Store, Leo's Altholic, Furniture Catalogue, FCO ItemSaver, fight logs and the like.
 [*]An addon that isn't on the list is left alone, and the list of changes names the running ones. Ask in the comments and I'll add yours to the list.
-[*][B]Add one yourself:[/B] under "Addons that aren't on the list" in the settings, type the addon's saved-data name. Everything it keeps for the whole account is then copied, data included, so only add addons that hold settings. Starts empty.
+[*][B]Add one yourself:[/B] in Account Sync settings > Addons that aren't on the list, type the addon's saved-data name. Everything it keeps for the whole account is then copied, data included, so only add addons that hold settings. Starts empty.
 [*]The main's addon settings are read from its saved data, which the game writes when the main logs out or reloads the UI.
 [*][B]Undo addon copies[/B] in the settings, or [FONT="Courier New"][B]/fas undo[/B][/FONT], puts back the addon settings the account had before it first copied. They are kept for a month.
 [*][B]Undo one addon[/B] in the settings, or [FONT="Courier New"][B]/fas undo NAME[/B][/FONT], puts back just that addon's own settings and unticks it. Every other addon stays copied.
@@ -129,7 +129,7 @@ A small Windows tool copies addon settings with the game closed. Use it for addo
 Yes. The accounts find each other through this addon's saved file, which every account on one PC shares.
 
 [B]Can I change the main account later?[/B]
-Yes. Log in on the new one and press Make this account the main in the settings. A pop-up asks first. The old main's snapshot is removed, so take a new one there.
+Yes. Log in on the new one and press Make this account the main in Account Sync settings > Main account. A pop-up asks first. The old main's snapshot is removed, so take a new one there.
 
 [B]An alt changed something by itself. Does it get overwritten?[/B]
 Only when the main has a newer snapshot and copying is turned on for that account. Set At login to "Ask me" to see the list first, or "Off" to keep an account as it is.
