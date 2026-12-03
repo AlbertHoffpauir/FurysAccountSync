@@ -3,7 +3,8 @@
 # on this PC. Run it with the game closed. It backs up first, shows what will change, and can undo.
 #
 # It only reads and writes files in Documents\Elder Scrolls Online\live\SavedVariables, plus its own
-# backups and choices next to that folder. It never connects to the internet.
+# backups and choices next to that folder, plus its helper code built once into
+# %LOCALAPPDATA%\FurysAccountSync (0.2.9). It never connects to the internet.
 #
 #   -Live <folder>      use another "live" folder (for example a copy, to try it out)
 #   -SelfTest <folder>  for troubleshooting: opens the window, runs a preview for the first other
@@ -15,7 +16,7 @@
 param([string]$Live, [string]$SelfTest, [switch]$KeepConsole, [switch]$Launch, [switch]$Detached)
 
 $ErrorActionPreference = 'Stop'
-$toolVersion = '0.2.2'
+$toolVersion = '0.2.9'
 
 # Anything that goes wrong while the window is being built is shown instead of the window just closing.
 # Started by the .cmd file: start this script again in a process of its own with no console window,
@@ -55,7 +56,7 @@ if (-not (Test-Path -LiteralPath $paths.SavedVars)) {
 # ---- Fury Night colors ----
 function C([string]$hex) { [System.Drawing.ColorTranslator]::FromHtml('#' + $hex) }
 $col = @{
-    Void = C '07060E'; Panel = C '0F0E1F'; Stripe = C '16142C'; Select = C '2D2566'; Edge = C '4A3D99'
+    Void = C '07060E'; Panel = C '0F0E1F'; Stripe = C '16142C'; Hover = C '211D46'; Select = C '2D2566'; Edge = C '4A3D99'
     Violet = C 'A08CFF'; Blue = C '5CC2FF'; Text = C 'ECEAF8'; Sub = C 'B4B0D8'; Muted = C '8A86B0'
     Good = C '5EE6A0'; Warn = C 'FFC857'; Bad = C 'FF6B86'
 }
@@ -67,6 +68,18 @@ $cursorNormal = [System.Windows.Forms.Cursors]::Default
 
 $tip = New-Object System.Windows.Forms.ToolTip
 $tip.AutoPopDelay = 15000
+# 0.2.4: hover tips in the Fury Night colors, the same as in the addon: near-black with an indigo edge.
+$tip.BackColor = $col.Void; $tip.ForeColor = $col.Text
+$tip.OwnerDraw = $true
+$tipEdge = New-Object System.Drawing.Pen($col.Edge)
+$tip.Add_Draw({
+    param($sender, $e)
+    try {
+        $e.DrawBackground()
+        $e.DrawText()
+        $e.Graphics.DrawRectangle($tipEdge, 0, 0, ($e.Bounds.Width - 1), ($e.Bounds.Height - 1))
+    } catch { }
+})
 
 function New-Label($text, $x, $y, $w, $h, $color = $col.Text, $font = $fontBody) {
     $l = New-Object System.Windows.Forms.Label
@@ -75,11 +88,30 @@ function New-Label($text, $x, $y, $w, $h, $color = $col.Text, $font = $fontBody)
     return $l
 }
 
-function New-Button($text, $x, $y, $w, $tipText) {
+# 0.2.4: the same buttons as in the addon. A normal button is dark with an indigo edge, and lights up
+# (violet edge, brighter text) under the mouse. The main button of the window (Apply) is violet.
+$buttonLook = @{
+    normal = @{ Fill = $col.Stripe; FillOn = $col.Hover; Edge = $col.Edge; EdgeOn = $col.Violet; Text = $col.Sub; TextOn = $col.Text }
+    main   = @{ Fill = $col.Violet; FillOn = (C 'B9A9FF'); Edge = $col.Violet; EdgeOn = (C 'CFC3FF'); Text = $col.Panel; TextOn = $col.Void }
+}
+function Set-ButtonLook($b, [bool]$on) {
+    $look = $buttonLook[[string]$b.Tag]
+    if ($on) {
+        $b.BackColor = $look.FillOn; $b.ForeColor = $look.TextOn; $b.FlatAppearance.BorderColor = $look.EdgeOn
+    } else {
+        $b.BackColor = $look.Fill; $b.ForeColor = $look.Text; $b.FlatAppearance.BorderColor = $look.Edge
+    }
+}
+function New-Button($text, $x, $y, $w, $tipText, $kind = 'normal') {
     $b = New-Object System.Windows.Forms.Button
     $b.Text = $text; $b.Left = $x; $b.Top = $y; $b.Width = $w; $b.Height = 34
-    $b.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat; $b.FlatAppearance.BorderColor = $col.Edge
-    $b.BackColor = $col.Stripe; $b.ForeColor = $col.Text; $b.Font = $fontBold
+    $b.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat; $b.Font = $fontBold
+    $b.Tag = $kind
+    $b.FlatAppearance.MouseOverBackColor = $buttonLook[$kind].FillOn
+    $b.FlatAppearance.MouseDownBackColor = $buttonLook[$kind].FillOn
+    Set-ButtonLook $b $false
+    $b.Add_MouseEnter({ Set-ButtonLook $this $true })
+    $b.Add_MouseLeave({ Set-ButtonLook $this $false })
     $tip.SetToolTip($b, $tipText)
     return $b
 }
@@ -92,7 +124,24 @@ $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
 $form.BackColor = $col.Panel; $form.ForeColor = $col.Text; $form.Font = $fontBody
 $form.FormBorderStyle = [System.Windows.Forms.FormBorderStyle]::FixedSingle; $form.MaximizeBox = $false
 
-$form.Controls.Add((New-Label "Fury's Account Sync" 20 10 500 40 $col.Text $fontTitle))
+# 0.2.4: the addon's own icon (two arrows in a circle, violet) in front of the title and as the window's
+# icon. It is the picture file next to this script; without it the title simply starts at the left.
+$titleLeft = 20
+$iconFile = Join-Path $PSScriptRoot 'FurysAccountSync.png'
+if (Test-Path -LiteralPath $iconFile) {
+    $iconSource = [System.Drawing.Image]::FromFile($iconFile)
+    $iconBitmap = New-Object System.Drawing.Bitmap($iconSource)
+    $iconSource.Dispose()
+    $iconBox = New-Object System.Windows.Forms.PictureBox
+    $iconBox.Left = 20; $iconBox.Top = 14; $iconBox.Width = 32; $iconBox.Height = 32
+    $iconBox.SizeMode = [System.Windows.Forms.PictureBoxSizeMode]::Zoom
+    $iconBox.BackColor = [System.Drawing.Color]::Transparent
+    $iconBox.Image = $iconBitmap
+    $form.Controls.Add($iconBox)
+    $form.Icon = [System.Drawing.Icon]::FromHandle($iconBitmap.GetHicon())
+    $titleLeft = 60
+}
+$form.Controls.Add((New-Label "Fury's Account Sync" $titleLeft 10 480 40 $col.Text $fontTitle))
 $line = New-Object System.Windows.Forms.Panel
 $line.Left = 20; $line.Top = 54; $line.Width = 960; $line.Height = 2; $line.BackColor = $col.Violet
 $form.Controls.Add($line)
@@ -168,7 +217,7 @@ $starterFiles = @('BanditsUserInterface.lua', 'FancyActionBar+.lua', 'CombatMetr
 
 # actions
 $btnPreview = New-Button 'Preview' 20 630 140 'Works out exactly what would change. Nothing is written.'
-$btnApply   = New-Button 'Apply' 168 630 140 'Backs up the whole SavedVariables folder, then writes the changes shown in the preview. Press Preview first.'
+$btnApply   = New-Button 'Apply' 168 630 140 'Backs up the whole SavedVariables folder, then writes the changes shown in the preview. Press Preview first.' 'main'
 $btnRestore = New-Button 'Restore a backup...' 316 630 190 'Puts every saved file back the way it was in a backup. Your current files are backed up first.'
 $btnFolder  = New-Button 'Open backups folder' 514 630 190 'Opens the folder that holds the backups.'
 $btnHowTo   = New-Button 'How it works' 712 630 268 'Shows the steps in order: pick the main, tick accounts, Preview, Apply.'
@@ -328,7 +377,10 @@ function Load-Folder {
     try {
         $form.Cursor = $cursorWait
         Log "Reading $($paths.SavedVars) ..."
+        $logBox.Refresh()
+        $readClock = [System.Diagnostics.Stopwatch]::StartNew()
         $script:inventory = Get-FasInventory $paths.SavedVars
+        $script:readSeconds = $readClock.Elapsed.TotalSeconds
         $form.Cursor = $cursorNormal
         $saved = $script:choices
 
@@ -379,6 +431,12 @@ function Load-Folder {
     }
     Invalidate-Plan
     Log ("Found {0} saved files and {1} accounts." -f $script:inventory.Files.Count, $script:inventory.Accounts.Count)
+    # 0.2.9: how long each part took, so a slow start can be found from the log.
+    try {
+        $sinceStart = ((Get-Date) - (Get-Process -Id $PID).StartTime).TotalSeconds
+        Log ("Timing: window up {0:0.0} s after the tool started, reading the files {1:0.0} s, ready {2:0.0} s after start." -f `
+            $script:windowSeconds, $script:readSeconds, $sinceStart)
+    } catch { }
 }
 
 function Save-Choices {
@@ -588,11 +646,75 @@ $timer.Interval = 3000
 $timer.Add_Tick({ Guard { [void](Update-GameStatus) } })
 $timer.Start()
 
+# 0.2.6: bring the window to the front when it opens. Windows refuses a plain request from a program
+# that started in the background (the tool starts itself again without a console, a few seconds after
+# your double-click), and the window could also come up minimized. So, in order:
+#   1. the window is set to normal size and restored if it was minimized or hidden;
+#   2. it is marked "always on top" for a moment, which Windows always honors for the stacking order;
+#   3. it joins the input queue of the window that has the front now, which is what lets it take the front;
+#   4. only if that was refused, one tap of the Alt key is sent, which lifts the refusal, and it asks again.
+# Every step is tried on its own, so one that fails never stops the window from opening.
+# 0.2.8: the Windows calls used below (FuryAS.Win) are built together with the engine, in
+# FurysAccountSyncEngine.ps1, which saves a second build step at every start.
+
+function Show-InFront {
+    $handle = $form.Handle
+    try { $form.WindowState = [System.Windows.Forms.FormWindowState]::Normal } catch { }
+    try { [void][FuryAS.Win]::ShowWindow($handle, 9) } catch { }      # 9 = restore
+    try { $form.TopMost = $true; $form.BringToFront() } catch { }
+    try {
+        $front = [FuryAS.Win]::GetForegroundWindow()
+        if ($front -ne $handle) {
+            $mine = [FuryAS.Win]::GetCurrentThreadId()
+            $theirs = [FuryAS.Win]::GetWindowThreadProcessId($front, [IntPtr]::Zero)
+            $joined = $false
+            if ($theirs -ne 0 -and $theirs -ne $mine) { $joined = [FuryAS.Win]::AttachThreadInput($mine, $theirs, $true) }
+            [void][FuryAS.Win]::BringWindowToTop($handle)
+            [void][FuryAS.Win]::SetForegroundWindow($handle)
+            if ($joined) { [void][FuryAS.Win]::AttachThreadInput($mine, $theirs, $false) }
+        }
+    } catch { }
+    try {
+        if ([FuryAS.Win]::GetForegroundWindow() -ne $handle) {
+            [FuryAS.Win]::keybd_event(0x12, 0, 0, [UIntPtr]::Zero)    # Alt down
+            [FuryAS.Win]::keybd_event(0x12, 0, 2, [UIntPtr]::Zero)    # Alt up
+            [void][FuryAS.Win]::SetForegroundWindow($handle)
+        }
+    } catch { }
+    try { $form.Activate() } catch { }
+}
+
 $form.Add_Shown({
+    try { $script:windowSeconds = ((Get-Date) - (Get-Process -Id $PID).StartTime).TotalSeconds } catch { $script:windowSeconds = 0 }
+    # 0.2.7: first of all the window is made visible (see the note on the fade further down).
+    if (-not $script:testing) {
+        try {
+            for ($step = 1; $step -le 8; $step++) {
+                $form.Opacity = $step / 8
+                $form.Refresh()
+                Start-Sleep -Milliseconds 15
+            }
+        } catch { }
+        $form.Opacity = 1
+    }
     Guard {
-        if ($Detached) { [void][FuryAS.Show]::ShowWindow($form.Handle, 5); [void][FuryAS.Show]::SetForegroundWindow($form.Handle) }
         $form.Refresh()
-        $form.Activate()
+        # 0.2.5 / 0.2.6 (Albert: "it still shows up behind my other windows, or maybe minimized"): see
+        # Show-InFront above. Once now, and once more half a second later in case Windows was still busy
+        # with the window that had the front. Then "always on top" is taken off again.
+        if (-not $script:testing) {
+            Show-InFront
+            $script:frontTimer = New-Object System.Windows.Forms.Timer
+            $script:frontTimer.Interval = 500
+            $script:frontTimer.Add_Tick({
+                try {
+                    $script:frontTimer.Stop()
+                    if ([FuryAS.Win]::GetForegroundWindow() -ne $form.Handle) { Show-InFront }
+                    $form.TopMost = $false
+                } catch { try { $form.TopMost = $false } catch { } }
+            })
+            $script:frontTimer.Start()
+        }
         [void](Update-GameStatus)
         Load-Folder
         Log 'Tick the accounts to copy to and the addons to copy, then press Preview.'
@@ -601,6 +723,17 @@ $form.Add_Shown({
     }
 })
 $form.Add_FormClosing({ $timer.Stop() })
+
+# 0.2.7 (Albert: "there is a long delay, at least 6 seconds before it pops in front"): the window used to
+# start fully see-through and fade in on a timer, but that timer could not run until the saved settings
+# had been read, so for those seconds the window was there and could not be seen. Now the fade (0.12
+# seconds, as in the addon's windows) is done first, in the Shown step above, and the reading comes after.
+# The window also starts marked "always on top", so it is in front from the first moment, over a game in
+# windowed fullscreen too.
+if (-not $script:testing) {
+    $form.Opacity = 0
+    $form.TopMost = $true
+}
 
 # ---- self test: load, preview for the first other account, save a log and a picture, close ----
 if ($script:testing) {
@@ -654,7 +787,6 @@ if ($script:testing) {
 # Started without a console (-Detached), Windows is told to hide this program's first window. A throwaway
 # window takes that, and the Shown step above then shows the real one for certain.
 if ($Detached) {
-    Add-Type -Namespace FuryAS -Name Show -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n); [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);'
     $first = New-Object System.Windows.Forms.Form
     $first.ShowInTaskbar = $false
     $first.Opacity = 0

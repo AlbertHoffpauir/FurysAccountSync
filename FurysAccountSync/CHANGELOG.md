@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.6
+Fix for the new look.
+- **Text boxes:** the game's soft frame ran into the text inside the box. Every box is now a flat dark field with a thin edge and room around the text.
+
+## 1.0.5
+A new look, same colors. Nothing new to turn on.
+- **Its own icon:** two arrows in a circle, in the title bar and on the settings page.
+- **Dates and times** read "Dec 2 3:05 PM", with the clock picked in Fury's Command Center settings > Dates and times (12 or 24 hour).
+- **The Windows tool** (now 0.2.4) has the same new look: buttons that light up, Fury Night hover tips, a fade-in and the addon's icon. What it copies has not changed.
+- **Buttons** are flat Fury Night buttons that light up under the mouse, and every text box looks the same: dark, with an edge that turns violet while you type.
+- **Hover tips** are drawn in the addon's own colors, in place of the game's tooltip.
+- **Confirm pop-ups** are drawn in Fury Night colors: Enter confirms, Esc cancels.
+- **Windows fade in** when they open (0.12 seconds).
+- **Settings:** the page title matches the windows. The boxes keep their order, because they are the steps you set up in order.
+
+## 1.0.4
+- **Fury's own addons are never copied, whatever they are called.** These addons keep their data and their settings in one place, so they were always left alone, but only the ones on a built-in list. Now any saved-data name that starts with "Fury" is left alone, so a new Fury addon is covered the day it comes out. The list no longer names them one by one. The Windows tool (now 0.2.3) does the same.
+- **The automatic snapshot keeps its time when nothing changed.** On the main account, the automatic snapshot got a new time at every loading screen, even when no setting, keybind or chat option had changed. Every other character then looked "behind" on the list and on the Command Center tile, and compared everything again at its next login, only to find nothing to do. Now an automatic snapshot that holds exactly what the last one held keeps the old time. A snapshot you take yourself always gets a new time. Addon settings are still checked again after each session on the main, as before.
+
+## 1.0.3
+- **Says plainly when it changes other addons:** the Start here page, the settings page, this README and the ESOUI page now say that it only changes other addons' settings when you tell it to (when you press Apply, or at login if you set At login to Automatic yourself) and never their code. Nothing about how the addon works changed. The Windows tool is unchanged.
+
 ## 1.0.2
 - **Settings page in boxes:** each part now sits in its own box that opens and closes (Main account, This account, What to copy, Which addons, Undo addon copies, Addons that aren't on the list, Character builds, If something goes wrong, Windows tool), the same look as every Fury addon. A new Start here button and Open the window stay at the top, More from Fury stays open at the bottom. Undo addon copies now has a box of its own. Chat lines and pop-ups that point to a setting name its box. Nothing else changes: every setting keeps its value.
 

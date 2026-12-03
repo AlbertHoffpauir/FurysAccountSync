@@ -18,7 +18,8 @@
 ESO keeps its settings, keybinds and chat colors [B]per character[/B], and every addon keeps its settings [B]per account[/B]. With several accounts that means setting everything up again and again. This addon reads it once on your main account and applies it wherever you log in, and it shows you every change before anything is touched.[/QUOTE]
 [LIST]
 [*][COLOR="#A08CFF"][B]Everything starts turned off.[/B][/COLOR]  Nothing changes on any account until you pick a main account and turn copying on for the others.
-[*][COLOR="#A08CFF"][B]Preview first.[/B][/COLOR]  The window lists every setting, keybind and addon that would change. Nothing happens until you press Apply.
+[*][COLOR="#A08CFF"][B]Only when you tell it to.[/B][/COLOR]  It changes other addons' settings only when you tell it to: copying addon settings starts turned off, and once you turn it on it copies when you press Apply, or by itself at login only on an account where you set At login to Automatic yourself. It only ever changes their saved settings, never their code, and the Windows tool does nothing unless you run it.
+[*][COLOR="#A08CFF"][B]Preview first.[/B][/COLOR]  The window lists every setting, keybind and addon that would change. Nothing happens until you press Apply, unless you set At login to Automatic on that account: then it copies by itself at login.
 [*][COLOR="#A08CFF"][B]Your data is never copied.[/B][/COLOR]  Addon settings are copied. Inventories, character knowledge, guild history, sales and logs stay with each account, and addons it doesn't know are left alone.
 [*][COLOR="#A08CFF"][B]Undo.[/B][/COLOR]  The addon settings an account had before it copied can be put back for a month, all at once or one addon at a time.
 [*][COLOR="#A08CFF"][B]Copy addon settings with care.[/B][/COLOR]  Copying addon settings can break an addon. It starts turned off, and only a small set of well-known addons is ticked to begin with. Tick more one at a time and check each in game.
@@ -103,7 +104,7 @@ Turn it off, or untick its Sync option. On any account where you pressed its Sav
 [COLOR="#B4B0D8"][I]Optional, separate download. The addon works in game without it.[/I][/COLOR]
 A small Windows tool copies addon settings with the game closed. Use it for addons that aren't turned on for an account, for addons that aren't on the list (you tick them yourself), and when you want a full backup first.
 [LIST=1]
-[*]Download the [B][URL="https://github.com/AlbertHoffpauir/FurysAccountSync/raw/main/downloads/FurysAccountSync-WindowsTool-0.2.2.zip"]Windows tool zip[/URL][/B] and unzip it anywhere. It is a separate download because ESOUI addon zips may only hold addon files.
+[*]Download the [B][URL="https://github.com/AlbertHoffpauir/FurysAccountSync/raw/main/downloads/FurysAccountSync-WindowsTool-0.2.9.zip"]Windows tool zip[/URL][/B] and unzip it anywhere. It is a separate download because ESOUI addon zips may only hold addon files.
 [*]Close the game and double-click [B]Fury's Account Sync.cmd[/B]. Pick the main account, tick the accounts to copy to, and press [B]Preview[/B].
 [*][B]Apply[/B] backs up the whole SavedVariables folder first, writes the changes, reads every file back and checks it. [B]Restore a backup[/B] undoes it, and [B]Restore the selected addon from a backup[/B] puts back one addon's file and leaves the rest.
 [*]On first start only the same small set of well-known addons is ticked. The ten newest backups are kept, and so is the very first one, from before the tool changed anything.

@@ -10,13 +10,46 @@
 $ErrorActionPreference = 'Stop'
 
 if (-not ('FuryAS.Node' -as [type])) {
-Add-Type -Language CSharp -TypeDefinition @'
+$fasSource = @'
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Runtime.InteropServices;
 
 namespace FuryAS
 {
+    // 0.2.8: the few Windows calls the window needs to come to the front. They used to be built in
+    // a second step of their own; here they are built together with the rest, which saves time at start.
+    public static class Win
+    {
+        [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr h, int n);
+        [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+        [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
+        [DllImport("user32.dll")] public static extern bool BringWindowToTop(IntPtr h);
+        [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, IntPtr processId);
+        [DllImport("user32.dll")] public static extern bool AttachThreadInput(uint first, uint second, bool attach);
+        [DllImport("user32.dll")] public static extern void keybd_event(byte key, byte scan, uint flags, UIntPtr extra);
+        [DllImport("kernel32.dll")] public static extern uint GetCurrentThreadId();
+    }
+
+    // 0.2.9: what MapAccounts found in one saved variable.
+    public class AccountMap
+    {
+        public bool Any;
+        public bool Wide;
+        public bool PerCharacter;
+    }
+
+    // 0.2.8: one saved file as read from disk. Error is set when it is left alone.
+    public class Read
+    {
+        public string Path;
+        public string Name;
+        public string Text;
+        public SvFile File;
+        public string Error;
+    }
+
     // One value in a SavedVariables file: a table (ordered keys) or a plain value kept as its raw text.
     public class Node
     {
@@ -268,6 +301,62 @@ namespace FuryAS
             return sb.ToString();
         }
 
+        // 0.2.8: reads and checks one file. The same rule as before: a file is only used if writing
+        // it back unchanged gives exactly the text that was read.
+        public static Read ReadOne(string path)
+        {
+            Read r = new Read();
+            r.Path = path;
+            r.Name = System.IO.Path.GetFileName(path);
+            r.Text = "";
+            try
+            {
+                r.Text = Encoding.GetEncoding(28591).GetString(System.IO.File.ReadAllBytes(path));
+                SvFile f = Parse(r.Text);
+                if (Serialize(f) != r.Text) r.Error = "its layout is unusual, so it is left alone";
+                else r.File = f;
+            }
+            catch (Exception e)
+            {
+                r.Error = "it can't be read (" + e.Message + ")";
+            }
+            return r;
+        }
+
+        // 0.2.8: reads all the files at once, one per processor core, instead of one after another.
+        // The result is in the order of the paths given.
+        public static Read[] ReadMany(string[] paths)
+        {
+            Read[] all = new Read[paths.Length];
+            System.Threading.Tasks.Parallel.For(0, paths.Length, delegate(int i) { all[i] = ReadOne(paths[i]); });
+            return all;
+        }
+
+        // 0.2.9: how one saved variable is laid out for the accounts on this PC (was PowerShell, and
+        // the slowest part of reading the folder): which accounts have a section, whether any of
+        // them has an account-wide part, and whether any keeps parts per character.
+        public static AccountMap MapAccounts(Node root, string[] accounts)
+        {
+            AccountMap map = new AccountMap();
+            if (root == null || !root.IsTable) return map;
+            foreach (Node profile in root.Values)
+            {
+                if (!profile.IsTable) continue;
+                foreach (string acct in accounts)
+                {
+                    Node node = profile.Get("\"" + acct + "\"");
+                    if (node == null || !node.IsTable) continue;
+                    map.Any = true;
+                    for (int k = 0; k < node.Keys.Count; k++)
+                    {
+                        if (!node.Values[k].IsTable) continue;
+                        if (node.Keys[k] == "\"$AccountWide\"") map.Wide = true; else map.PerCharacter = true;
+                    }
+                }
+            }
+            return map;
+        }
+
         public static bool Same(Node a, Node b)
         {
             if (a == null || b == null) return a == b;
@@ -276,6 +365,31 @@ namespace FuryAS
     }
 }
 '@
+    # 0.2.9 (Albert: "0.2.8's faster start doesn't seem faster"): building the code above took a
+    # second or more at every start, because Windows starts its C# compiler each time. Now it is
+    # built once into a small file in %LOCALAPPDATA%\FurysAccountSync and loaded from there at the
+    # next start. The file's name carries a fingerprint of the code, so a new version builds its own
+    # and the old one is removed. Anything that goes wrong there falls back to building it as before.
+    $fasLoaded = $false
+    try {
+        $sha = [System.Security.Cryptography.SHA256]::Create()
+        $hash = -join ($sha.ComputeHash([System.Text.Encoding]::UTF8.GetBytes($fasSource)) | Select-Object -First 8 | ForEach-Object { $_.ToString('x2') })
+        $fasDir = Join-Path $env:LOCALAPPDATA 'FurysAccountSync'
+        $fasDll = Join-Path $fasDir ('FuryAS-' + $hash + '.dll')
+        if (-not (Test-Path -LiteralPath $fasDll)) {
+            [void][System.IO.Directory]::CreateDirectory($fasDir)
+            Get-ChildItem -LiteralPath $fasDir -Filter 'FuryAS-*.dll' -File -ErrorAction SilentlyContinue | ForEach-Object {
+                try { Remove-Item -LiteralPath $_.FullName -Force } catch { }
+            }
+            Add-Type -Language CSharp -TypeDefinition $fasSource -OutputAssembly $fasDll -OutputType Library
+        }
+        if (-not ('FuryAS.Node' -as [type])) { Add-Type -LiteralPath $fasDll }
+        $fasLoaded = [bool]('FuryAS.Node' -as [type])
+    } catch {
+        $fasLoaded = $false
+        try { if ($fasDll -and -not ('FuryAS.Node' -as [type])) { Remove-Item -LiteralPath $fasDll -Force } } catch { }
+    }
+    if (-not $fasLoaded -and -not ('FuryAS.Node' -as [type])) { Add-Type -Language CSharp -TypeDefinition $fasSource }
 }
 
 $script:Latin1 = [System.Text.Encoding]::GetEncoding(28591)
@@ -401,11 +515,6 @@ $script:Rules = @{
     'EssentialHousingCommunitySavedVars'            = @{ kind = 'data' }
     'FCOItemSaver_Settings'                         = @{ kind = 'data'; why = 'item markers and settings are stored together' }
     'FurnitureCatalogue_Settings'                   = @{ kind = 'data' }
-    'FuryCT_SV'                                     = @{ kind = 'data' }
-    'FuryGMT_SV'                                    = @{ kind = 'data'; why = 'guild data and settings are stored together' }
-    'FuryGTT_SV'                                    = @{ kind = 'data' }
-    'FurysGuildCrier_SV'                            = @{ kind = 'data' }
-    'FurysInventoryLedger_SV'                       = @{ kind = 'data' }
     'Harvest_SavedVars'                             = @{ kind = 'settings'; layout = 'harvest' }
     'IIFA_DATABASE'                                 = @{ kind = 'data' }
     'LeoAltholicSavedVariables'                     = @{ kind = 'data' }
@@ -436,6 +545,9 @@ $script:BaseGameAccountParts = @('"ZO_HUDManager"')
 
 function Get-Rule([string]$varName) {
     if ($script:Rules.ContainsKey($varName)) { return $script:Rules[$varName] }
+    # 0.2.3: Fury's own addons keep their data and settings together, so any name that starts with "Fury"
+    # is data and is never copied. They are no longer listed one by one.
+    if ($varName.StartsWith('Fury', [System.StringComparison]::Ordinal)) { return @{ kind = 'data'; why = 'data and settings are stored together' } }
     return @{ kind = 'unknown' }
 }
 
@@ -522,23 +634,25 @@ function Get-AccountMap($root, $accounts) {
 
 # Scans the folder: every file, every saved variable in it, its rule and the accounts on this PC.
 function Get-FasInventory([string]$savedVars) {
+    # 0.2.8: all files are read at once (FuryAS.Sv.ReadMany), which is several times faster.
+    $filePaths = [string[]]@(Get-ChildItem -LiteralPath $savedVars -Filter '*.lua' -File | Sort-Object Name | ForEach-Object { $_.FullName })
     $read = @()
-    foreach ($fi in Get-ChildItem -LiteralPath $savedVars -Filter '*.lua' -File | Sort-Object Name) {
-        $read += Read-SvFile $fi.FullName
-    }
+    if ($filePaths.Count -gt 0) { $read = @([FuryAS.Sv]::ReadMany($filePaths)) }
     $accounts = @(Get-FasAccounts $read)
+    $accountArray = [string[]]$accounts
     $files = @()
     foreach ($sv in $read) {
         $vars = @()
         if ($sv.File) {
             for ($i = 0; $i -lt $sv.File.Names.Count; $i++) {
                 $name = $sv.File.Names[$i]
-                $map = Get-AccountMap $sv.File.Roots[$i] $accounts
+                $map = [FuryAS.Sv]::MapAccounts($sv.File.Roots[$i], $accountArray)
+                $rule = Get-Rule $name
                 $vars += [pscustomobject]@{
                     Name         = $name
-                    Rule         = (Get-Rule $name)
-                    PerAccount   = ($map.Accounts.Count -gt 0)
-                    Wide         = ($map.Wide -or [bool](Get-Rule $name).layout)
+                    Rule         = $rule
+                    PerAccount   = $map.Any
+                    Wide         = ($map.Wide -or [bool]$rule.layout)
                     PerCharacter = $map.PerCharacter
                 }
             }

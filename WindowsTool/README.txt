@@ -24,12 +24,12 @@ also copy addon settings in game, for addons that are turned on for the account.
 addon in the folder, turned on or not, and makes a full backup first.
 Graphics and sound are already the same for every account on one PC.
 
-Version 0.2.2
+Version 0.2.9
 
 Where to put it
 ---------------
 Keep this folder anywhere you like: the Desktop, Documents, or a tools folder. It finds your Elder Scrolls
-Online folder by itself. Keep the four files together. If you keep it inside the AddOns folder, an addon
+Online folder by itself. Keep the five files together. If you keep it inside the AddOns folder, an addon
 manager such as Minion may remove it when it updates the addon.
 
 How to use it
@@ -60,6 +60,7 @@ Files it reads and writes
   - Reads and writes:  Documents\Elder Scrolls Online\live\SavedVariables\*.lua
   - Writes backups to: Documents\Elder Scrolls Online\Fury's Account Sync Backups\ (keeps the newest 10 and the very first)
   - Remembers your choices in: Documents\Elder Scrolls Online\Fury's Account Sync choices.json
+  - Keeps its helper code, built once, in: %LOCALAPPDATA%\FurysAccountSync\ (one small .dll; safe to delete)
 
 A file is only changed if the tool can read it and write it back byte for byte. Every changed file is read
 back and checked; if anything doesn't check out, every file is put back from the backup.
@@ -80,6 +81,23 @@ To keep the black window showing all the time, run
 
 Changes
 -------
+0.2.9  Starts faster from the second start on. The tool's helper code was built again at every start,
+       which took a second or more; it is now built once and kept in
+       %LOCALAPPDATA%\FurysAccountSync. Looking through the saved files for your accounts is faster too.
+       The log now says how long each part of the start took ("Timing: ...").
+0.2.8  Starts faster. Your saved files are read all at once, one per processor core, instead of one
+       after another, and the tool builds its helper code in one step instead of two.
+0.2.7  The window shows at once. It used to stay invisible for several seconds while it read your saved
+       settings, which looked like it had opened behind your other windows. It now also opens in front
+       of a game running in windowed fullscreen.
+0.2.6  The window really opens in front of your other windows now, at normal size. 0.2.5 was not enough:
+       it could still come up behind them or minimized, so you had to click it on the taskbar.
+0.2.4  A new look to match the addon, same colors: the buttons light up under the mouse and Apply is the
+       violet main button, hover tips are drawn in the Fury Night colors, the window fades in when it
+       opens, and the addon's icon sits in front of the title (the new file FurysAccountSync.png).
+       What it copies has not changed.
+0.2.3  Fury's own addons are never copied, whatever their saved file is called: any saved-data name
+       that starts with "Fury" counts as data. Before, only the ones on the built-in list were left alone.
 0.2.2  The base game box also copies HUD positions: where you moved the HUD windows with the game's own
        HUD editor (action bar, health bars, buffs, group frames and the like). The game keeps them once
        per account. The box is now called "Chat, meters, quest tracker, HUD".
