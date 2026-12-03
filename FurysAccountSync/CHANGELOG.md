@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.11
+- **Fixed:** an error when you hovered over a text box that has a hover tip.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.10
+- **Behind the scenes:** the shared window code can now make windows resizable, as in the Guild Toolset. Nothing changes in this addon's windows.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.9
+- **Search boxes:** the text you type and the grey hint in every text box use the header font too.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.8
+- **Prose Antique everywhere:** lists, tables, numbers and every other text the addon draws now use the header font too, at the same sizes as before.
+- **Nothing new to turn on.** No setting changed.
+
+## 1.0.7
+- **A worn, in-game look, same colors:** the windows now use a worn backdrop that fades out at the window's edges in place of a frame line, in the Fury Night colors, the same look as Fury's Quality of Life 1.0.23. Settings windows built by the shared look use the game's own check box, slider and dropdown list.
+- **One font:** window titles, headings, tabs, buttons and hover tips use the header font (Prose Antique).
+- **Softer buttons:** buttons have a faint outline that brightens under the mouse.
+- **Nothing new to turn on.** No setting changed.
+
 ## 1.0.6
 Fix for the new look.
 - **Text boxes:** the game's soft frame ran into the text inside the box. Every box is now a flat dark field with a thin edge and room around the text.

@@ -29,7 +29,7 @@
                     <OnMouseExit>FurysAccountSync.Theme.HideTip()</OnMouseExit>
                 </Button>
 
-                <Label name="$(parent)Sub" font="ZoFontGame" color="B4B0D8" wrapMode="ELLIPSIS">
+                <Label name="$(parent)Sub" font="$(ANTIQUE_FONT)|18|soft-shadow-thin" color="B4B0D8" wrapMode="ELLIPSIS">
                     <Dimensions x="720" y="24" />
                     <Anchor point="TOPLEFT" offsetX="20" offsetY="56" />
                 </Label>
@@ -62,7 +62,7 @@
                     <Dimensions x="720" y="28" />
                     <Anchor point="TOPLEFT" offsetX="20" offsetY="128" />
                     <Controls>
-                        <EditBox name="$(parent)Edit" inherits="ZO_DefaultEditForBackdrop" maxInputCharacters="6000" />
+                        <EditBox font="$(ANTIQUE_FONT)|18|soft-shadow-thin" name="$(parent)Edit" inherits="ZO_DefaultEditForBackdrop" maxInputCharacters="6000" />
                     </Controls>
                 </Backdrop>
 
@@ -78,7 +78,7 @@
                         <Label name="$(parent)Header" font="$(ANTIQUE_FONT)|22|soft-shadow-thick" color="ECEAF8" text="Character builds">
                             <Anchor point="TOPLEFT" />
                         </Label>
-                        <Label name="$(parent)Hint" font="ZoFontGameSmall" color="8A86B0" text="Skill bars, champion stars, quickslots and gear. Anything this character can't use is skipped.">
+                        <Label name="$(parent)Hint" font="$(ANTIQUE_FONT)|16|soft-shadow-thin" color="8A86B0" text="Skill bars, champion stars, quickslots and gear. Anything this character can't use is skipped.">
                             <Anchor point="BOTTOMLEFT" relativeTo="$(parent)Header" relativePoint="BOTTOMRIGHT" offsetX="12" offsetY="-4" />
                         </Label>
 
@@ -86,7 +86,7 @@
                             <Dimensions x="300" y="28" />
                             <Anchor point="TOPLEFT" offsetY="44" />
                             <Controls>
-                                <EditBox name="$(parent)Edit" inherits="ZO_DefaultEditForBackdrop" maxInputCharacters="40" defaultText="New build name">
+                                <EditBox font="$(ANTIQUE_FONT)|18|soft-shadow-thin" name="$(parent)Edit" inherits="ZO_DefaultEditForBackdrop" maxInputCharacters="40" defaultText="New build name">
                                     <OnEnter>FurysAccountSync.SaveBuildFromWindow()</OnEnter>
                                 </EditBox>
                             </Controls>
@@ -118,7 +118,7 @@
                             <OnMouseExit>FurysAccountSync.Theme.HideTip()</OnMouseExit>
                         </Button>
 
-                        <Label name="$(parent)PartsLabel" font="ZoFontGame" color="B4B0D8" text="Load these:">
+                        <Label name="$(parent)PartsLabel" font="$(ANTIQUE_FONT)|18|soft-shadow-thin" color="B4B0D8" text="Load these:">
                             <Anchor point="TOPLEFT" offsetY="134" />
                         </Label>
 
@@ -126,7 +126,7 @@
                             <Dimensions x="300" y="28" />
                             <Anchor point="TOPLEFT" offsetY="178" />
                             <Controls>
-                                <EditBox name="$(parent)Edit" inherits="ZO_DefaultEditForBackdrop" maxInputCharacters="4000" defaultText="Build as text: paste one here" />
+                                <EditBox font="$(ANTIQUE_FONT)|18|soft-shadow-thin" name="$(parent)Edit" inherits="ZO_DefaultEditForBackdrop" maxInputCharacters="4000" defaultText="Build as text: paste one here" />
                             </Controls>
                         </Backdrop>
                         <Button name="$(parent)TextShow" inherits="ZO_DefaultButton" text="Show as text">

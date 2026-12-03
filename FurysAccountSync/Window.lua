@@ -117,7 +117,7 @@ local function MakePartBoxes(builds)
 
         -- the words next to the box tick it too
         local label = WINDOW_MANAGER:CreateControl("FurysAccountSync_WindowBuildsPartLabel" .. index, builds, CT_LABEL)
-        label:SetFont("ZoFontGame")
+        label:SetFont("$(ANTIQUE_FONT)|18|soft-shadow-thin")
         label:SetColor(AS.Theme.TEXT:UnpackRGBA())
         label:SetText(part.text)
         label:SetAnchor(LEFT, box, RIGHT, 6, 0)
@@ -372,7 +372,7 @@ function AS.InitWindow()
     bodyText = WINDOW_MANAGER:CreateControl("FurysAccountSync_WindowBodyText", child, CT_LABEL)
     bodyText:SetAnchor(TOPLEFT, child, TOPLEFT, 0, 0)
     bodyText:SetWidth(700)
-    bodyText:SetFont("ZoFontGame")
+    bodyText:SetFont("$(ANTIQUE_FONT)|18|soft-shadow-thin")
     bodyText:SetColor(AS.Theme.TEXT:UnpackRGBA())
 
     combo = ZO_ComboBox_ObjectFromContainer(win:GetNamedChild("BuildsCombo"))
