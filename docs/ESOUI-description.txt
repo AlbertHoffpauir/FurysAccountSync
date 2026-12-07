@@ -26,7 +26,7 @@ ESO keeps its settings, keybinds and chat colors [B]per character[/B], and every
 [*][COLOR="#A08CFF"][B]Stays on your PC.[/B][/COLOR]  Every account on one PC shares this addon's saved file. That is how they see each other, and nothing is sent anywhere.
 [/LIST]
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It is a separate download: get it from the link, or search for it in Minion (Minion 3 does not install libraries for you). Without it, this addon will not load.
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (1.0.1 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (1.0.5 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
 
 [B]Optional:[/B] [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] shows this addon's counts on its strip and a card in its window.
 
@@ -43,7 +43,7 @@ ESO keeps its settings, keybinds and chat colors [B]per character[/B], and every
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Getting started[/B][/COLOR][/FONT][/SIZE]
 [LIST=1]
 [*]Install [B]LibAddonMenu-2.0[/B] and [B]LibFury[/B] (see Requires above) and turn both on for every account.
-[*]Log in on your main account and type [FONT="Courier New"][B]/fas[/B][/FONT]. The window lists the three setup steps and marks the next one.
+[*]Log in on your main account and type [FONT="Courier New"][B]/fas[/B][/FONT]. The first time, a short [B]Start here[/B] guide opens with the window and walks you through the first setup with the real settings in it. The Start here button on the window (or [FONT="Courier New"][B]/fas start[/B][/FONT]) brings it back.
 [*]Press [B]Make this account the main[/B], then [B]Take snapshot[/B]. Or tick [B]Take a snapshot automatically[/B] in the settings and it stays up to date by itself.
 [*]Log in on another account and type [FONT="Courier New"][B]/fas[/B][/FONT]. It shows exactly what would change. Press [B]Apply to this character[/B].
 [*]To have later changes follow by themselves, click [B]At login[/B] on that account until it says [B]Ask me[/B] or [B]Automatic[/B].
@@ -117,6 +117,8 @@ A small Windows tool copies addon settings with the game closed. Use it for addo
 [B]Key:[/B] Controls > Addon Keybinds > Fury's Account Sync has "Open Fury's Account Sync". It starts unbound.
 [LIST]
 [*][FONT="Courier New"][B]/fas[/B][/FONT] open the window
+[*][FONT="Courier New"][B]/fas start[/B][/FONT] the Start here guide: the first setup, one step at a time
+[*][FONT="Courier New"][B]/fas guide[/B][/FONT] how it works, in one page
 [*][FONT="Courier New"][B]/fas snapshot[/B][/FONT] take a snapshot (main account)
 [*][FONT="Courier New"][B]/fas apply[/B][/FONT] copy the main's setup onto this character
 [*][FONT="Courier New"][B]/fas undo[/B][/FONT] put back the addon settings the account had before it copied
