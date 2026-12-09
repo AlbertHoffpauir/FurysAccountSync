@@ -42,11 +42,6 @@ The tool is made of plain-text scripts (batch and PowerShell) you can open in No
 
 All free on ESOUI and in Minion.
 
-## Credits
-
-- Settings page uses **LibAddonMenu-2.0** by Seerah and sirinsidiator.
-- Game API details from the ESOUI wiki and ZeniMax's ESO UI source code.
-- Account Sync is built from the idea of **Synced Account Settings** by Jodynn, kept alive by Masteroshi430. The code is my own; thank you for the idea.
-- **Wizard's Wardrobe** by STUDLETON, ownedbynico and JN_Slevin showed which game functions do the job.
+## License
 
 License: free to use and share for noncommercial purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE). Selling it, or any other commercial use, needs a separate license from me: open an issue here on GitHub or send me a private message on ESOUI.

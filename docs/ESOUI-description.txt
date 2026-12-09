@@ -14,6 +14,15 @@
 
 [QUOTE][COLOR="#5CC2FF"][B]New:[/B][/COLOR] [URL="https://www.esoui.com/downloads/info5131.html"][B]Fury's Command Center[/B][/URL] is out (optional): a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each. In Minion, search for Fury's Command Center. Fury's Addons Menu is retired: you can uninstall it.[/QUOTE]
 [B]Play more than one account on the same PC?[/B] Set up your main account the way you like it, and your other accounts copy it: the game's settings pages, every keybind, the chat look, addon settings and window positions. Character builds are saved once and loaded onto any character on any account.
+[QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]Guided setup: Start here[/B][/COLOR][/SIZE]
+You don't need to read this whole page to get going. On a new install, the Start here guide opens with the /fas window the first time and takes you through setup in 6 short steps, one at a time. You can go Back, Next or Skip at any point.
+[LIST]
+[*]The settings in the guide are the real ones. What you set there is set.
+[*]Nothing changes on any account until you say so there. The automatic snapshot is tagged (suggested), and only the safe part of what to copy is ticked to begin with: the game settings pages, keybinds and chat look.
+[*]The steps: pick your main account, what your other accounts copy, which addons, how to use it, and the optional Windows tool.
+[*]The last step tells you what to do next on that account and lists what is ticked to copy.
+[*]Already using it? Click [B]Start here[/B] on the window, or type [FONT="Courier New"][B]/fas start[/B][/FONT].
+[/LIST][/QUOTE]
 [QUOTE][SIZE="3"][COLOR="#5CC2FF"][B]One setup for every account[/B][/COLOR][/SIZE]
 ESO keeps its settings, keybinds and chat colors [B]per character[/B], and every addon keeps its settings [B]per account[/B]. With several accounts that means setting everything up again and again. This addon reads it once on your main account and applies it wherever you log in, and it shows you every change before anything is touched.[/QUOTE]
 [LIST]
@@ -25,8 +34,10 @@ ESO keeps its settings, keybinds and chat colors [B]per character[/B], and every
 [*][COLOR="#A08CFF"][B]Copy addon settings with care.[/B][/COLOR]  Copying addon settings can break an addon. It starts turned off, and only a small set of well-known addons is ticked to begin with. Tick more one at a time and check each in game.
 [*][COLOR="#A08CFF"][B]Stays on your PC.[/B][/COLOR]  Every account on one PC shares this addon's saved file. That is how they see each other, and nothing is sent anywhere.
 [/LIST]
+[B]Keyboard and mouse:[/B] made for the keyboard and mouse interface. It is not built or tested for gamepad mode.
+
 [B]Requires:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It is a separate download: get it from the link, or search for it in Minion (Minion 3 does not install libraries for you). Without it, this addon will not load.
-[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (1.0.5 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
+[B]Also requires:[/B] [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.08.01 or newer), the shared library of all Fury addons: their look, pop-ups and settings pages. In Minion, search for LibFury (Minion 3 does not install libraries for you). Without it, this addon will not load.
 
 [B]Optional:[/B] [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL] shows this addon's counts on its strip and a card in its window.
 
