@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.11.01
+- **Chat messages** (new box in Account Sync settings): pick which chat lines Fury's addons print. **All my addons** sets All, Important only or None for every Fury addon at once; the line below it sets this addon on its own (Same as all addons, or its own pick). **Important notices as pop-ups** (starts off) also shows each important line as a small pop-up, even with chat set to None. Answers to a command you type or a button you click always show. Nothing changes until you pick: everything starts on All.
+- **Important:** a copy at login that did not fully take, or another sync addon at work. **Minor:** the first-login hints and the "Copied from" line after an automatic copy. After Apply or /fas keys every line still shows.
+- **Needs LibFury 2026.12.11.04.**
+
 ## 2026.12.08.03
 - **Credits live on the addon page only:** thanks to the addons that gave this one its ideas are no longer shown in the game: the Thanks part of How it works and the Thanks line at the end of Start here are gone. Nothing else changes.
 

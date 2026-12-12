@@ -299,6 +299,7 @@ function AS.InitSettings()
         func = function() RequestOpenUnsafeURL(AS.toolUrl) end,
     }
 
+    for _, o in ipairs(AS.Theme.ChatOptions()) do controls[#controls + 1] = o end   -- 2026.12.11: Chat messages
     controls = Boxes(controls)   -- 1.0.2: each part in its own box
     AS.Theme.MoreOptions(controls)   -- 0.5.3: the other Fury addons, at the very end (open)
     LAM:RegisterOptionControls("FurysAccountSync_Settings", controls)

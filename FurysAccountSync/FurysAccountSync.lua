@@ -10,7 +10,7 @@
 FurysAccountSync = {
     name        = "FurysAccountSync",
     title       = "Fury's Account Sync",
-    version     = "2026.12.08.03",
+    version     = "2026.12.11.01",
     toolUrl     = "https://github.com/AlbertHoffpauir/FurysAccountSync",
     SCENE       = "FurysAccountSync_Scene",
 }
@@ -145,8 +145,9 @@ local OTHER_SYNC_TEXT = "Synced Account Settings is turned on for this account. 
 ------------------------------------------------------------------------------
 -- Small helpers
 ------------------------------------------------------------------------------
-function AS.Msg(text)
-    AS.Theme.Chat(text)   -- 0.5.4: the shared chat line (LibFury)
+function AS.Msg(text, feature, kind)
+    -- 2026.12.11: feature and kind ("imp" or "minor") let the Chat messages setting quiet a line.
+    AS.Theme.Chat(text, feature, kind)   -- 0.5.4: the shared chat line (LibFury)
 end
 
 function AS.When(ts)
@@ -661,7 +662,7 @@ end
 -- Asks to reload the UI so the addons and the base game read what was just copied into their saved data.
 local function ReloadSoon(rec, auto)
     if IsUnitInCombat("player") then
-        AS.Msg("The addon settings are copied. Type /reloadui after the fight so they load.")
+        AS.Msg("The addon settings are copied. Type /reloadui after the fight so they load.", nil, auto and "imp" or nil)
         return
     end
     -- Set before asking, so the report also shows after a /reloadui you type later.
@@ -709,19 +710,19 @@ local function FinishApply(snap, plan, finished, secondTry, auto)
     local lines = {}
     local function add(text) lines[#lines + 1] = text end
     if finished then
-        AS.Msg("Copied from " .. snap.by .. ": " .. summary .. ".")
+        AS.Msg("Copied from " .. snap.by .. ": " .. summary .. ".", nil, auto and "minor" or nil)
         if left == 1 then
-            AS.Msg("1 thing didn't take. Open /fas to see which.")
+            AS.Msg("1 thing didn't take. Open /fas to see which.", nil, auto and "imp" or nil)
         elseif left > 1 then
-            AS.Msg(left .. " things didn't take. Open /fas to see which.")
+            AS.Msg(left .. " things didn't take. Open /fas to see which.", nil, auto and "imp" or nil)
         end
         add(C_GOOD .. "Copied from " .. snap.by .. " to " .. GetUnitName("player") .. ": " .. summary .. ".|r")
     else
-        AS.Msg("Combat started, so the keybinds stopped part way. Press Apply again after the fight.")
+        AS.Msg("Combat started, so the keybinds stopped part way. Press Apply again after the fight.", nil, auto and "imp" or nil)
         add(C_WARN .. "Combat started, so the keybinds stopped part way. Press Apply again after the fight.|r")
     end
     if plan.keysMissing > 0 then
-        AS.Msg(string.format("%d keybinds belong to addons that aren't turned on here, so they were left out.", plan.keysMissing))
+        AS.Msg(string.format("%d keybinds belong to addons that aren't turned on here, so they were left out.", plan.keysMissing), nil, auto and "minor" or nil)
     end
     add("")
     PlanLines(plan, add)
@@ -771,7 +772,7 @@ function AS.Apply(auto)
     local plan = AS.Plan(false, auto and addonsDone)
     local keys = KeyCount(plan)
     if keys > 0 and IsUnitInCombat("player") then
-        AS.Msg("Keybinds can't be changed in combat. Try again once combat ends.")
+        AS.Msg("Keybinds can't be changed in combat. Try again once combat ends.", nil, auto and "imp" or nil)
         return false
     end
     if AS.PlanCount(plan) == 0 then
@@ -806,7 +807,7 @@ function AS.Apply(auto)
     local calls = KeyCalls(plan)
     if #calls > 20 then
         AS.Msg(string.format("Copying %d keybinds a few at a time. This takes about %d seconds.", keys,
-            zo_ceil(#calls / KEY_BATCH * KEY_PAUSE_MS / 1000)))
+            zo_ceil(#calls / KEY_BATCH * KEY_PAUSE_MS / 1000)), nil, auto and "minor" or nil)
     end
     SendKeybinds(calls, function(finished) FinishApply(snap, plan, finished, false, auto) end)
     return true
@@ -844,7 +845,7 @@ function AS.CopyKeysHere(auto)
         return true
     end
     if IsUnitInCombat("player") then
-        AS.Msg("Keybinds can't be changed in combat. Type /fas keys once combat ends.")
+        AS.Msg("Keybinds can't be changed in combat. Type /fas keys once combat ends.", nil, auto and "imp" or nil)
         return false
     end
     AS.busy = true
@@ -856,17 +857,17 @@ function AS.CopyKeysHere(auto)
         end
         AS.busy = false
         if not finished then
-            AS.Msg("Combat started, so the keybinds stopped part way. Type /fas keys after the fight.")
+            AS.Msg("Combat started, so the keybinds stopped part way. Type /fas keys after the fight.", nil, auto and "imp" or nil)
             return
         end
         rec.chars[GetCurrentCharacterId()] = snap.time
-        AS.Msg(string.format("Copied %d %s from %s.", keys, keys == 1 and "keybind" or "keybinds", from))
+        AS.Msg(string.format("Copied %d %s from %s.", keys, keys == 1 and "keybind" or "keybinds", from), nil, auto and "minor" or nil)
         local left = KeyCount(after)
         if left > 0 then
-            AS.Msg(string.format("%d %s didn't take. Type /fas keys to try again.", left, left == 1 and "keybind" or "keybinds"))
+            AS.Msg(string.format("%d %s didn't take. Type /fas keys to try again.", left, left == 1 and "keybind" or "keybinds"), nil, auto and "imp" or nil)
         end
         if plan.keysMissing > 0 then
-            AS.Msg(string.format("%d keybinds belong to addons that aren't turned on here, so they were left out.", plan.keysMissing))
+            AS.Msg(string.format("%d keybinds belong to addons that aren't turned on here, so they were left out.", plan.keysMissing), nil, auto and "minor" or nil)
         end
         AS.RefreshWindow()
     end
@@ -1221,16 +1222,16 @@ local function OnFirstActivation()
     local firstTime = (rec.seen or 0) == 0
     rec.seen = GetTimeStamp()
     local snap = SV.snapshot
-    if AS.IsMain() and AS.OtherSyncActive() then AS.Msg(OTHER_SYNC_MAIN_TEXT) end
+    if AS.IsMain() and AS.OtherSyncActive() then AS.Msg(OTHER_SYNC_MAIN_TEXT, nil, "imp") end
 
     -- One line, the first time an account logs in with this addon: how to open it.
     if firstTime then
         if not SV.main then
-            AS.Msg("Welcome! Type /fas to set it up. A short Start here guide opens with it the first time. Everything starts turned off.")
+            AS.Msg("Welcome! Type /fas to set it up. A short Start here guide opens with it the first time. Everything starts turned off.", nil, "minor")
         elseif not AS.IsMain() and snap then
-            AS.Msg(SV.main .. " has a setup this account can copy. Type /fas to see what would change. Nothing is copied until you say so.")
+            AS.Msg(SV.main .. " has a setup this account can copy. Type /fas to see what would change. Nothing is copied until you say so.", nil, "minor")
         elseif not AS.IsMain() then
-            AS.Msg("Type /fas to see the setup steps. Nothing is copied until you say so.")
+            AS.Msg("Type /fas to see the setup steps. Nothing is copied until you say so.", nil, "minor")
         end
     end
 
@@ -1249,7 +1250,7 @@ local function OnFirstActivation()
         return
     elseif reloaded then
         local last = rec.last
-        if last and last.summary then AS.Msg("Copied from " .. tostring(SV.main) .. ": " .. last.summary .. ".") end
+        if last and last.summary then AS.Msg("Copied from " .. tostring(SV.main) .. ": " .. last.summary .. ".", nil, reloaded ~= "manual" and "minor" or nil) end
         if reloaded == "manual" and rec.report then
             AS.OpenWindow()
         end
@@ -1272,7 +1273,7 @@ local function OnFirstActivation()
     local addonsDone = not SV.what.addons or (rec.addonsAt or 0) >= AddonStamp(snap)
     if charDone and addonsDone then return end
     if AS.OtherSyncActive() then
-        AS.Msg(OTHER_SYNC_TEXT)
+        AS.Msg(OTHER_SYNC_TEXT, nil, "imp")
         return
     end
     local plan = AS.Plan(false, addonsDone)
