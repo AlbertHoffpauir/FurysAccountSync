@@ -484,6 +484,7 @@ $script:Rules = @{
     'StudsGroupFinderTweaksVars'                    = @{ kind = 'settings' }
     'SurveyZoneListSavedVariables'                  = @{ kind = 'settings' }
     'Untaunted_Save'                                = @{ kind = 'settings' }
+    'VotansMiniMap_Data'                            = @{ kind = 'settings' }
     'WhoPulledVariables'                            = @{ kind = 'settings' }
     'WritWorthyVars'                                = @{ kind = 'settings' }
 
@@ -717,6 +718,7 @@ function Get-MainCharacters($inventory, [string]$main) {
 # Planning: works on in-memory copies only. Nothing is written here.
 # ---------------------------------------------------------------------------------------------
 # $options: @{ Main = '@x'; Alts = @('@y'); Files = @('BeamMeUp.lua', ...); BaseGameFrom = 'Char Name' or $null }
+# BaseGameFrom also goes to the main account's other characters (0.2.10).
 # Returns one entry per file that would change: Name, Path, NewText, Changes (list of strings).
 function New-FasPlan($inventory, $options) {
     $plan = @()
@@ -774,6 +776,22 @@ function New-FasPlan($inventory, $options) {
                                 $charNode.Set($part, $src.Clone())
                                 $changes.Add("$alt / $(UnQ $charKey): $(UnQ $part)")
                             }
+                        }
+                    }
+                }
+                # 0.2.10: the main account's other characters take the same character from the main.
+                $fromKey = Q $options.BaseGameFrom
+                for ($c = 0; $c -lt $mainAcct.Keys.Count; $c++) {
+                    $charKey = $mainAcct.Keys[$c]
+                    if ($charKey -eq '"$AccountWide"' -or $charKey -eq $fromKey) { continue }
+                    $charNode = $mainAcct.Values[$c]
+                    if (-not $charNode.IsTable) { continue }
+                    foreach ($part in $script:BaseGameCharacterParts) {
+                        $src = $fromChar.Get($part)
+                        if (-not $src) { continue }
+                        if (-not [FuryAS.Sv]::Same($src, $charNode.Get($part))) {
+                            $charNode.Set($part, $src.Clone())
+                            $changes.Add("$($options.Main) / $(UnQ $charKey): $(UnQ $part)")
                         }
                     }
                 }

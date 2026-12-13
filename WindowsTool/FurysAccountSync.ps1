@@ -16,7 +16,7 @@
 param([string]$Live, [string]$SelfTest, [switch]$KeepConsole, [switch]$Launch, [switch]$Detached)
 
 $ErrorActionPreference = 'Stop'
-$toolVersion = '0.2.9'
+$toolVersion = '0.2.11'
 
 # Anything that goes wrong while the window is being built is shown instead of the window just closing.
 # Started by the .cmd file: start this script again in a process of its own with no console window,
@@ -176,14 +176,14 @@ $form.Controls.Add((New-Label 'Base game:' 20 400 260 24 $col.Blue $fontBold))
 $baseCheck = New-Object System.Windows.Forms.CheckBox
 $baseCheck.Text = 'Chat, meters, quest tracker, HUD'; $baseCheck.Left = 20; $baseCheck.Top = 426; $baseCheck.Width = 260
 $baseCheck.ForeColor = $col.Text
-$tip.SetToolTip($baseCheck, "Copies the place and size of the chat window, and the place of the quest tracker and the frame rate and ping meters, from one of your main's characters to every character on the ticked accounts. Also copies where the HUD windows sit that the main moved in the game's own HUD editor (kept once per account).")
+$tip.SetToolTip($baseCheck, "Copies the place and size of the chat window, and the place of the quest tracker and the frame rate and ping meters, from one of your main's characters to every character on the ticked accounts and to the main account's other characters. Also copies where the HUD windows sit that the main moved in the game's own HUD editor (kept once per account).")
 $form.Controls.Add($baseCheck)
 $form.Controls.Add((New-Label 'from this character:' 38 454 240 22 $col.Sub))
 $charBox = New-Object System.Windows.Forms.ComboBox
 $charBox.Left = 38; $charBox.Top = 478; $charBox.Width = 242
 $charBox.DropDownStyle = [System.Windows.Forms.ComboBoxStyle]::DropDownList
 $charBox.BackColor = $col.Void; $charBox.ForeColor = $col.Text; $charBox.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
-$tip.SetToolTip($charBox, "The main's character whose chat window, meters and quest tracker positions the others get. HUD positions come from the main account whichever character you pick.")
+$tip.SetToolTip($charBox, "The main's character whose chat window, meters and quest tracker positions the others get, the main account's other characters included. HUD positions come from the main account whichever character you pick.")
 $form.Controls.Add($charBox)
 
 $note = New-Label ("Game settings, keybinds and chat colors are copied in game by the Fury's Account Sync addon. " +

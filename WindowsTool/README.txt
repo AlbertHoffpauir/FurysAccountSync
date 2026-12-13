@@ -16,7 +16,8 @@ What it does
 Makes your other ESO accounts on this PC match your main one:
   - every addon's settings and window positions (Bandits, Perfect Pixel, pChat, Combat Alerts and so on)
   - optionally, the base game's chat window place and size, and the quest tracker and meter positions,
-    copied from one of your main's characters to every character on the other accounts, plus where
+    copied from one of your main's characters to every character on the other accounts and to the main
+    account's other characters, plus where
     the HUD windows sit that you moved with the game's own HUD editor (kept once per account)
 
 Game settings, keybinds and chat colors are copied in game by the Fury's Account Sync addon. The addon can
@@ -24,7 +25,7 @@ also copy addon settings in game, for addons that are turned on for the account.
 addon in the folder, turned on or not, and makes a full backup first.
 Graphics and sound are already the same for every account on one PC.
 
-Version 0.2.9
+Version 0.2.11
 
 Where to put it
 ---------------
@@ -81,6 +82,11 @@ To keep the black window showing all the time, run
 
 Changes
 -------
+0.2.11 Knows the minimap addon (VotansMiniMap): its place, size and look can be copied like other addon
+       settings. Tick it in the addon list.
+0.2.10 The "Chat, meters, quest tracker, HUD" box now also gives the main account's other characters
+       the chosen character's chat window place and size, frame rate and ping meter and quest tracker.
+       Before, only the other accounts got them.
 0.2.9  Starts faster from the second start on. The tool's helper code was built again at every start,
        which took a second or more; it is now built once and kept in
        %LOCALAPPDATA%\FurysAccountSync. Looking through the saved files for your accounts is faster too.

@@ -10,7 +10,7 @@
 FurysAccountSync = {
     name        = "FurysAccountSync",
     title       = "Fury's Account Sync",
-    version     = "2026.12.11.01",
+    version     = "2026.12.12.03",
     toolUrl     = "https://github.com/AlbertHoffpauir/FurysAccountSync",
     SCENE       = "FurysAccountSync_Scene",
 }
@@ -68,6 +68,7 @@ local function Defaults()
         mainChar     = nil,     -- characterId of the main character: automatic snapshots only come from it
         mainCharName = nil,
         mainKeys     = false,   -- the main account's other characters take the main character's keybinds at login
+        mainLayout   = false,   -- ... and its chat window, frame rate meter and quest tracker (2026.12.12.03)
         builds_on    = false,   -- Character builds section
         buildParts   = { skills = true, cp = true, quick = true, gear = false },   -- what Load build puts on the character
     }
@@ -377,7 +378,7 @@ end
 -- A snapshot you take with the button makes the character you're on the main character.
 function AS.TakeSnapshot(quiet, auto)
     if not AS.IsMain() then
-        if not quiet then AS.Msg("Only the main account takes snapshots. Make this account the main first (Account Sync settings > Main account).") end
+        if not quiet then AS.Msg("Only the main account takes snapshots. Press Make this the main first (Account Sync settings > Main account).") end
         return false
     end
     if auto and not AS.IsMainChar() then return false end
@@ -817,7 +818,14 @@ end
 -- the main character is missing on the others. This gives the character you're on the main
 -- character's keybinds, game and addon keys alike. Only keybinds: nothing else is touched.
 -- auto: called at login. Quiet when nothing differs.
-function AS.CopyKeysHere(auto)
+function AS.CopyKeysHere(auto, after)
+    local done = AS.CopyKeysNow(auto, function() if after then after() end end)
+    if not done and after then after() end
+    return done
+end
+
+-- Returns true once the copy is under way; then whenDone runs when it ends. False: nothing started.
+function AS.CopyKeysNow(auto, whenDone)
     local snap = SV.snapshot
     if not AS.IsMain() then
         if not auto then AS.Msg("This works on the main account's characters. Other accounts copy with Apply.") end
@@ -842,6 +850,7 @@ function AS.CopyKeysHere(auto)
     if keys == 0 then
         rec.chars[GetCurrentCharacterId()] = snap.time
         if not auto then AS.Msg("This character already has the same keybinds as " .. from .. ".") end
+        whenDone()
         return true
     end
     if IsUnitInCombat("player") then
@@ -858,6 +867,7 @@ function AS.CopyKeysHere(auto)
         AS.busy = false
         if not finished then
             AS.Msg("Combat started, so the keybinds stopped part way. Type /fas keys after the fight.", nil, auto and "imp" or nil)
+            whenDone()
             return
         end
         rec.chars[GetCurrentCharacterId()] = snap.time
@@ -870,8 +880,52 @@ function AS.CopyKeysHere(auto)
             AS.Msg(string.format("%d keybinds belong to addons that aren't turned on here, so they were left out.", plan.keysMissing), nil, auto and "minor" or nil)
         end
         AS.RefreshWindow()
+        whenDone()
     end
     SendKeybinds(KeyCalls(plan), function(finished) finish(finished, false) end)
+    return true
+end
+
+-- 2026.12.12.03: the main account's other characters take the main character's chat window place and
+-- size, frame rate and ping meter and quest tracker. The game reads them when the UI loads, so a
+-- reload pop-up follows. auto: called at login, quiet when nothing differs.
+function AS.CopyLayoutHere(auto)
+    if not AS.IsMain() then
+        if not auto then AS.Msg("This works on the main account's characters. Other accounts copy with Apply.") end
+        return false
+    end
+    local from = AS.MainCharName()
+    if not from then
+        if not auto then AS.Msg("There is no main character yet. Log in on your main character and press Take snapshot.") end
+        return false
+    end
+    if AS.IsMainChar() then
+        if not auto then AS.Msg("This is the main character. The others copy its chat window and meters.") end
+        return false
+    end
+    if AS.busy then
+        if not auto then AS.Msg("Still copying. Give it a moment.") end
+        return false
+    end
+    local list = AS.MainLayoutPlan()
+    if #list == 0 then
+        if not auto then AS.Msg("This character's chat window and meters already match " .. from .. ".") end
+        return true
+    end
+    AS.CopyMainLayout(list)
+    local names = {}
+    for _, part in ipairs(list) do names[#names + 1] = part.name end
+    local what = table.concat(names, ", ")
+    AS.Msg("Copied " .. what .. " from " .. from .. ".", nil, auto and "minor" or nil)
+    if IsUnitInCombat("player") then
+        AS.Msg("They show after a /reloadui once the fight ends.", nil, auto and "imp" or nil)
+        return true
+    end
+    AskReload("Fury's Account Sync",
+        "This character now has " .. from .. "'s " .. what .. ". They show after a UI reload (a few seconds).\n\nReload now? With Cancel they show at your next /reloadui or login. Moving those windows before then keeps where you move them instead.",
+        "Reload now",
+        function() ReloadUI("ingame") end,
+        function() AS.Msg("The copied windows show at your next /reloadui or login.") end)
     return true
 end
 
@@ -1259,10 +1313,12 @@ local function OnFirstActivation()
 
     -- Older installs knew the main character only by name: remember its id once it logs in.
     if AS.IsMain() and not SV.mainChar and snap and snap.char == GetUnitName("player") then SetMainChar() end
-    -- The main account's other characters take the main character's keybinds (0.5.7, off by default).
-    if AS.IsMain() and SV.mainKeys and snap and not AS.IsMainChar() then
+    -- The main account's other characters take the main character's keybinds (0.5.7) and chat window
+    -- and meters (2026.12.12.03), both off by default. Keybinds first: the window copy may reload.
+    if AS.IsMain() and (SV.mainKeys or SV.mainLayout) and snap and not AS.IsMainChar() then
         if AS.OtherSyncActive() then return end
-        AS.CopyKeysHere(true)
+        local function layout() if SV.mainLayout then AS.CopyLayoutHere(true) end end
+        if SV.mainKeys then AS.CopyKeysHere(true, layout) else layout() end
         return
     end
 
@@ -1304,6 +1360,8 @@ local function Slash(arg)
         AS.Apply()
     elseif arg == "keys" then
         AS.CopyKeysHere()
+    elseif arg == "windows" then
+        AS.CopyLayoutHere()
     elseif arg == "undo" then
         AS.Undo()
     elseif arg == "settings" then
@@ -1323,6 +1381,7 @@ local function Slash(arg)
         AS.Msg("/fas snapshot  take a snapshot on the main account")
         AS.Msg("/fas apply  copy the main's snapshot to this character")
         AS.Msg("/fas keys  on the main account: give this character the main character's keybinds")
+        AS.Msg("/fas windows  on the main account: give this character the main character's chat window and meters")
         AS.Msg("/fas undo  put back this account's own addon settings; /fas undo NAME just one addon's")
         AS.Msg("/fas report  make a line to paste into a bug report")
         AS.Msg("/fas settings  open the settings")
