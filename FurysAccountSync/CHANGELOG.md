@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.13.01
+- **Review fixes (ESOUI addon check):** the window icon is now a compressed texture (DXT5, 4 KB instead of 16 KB; looks the same). The champion star answer is only listened for while a build load waits for it, instead of from the moment the addon loads. One needless fallback in reading champion stars is gone, and a variable in the keybind copy has a clearer name. Nothing changes in what the addon does.
+- **Needs LibFury 2026.12.12.08** (the current one). In Minion, update LibFury too.
+
 ## 2026.12.12.03
 - **Minimap on the list:** Votan's Minimap settings (place, size and look) can now be copied. Tick it in Account Sync settings > Which addons. Its per-character part (map shown or hidden) stays as each character has it.
 - **Windows tool 0.2.11** knows it too.

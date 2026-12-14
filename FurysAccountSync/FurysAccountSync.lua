@@ -10,7 +10,7 @@
 FurysAccountSync = {
     name        = "FurysAccountSync",
     title       = "Fury's Account Sync",
-    version     = "2026.12.12.03",
+    version     = "2026.12.13.01",
     toolUrl     = "https://github.com/AlbertHoffpauir/FurysAccountSync",
     SCENE       = "FurysAccountSync_Scene",
 }
@@ -495,15 +495,15 @@ function AS.Plan(gameOnly, skipAddons, keysOnly)
             end)
             for _, e in ipairs(plan.bind) do
                 local combo = Combo(e[5], e[6], e[7], e[8], e[9])
-                local other = held[e[1] .. "|" .. combo]
-                if other then
-                    local slotKey = other[1] .. ":" .. other[2] .. ":" .. other[3] .. ":" .. other[4]
-                    local sameSlot = (other[2] == e[2] and other[3] == e[3] and other[4] == e[4])
+                local holder = held[e[1] .. "|" .. combo]
+                if holder then
+                    local slotKey = holder[1] .. ":" .. holder[2] .. ":" .. holder[3] .. ":" .. holder[4]
+                    local sameSlot = (holder[2] == e[2] and holder[3] == e[3] and holder[4] == e[4])
                     -- left alone when the main really has this key on both actions
-                    if not sameSlot and not changing[slotKey] and wanted[other[10] .. "#" .. other[4]] ~= combo then
+                    if not sameSlot and not changing[slotKey] and wanted[holder[10] .. "#" .. holder[4]] ~= combo then
                         changing[slotKey] = true
-                        other.takenBy = e[10]
-                        plan.steal[#plan.steal + 1] = other
+                        holder.takenBy = e[10]
+                        plan.steal[#plan.steal + 1] = holder
                     end
                 end
             end
