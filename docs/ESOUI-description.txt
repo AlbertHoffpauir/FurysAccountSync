@@ -10,7 +10,7 @@
 
 [CENTER][SIZE="6"][FONT="Georgia"][COLOR="#A08CFF"][B]Fury's Account Sync[/B][/COLOR][/FONT][/SIZE]
 [SIZE="3"][COLOR="#5CC2FF"][I]Set up one account. Every other account on your PC matches it.[/I][/COLOR][/SIZE][/CENTER]
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [COLOR="#A08CFF"][B]Account Sync[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [COLOR="#A08CFF"][B]Account Sync[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]
 
 [QUOTE][COLOR="#5CC2FF"][B]New:[/B][/COLOR] [URL="https://www.esoui.com/downloads/info5131.html"][B]Fury's Command Center[/B][/URL] is out (optional): a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each. In Minion, search for Fury's Command Center. Fury's Addons Menu is retired: you can uninstall it.[/QUOTE]
 [B]Play more than one account on the same PC?[/B] Set up your main account the way you like it, and your other accounts copy it: the game's settings pages, every keybind, the chat look, addon settings and window positions. Character builds are saved once and loaded onto any character on any account.
@@ -49,7 +49,7 @@ ESO keeps its settings, keybinds and chat colors [B]per character[/B], and every
 [*][COLOR="#A08CFF"][B]Chat look:[/B][/COLOR]  The color of every chat channel, the text size and how far the window fades.
 [*][COLOR="#A08CFF"][B]Addon settings:[/B][/COLOR]  Options, colors and window positions of about 75 addons, each with its own tickbox. Their stats, logs and collected data stay.
 [*][COLOR="#A08CFF"][B]Window layout:[/B][/COLOR]  Where the base game's chat window, meters and quest tracker sit, and where you moved the HUD windows with the game's own HUD editor.
-[*][COLOR="#A08CFF"][B]Character builds:[/B][/COLOR]  Skill bars, champion stars, quickslots and gear, saved by name. You tick which parts to load, and a build can be shared as text.
+[*][COLOR="#A08CFF"][B]Character builds:[/B][/COLOR]  Skill bars, champion stars, quickslots and gear, saved by name. You tick which parts to load, and a build can be shared as text. [B]Moving to [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Fury's Armory[/URL][/B], which does builds better: with it on, your builds go there by themselves.
 [/LIST][/QUOTE]
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Getting started[/B][/COLOR][/FONT][/SIZE]
@@ -105,6 +105,7 @@ The game also keeps the chat window's place and size, the frame rate and ping me
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Character builds[/B][/COLOR][/FONT][/SIZE]
 [COLOR="#B4B0D8"][I]Tick "Character builds" in the settings. Starts turned off.[/I][/COLOR]
 [LIST]
+[*][B]Moving to [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Fury's Armory[/URL]:[/B] it has better build features (full skills, attributes and champion points, gear from the bank, more builds than armory slots). With Fury's Armory on, your builds are brought over to it as shared builds and this section steps aside. Your saved builds here are never changed.
 [*][B]Save build[/B] saves this character's front and back skill bars, champion point stars, quickslot wheel and worn gear under a name.
 [*][B]Load build[/B] puts a saved build on the character you're on, out of combat. Every account on the PC can load it.
 [*]The tickboxes under it choose what gets loaded: [B]Skill bars[/B], [B]Champion stars[/B], [B]Quickslots[/B], [B]Gear[/B]. Gear starts turned off. It is put on from the character's bag, and a piece of the same item, trait and quality counts.
@@ -163,9 +164,10 @@ Addons read their settings when the UI loads. The reload only happens when addon
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
 [LIST]
+[*][URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"][B]Fury's Armory[/B][/URL]: more builds than the armory has slots: unlimited variations of skills, bars, attributes, gear and champion points, loaded with a step-by-step checklist.
+[*][URL="https://www.esoui.com/downloads/info5078.html"][B]Fury's Character Tracker[/B][/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
 [*][URL="https://www.esoui.com/downloads/info5131.html"][B]Fury's Command Center[/B][/URL]: a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each.
 [*][URL="https://www.esoui.com/downloads/info5063.html"][B]Fury's Guild Toolset[/B][/URL]: an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
-[*][URL="https://www.esoui.com/downloads/info5078.html"][B]Fury's Character Tracker[/B][/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
 [*][URL="https://www.esoui.com/downloads/info5099.html"][B]Fury's Inventory Ledger[/B][/URL]: every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
 [*][URL="https://www.esoui.com/downloads/info5115.html"][B]Fury's Quality of Life[/B][/URL]: small comforts for everyday play: Select all when you deconstruct, a fishing bite alert with the right bait, a queue alert and a lock for everything you wear.
 [*][URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"][B]Fury's Tank Tools[/B][/URL]: for tanks: a warning when your target isn't taunted, a taunt list with timers, a meter, a page with your mitigation against the caps, and a full breakdown of every fight you can save.
@@ -176,4 +178,4 @@ All free here on ESOUI and in Minion.
 Bug reports and ideas are welcome in the comments.
 Source code: [URL="https://github.com/AlbertHoffpauir/FurysAccountSync"]GitHub[/URL]
 
-[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [COLOR="#A08CFF"][B]Account Sync[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]
+[CENTER][SIZE="1"][COLOR="#B4B0D8"]FURY'S ADDONS[/COLOR]   [COLOR="#A08CFF"][B]Account Sync[/B][/COLOR]   |   [URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Armory[/URL]   |   [URL="https://www.esoui.com/downloads/info5078.html"]Character Tracker[/URL]   |   [URL="https://www.esoui.com/downloads/info5131.html"]Command Center[/URL]   |   [URL="https://www.esoui.com/downloads/info5063.html"]Guild Toolset[/URL]   |   [URL="https://www.esoui.com/downloads/info5099.html"]Inventory Ledger[/URL]   |   [URL="https://www.esoui.com/downloads/info5115.html"]Quality of Life[/URL]   |   [URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Tank Tools[/URL][/SIZE][/CENTER]
