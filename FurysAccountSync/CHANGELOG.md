@@ -1,8 +1,5 @@
 # Changelog
 
-## 2026.12.17.03
-- **Keys in Controls:** this addon's keys now sit under one **Fury's Addons** header in Controls > Keybindings, together with the other Fury addons' keys, each named with its addon first (for example "Account Sync - ..."). Keys you already set stay set.
-
 ## 2026.12.17.02
 - **Builds: a moving notice.** The builds section in /fas and its settings box say that character builds are moving to Fury's Armory, which has better build features (full skills, attributes and champion points, gear from the bank, more builds than armory slots). Shown to everyone, with or without Fury's Armory.
 
