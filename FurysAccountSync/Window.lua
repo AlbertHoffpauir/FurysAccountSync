@@ -18,7 +18,7 @@ local replaceArmed       -- name of the build Save build asked about replacing
 local reportShown = false   -- the report line's box sits under the buttons until the window closes
 local note        -- one-off line shown above the preview (e.g. "the main's setup changed")
 
-ZO_CreateStringId("SI_BINDING_NAME_FURYSACCOUNTSYNC_TOGGLE", "Open/close the window")
+ZO_CreateStringId("SI_BINDING_NAME_FURYSACCOUNTSYNC_TOGGLE", "Account Sync - Open/close the window")
 
 ------------------------------------------------------------------------------
 -- Start here (0.5.2): one page on how it works, the same window as every Fury addon.

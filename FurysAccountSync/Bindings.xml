@@ -1,6 +1,6 @@
 <Bindings>
     <Layer name="SI_KEYBINDINGS_LAYER_GENERAL">
-        <Category name="Fury's Account Sync">
+        <Category name="Fury's Addons">
             <Action name="FURYSACCOUNTSYNC_TOGGLE">
                 <Down>FurysAccountSync.ToggleWindow()</Down>
             </Action>
