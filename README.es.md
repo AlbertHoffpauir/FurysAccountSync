@@ -1,0 +1,181 @@
+# Fury's Account Sync
+
+[English](README.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | **Español** | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
+
+*Traducción automática del README en inglés. Si hay diferencias, vale el original en inglés. El addon muestra sus textos en el idioma de tu cliente del juego.*
+
+**Sobre la IA:** el código de este addon se escribió con la ayuda de un asistente de programación con IA (Claude de Anthropic), a partir de mis diseños e instrucciones. Pruebo cada versión en el juego con mis propias cuentas antes de publicarla, y la mantengo. Por favor, informa de cualquier problema en los comentarios.
+
+<!-- md-only -->
+**Configura una cuenta. Las demás la copian.**
+<!-- /md-only -->
+
+¿Tienes más de una cuenta en este PC? Configurar cada una igual lleva una eternidad. Account Sync lo hace por ti. Configuras una cuenta como te gusta. Tus otras cuentas la copian: ajustes del juego, atajos, aspecto del chat, ajustes de addons y dónde están tus ventanas. Tú eliges qué. No cambia nada en ninguna cuenta hasta que tú lo digas allí.
+
+## Lo que necesitas
+
+Necesitas dos pequeñas bibliotecas. Son gratis, y el addon no se carga sin ellas. Minion 3 no añade las bibliotecas por ti, así que busca cada una en Minion e instálala.
+
+- [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más nueva). Crea la página de ajustes.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.17.06 o más nueva). Guarda el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
+
+El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando.
+
+## Tus primeros diez minutos
+
+1. Instala el addon y las dos bibliotecas en este PC. Todas las cuentas de este PC usan la misma carpeta de addons, así que solo lo haces una vez.
+2. Inicia sesión en tu **cuenta principal**: aquella a la que deben parecerse las demás.
+3. Escribe `/fas` y pulsa Intro. Se abre la ventana, y la primera vez también se abre la guía **Empieza aquí**. Síguela.
+4. Pulsa **Hacer principal esta cuenta** y luego **Tomar instantánea**. Una instantánea es una copia guardada de la configuración de la principal.
+5. Cierra sesión. Inicia sesión en otra cuenta y escribe `/fas`. La ventana lista exactamente lo que cambiaría. Aún no ha cambiado nada.
+6. ¿Te convence la lista? Pulsa **Aplicar a este personaje**.
+
+Eso es todo. Para que los cambios posteriores lleguen solos, haz clic en **Al iniciar sesión** en esa cuenta hasta que diga **Preguntarme** o **Automático**.
+
+## La guía «Empieza aquí»
+
+Empieza aquí es un recorrido corto que te guía por el addon paso a paso. Cada paso tiene una idea y unas pocas líneas que leer. La mayoría de los pasos tienen interruptores y botones reales, así que puedes probar cosas sobre la marcha. Lo que ajustas en la guía queda ajustado de verdad.
+
+- Se abre sola la primera vez que abres la ventana `/fas`.
+- Puedes ir **Atrás**, **Siguiente** o **Saltar** en cualquier momento.
+- No cambia nada en ninguna cuenta hasta que tú lo digas allí. La instantánea automática lleva la etiqueta **(sugerida)** como un buen primer intento. Para empezar, solo están marcadas las cosas seguras de copiar: las páginas de ajustes del juego, los atajos y el aspecto del chat.
+- El último paso te dice qué hacer a continuación en la cuenta en la que estás, y lista lo que está marcado para copiar.
+- ¿Otra vez? Haz clic en **Empieza aquí** en la barra de título de la ventana, o escribe `/fas start`.
+
+Los pasos: qué hace, elegir tu cuenta principal, los personajes de tu cuenta principal, tus otras cuentas, qué copiar, qué addons, cómo copiar, qué hacer si algo va mal y la herramienta de Windows.
+
+## Cómo funciona
+
+Todas las cuentas del mismo PC comparten el archivo guardado de este addon. Tu cuenta principal toma una instantánea de su configuración. Tus otras cuentas la copian cuando inician sesión.
+
+- En la principal, la ventana te avisa cuando algo ha cambiado desde la última instantánea, para que sepas cuándo tomar una nueva. O activa **Tomar instantánea automáticamente** y olvídate. Toma una nueva cada vez que cierras sesión, recargas o cambias de zona.
+- En la principal, la ventana también lista tus otras cuentas y si tienen la instantánea más nueva.
+- El juego guarda los ajustes, los atajos y los colores del chat **por personaje**. Así que cada personaje copia una vez. Con **Automático**, eso pasa solo la primera vez que cada personaje inicia sesión después de una instantánea nueva.
+- Después de copiar, la ventana lista lo que se copió y todo lo que el juego no aceptó.
+
+**Al iniciar sesión** (en cada una de tus otras cuentas):
+
+- **Desactivado:** no pasa nada solo. Abre `/fas` y pulsa Aplicar cuando quieras.
+- **Preguntarme:** al iniciar sesión se abre la ventana, muestra lo que cambiaría y te espera.
+- **Automático:** al iniciar sesión copia solo, una vez por cada personaje.
+
+## Lo que puede copiar
+
+Marca qué copiar en ajustes de Account Sync > 3. Qué copiar.
+
+- **Las páginas de Ajustes del juego:** Jugabilidad, Cámara, Interfaz, Placas de nombre, Social, Combate y Accesibilidad. Cada página se puede marcar por separado.
+- **Atajos**, incluidos los atajos de addons. El atajo de un addon se copia en cuanto ese addon está activado en la cuenta.
+- **Aspecto del chat:** colores del chat, tamaño del texto del chat y cuánto se desvanece la ventana de chat.
+- **Ajustes de addons** (empieza desactivado): los ajustes de la principal para cada addon marcado que está activado en la cuenta. Cosas como opciones, colores y posiciones de ventanas. Las estadísticas, registros y datos recogidos de un addon se quedan como los tiene cada cuenta. Los addons que solo guardan datos (inventarios, conocimientos, historial de la hermandad y similares) nunca se tocan.
+- **Ventana de chat, medidores, rastreador de misiones y HUD** (empieza desactivado): dónde están la ventana de chat del juego, los medidores de FPS y latencia y el rastreador de misiones, y las ventanas del HUD que moviste en el propio editor de HUD del juego (la barra de acción, las barras de salud, los efectos, los marcos de grupo y similares).
+
+Los gráficos y el sonido no se copian, porque todas las cuentas del mismo PC ya los comparten.
+
+Copiar ajustes de addons o posiciones de ventanas termina con una recarga de la interfaz. Eso es lo que hace que los addons los carguen. Antes pregunta una ventana emergente. Si pulsas Cancelar, se cargan en tu próxima recarga o inicio de sesión.
+
+**HarvestMap** también se copia: qué marcadores se muestran, los filtros, los tamaños y los colores. Necesita tener activados los "account-wide settings" de HarvestMap en la principal. Sus ubicaciones de marcadores recogidas no se tocan.
+
+## Cuidado con los ajustes de addons
+
+**Copiar ajustes de addons puede romper un addon.** Algunos addons guardan cosas que son de una sola cuenta o de un solo personaje junto con sus ajustes. Así que ve despacio:
+
+1. En ajustes de Account Sync > 4. Qué addons, marca un addon.
+2. Cópialo y luego revisa ese addon en el juego.
+3. ¿Todo bien? Marca el siguiente.
+
+Para empezar, solo está marcado un pequeño conjunto de addons conocidos. **Marcar solo el conjunto inicial** vuelve a eso. **Desmarcar todo** lo desmarca todo.
+
+Un addon que no está en la lista se deja como está. En ajustes de Account Sync > **Addons que no están en la lista** puedes añadir uno por el nombre con el que guarda sus ajustes. Entonces se copia todo lo que guarda para toda la cuenta, datos incluidos, así que añade solo addons que guarden ajustes.
+
+## Los personajes de tu cuenta principal
+
+El juego guarda los atajos, los ajustes del juego y la posición de la ventana de chat por separado para cada personaje. Así que una tecla o un ajuste que cambias en un personaje falta en los demás. Tres interruptores en ajustes de Account Sync > 1. Cuenta principal lo arreglan en tu cuenta principal. Todos empiezan desactivados.
+
+- **Mismos atajos en todos los personajes de esta cuenta:** cada uno de los otros personajes de la cuenta principal toma los atajos del personaje principal cuando inicias sesión con él, tanto los del juego como los de addons. Pon tus teclas en el personaje principal. `/fas keys` las copia al momento.
+- **Chat y medidores en el mismo sitio en todos los personajes:** cada uno de los otros personajes de la cuenta principal toma del personaje principal la posición y el tamaño de la ventana de chat, el medidor de FPS y latencia y el rastreador de misiones cuando inicias sesión con él. Una ventana emergente pide recargar la interfaz para que se vean. `/fas windows` los copia al momento.
+- **Mismos ajustes del juego en todos los personajes de esta cuenta:** cada uno de los otros personajes de la cuenta principal toma los ajustes del juego y los colores, el tamaño del texto y el desvanecimiento del chat del personaje principal cuando inicias sesión con él (el Historial de botín, por ejemplo). Sigue las páginas marcadas en 3. Qué copiar. No hace falta recargar. El botón **Copiar ajustes aquí** o `/fas game` los copia al momento.
+
+El personaje principal es el último con el que pulsaste **Tomar instantánea**. Las instantáneas automáticas solo vienen de él.
+
+## Si algo va mal
+
+- **Deshacer copias de addons** (ajustes de Account Sync, o `/fas undo`) restaura los ajustes de addons y las posiciones de ventanas que esta cuenta tenía antes de su primera copia. Funciona durante un mes después de esa primera copia.
+- **Deshacer un addon:** escribe su nombre en el cuadro del mismo sitio, o `/fas undo NAME`. Solo ese addon vuelve atrás, y se desmarca.
+- **Crear línea de informe** (ajustes de Account Sync > Si algo va mal, o `/fas report`): una línea para copiar y pegar en un comentario en ESOUI, con lo que salió mal. No contiene nombres de cuentas ni de personajes.
+- La **herramienta de Windows** también puede restaurar una copia de seguridad.
+
+## Si usas Synced Account Settings
+
+Desactívalo, o desmarca su opción Sync. En cualquier cuenta en la que pulsaste su botón Save, restaura sus propios ajustes y atajos guardados tras cada inicio de sesión. En la principal, eso puede borrar un cambio antes de que se tome la instantánea, y este addon te avisa allí. En una cuenta que copia la principal, deshace la copia, así que este addon no copia nada allí mientras esté activado, y lo dice.
+
+## Builds de personaje (pasan a Fury's Armory Toolset)
+
+Las builds de personaje pasan a [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html), que hace las builds mejor. Con Fury's Armory Toolset activado, tus builds pasan a él como builds compartidas y esta parte se hace a un lado. Tus builds guardadas aquí nunca se cambian.
+
+Sin Fury's Armory Toolset, activa **Builds de personaje** en los ajustes de Account Sync para tener una sección de builds en `/fas`:
+
+- **Guardar build** guarda con un nombre las barras de habilidades principal y secundaria, las estrellas de campeón, la rueda de accesos rápidos y el equipo puesto de este personaje.
+- **Cargar build** pone una build guardada en el personaje en el que estás, fuera de combate. Todas las cuentas de este PC pueden cargarla.
+- Las casillas eligen qué se carga: barras de habilidades, estrellas de campeón, accesos rápidos, equipo. El equipo empieza desactivado. Se pone desde la bolsa del personaje. Vale una pieza del mismo objeto, rasgo y calidad.
+- **Mostrar como texto** convierte una build en una línea de texto para copiar con Ctrl+C. **Añadir desde texto** añade una build pegada en el mismo cuadro.
+- Todo lo que no encaja se omite y se lista: habilidades de otra clase, habilidades aún no desbloqueadas, estrellas de campeón no desbloqueadas, objetos que no están en la bolsa, recuerdos o monturas que no tienes. Si el personaje tiene otra transformación de una habilidad, se pone su propia transformación. Los puntos gastados en habilidades y en los árboles de campeón no se cambian.
+
+## La herramienta de Windows (opcional)
+
+Una herramienta de Windows aparte copia ajustes de addons con el juego cerrado. Úsala para addons que no están activados en una cuenta o no están en la lista de este addon, y cuando quieras antes una copia de seguridad completa. Consíguela con **Obtener las herramientas de Windows** en ajustes de Account Sync > Herramientas de Windows, o con el enlace de la página de ESOUI. Primero hace una copia de seguridad, muestra exactamente lo que va a cambiar, nunca copia datos de addons (inventarios, conocimientos, historial de la hermandad y similares) y puede deshacer.
+
+## Solo cambia lo que tú le dices
+
+Copiar ajustes de addons empieza desactivado. Una vez que lo activas, copia cuando pulsas **Aplicar**, o solo al iniciar sesión en una cuenta en la que tú mismo pusiste **Al iniciar sesión** en **Automático**. Solo cambia los ajustes guardados de otros addons, nunca su código. La herramienta de Windows no hace nada a menos que la ejecutes.
+
+## Ajustes
+
+Ábrelos con el engranaje de la ventana, o Ajustes > Addons > Fury's Account Sync, o `/fas settings`. Cada parte tiene su propia caja. Haz clic en una caja para abrirla. Las cuatro primeras están en el orden en que las configuras.
+
+- **1. Cuenta principal:** hacer esta la principal, instantánea automática, mismos atajos, chat y medidores en el mismo sitio y mismos ajustes del juego en todos los personajes.
+- **2. Esta cuenta:** qué pasa al iniciar sesión cuando la principal tiene una instantánea más nueva.
+- **3. Qué copiar:** páginas de ajustes del juego, atajos, aspecto del chat, ajustes de addons, posiciones de ventanas.
+- **4. Qué addons:** una casilla para cada addon cuyos ajustes se pueden copiar.
+- **Deshacer copias de addons**, **Addons que no están en la lista**, **Builds de personaje**, **Si algo va mal**, **Herramientas de Windows** y **Mensajes del chat**.
+
+## Comandos
+
+- `/fas` abre la ventana
+- `/fas start` la guía Empieza aquí
+- `/fas guide` cómo funciona, en una página
+- `/fas snapshot` toma una instantánea (cuenta principal)
+- `/fas apply` copia la instantánea de la principal a este personaje
+- `/fas keys` en la cuenta principal: da a este personaje los atajos del personaje principal
+- `/fas windows` en la cuenta principal: da a este personaje las posiciones de la ventana de chat y los medidores del personaje principal
+- `/fas game` en la cuenta principal: da a este personaje los ajustes del juego y el aspecto del chat del personaje principal
+- `/fas undo` restaura los ajustes de addons y las posiciones de ventanas que la cuenta tenía antes de copiar
+- `/fas undo NAME` restaura los ajustes de un addon y lo desmarca
+- `/fas report` una línea para pegar en un comentario cuando algo va mal
+- `/fas settings` o `/fassettings` abre los ajustes
+- `/fas help` lista los comandos
+
+**Tecla:** pulsa Esc, haz clic en **Controles** y luego en **Fury's Addons**. Bajo **Fury's Account Sync** puedes poner una tecla para abrir la ventana.
+
+## Opcional: Fury's Command Center
+
+Con [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) instalado, este addon añade dos fichas a la barra del Command Center: cuentas sin sincronizar (activada desde el principio), y cuándo sincronizaste por última vez.
+
+## Datos guardados
+
+`SavedVariables\FurysAccountSync.lua`. Un solo archivo que comparten todas las cuentas de este PC. Nada sale de tu PC.
+
+## Más de Fury
+
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): más configuraciones que ranuras en la armería: variantes ilimitadas de habilidades, barras, atributos, equipo y puntos de campeón, cargadas con una lista de pasos.
+- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): todos tus personajes en un tablero: líneas de habilidades, artesanía, investigación, encargos diarios, monedero y equipo.
+- [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): una pequeña barra con recuentos en vivo de todos tus addons de Fury (solicitudes, alertas del banco, encargos, espacio en la bolsa y más), y una ventana con una tarjeta para cada uno.
+- [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): el kit del oficial: alertas del banco, informes de miembros e inactividad, totales semanales del comerciante, rifas, inscripciones a eventos y reclutamiento.
+- [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html): cada objeto que tienes en una lista, en todos tus personajes, el banco y tus casas, con exportación a Excel.
+- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): pequeñas comodidades del día a día: Seleccionar todo al desmontar, un aviso de picada al pescar con el cebo correcto, un aviso de cola y un bloqueo para todo lo que llevas.
+- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): para tanques: un aviso cuando tu objetivo no está provocado, una lista de provocaciones con temporizadores, un medidor, una página con tu mitigación frente a los límites y un análisis completo de cada combate que puedes guardar.
+
+Todos gratis en ESOUI y en Minion.
+
+## Licencia
+
+Licencia: libre de usar y compartir con fines no comerciales bajo la [PolyForm Noncommercial License 1.0.0](LICENSE). Venderlo, o cualquier otro uso comercial, necesita una licencia aparte mía: abre una issue aquí en GitHub o envíame un mensaje privado en ESOUI.
