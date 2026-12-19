@@ -10,7 +10,7 @@
 FurysAccountSync = {
     name        = "FurysAccountSync",
     title       = "Fury's Account Sync",
-    version     = "2026.12.19.02",
+    version     = "2026.12.19.03",
     toolUrl     = "https://github.com/AlbertHoffpauir/FurysAccountSync",
     SCENE       = "FurysAccountSync_Scene",
 }
@@ -547,7 +547,13 @@ end
 ------------------------------------------------------------------------------
 -- Describing a plan (used by the preview and by the report after copying)
 ------------------------------------------------------------------------------
-local C_HEAD, C_TEXT, C_SUB, C_MUTED, C_GOOD, C_WARN = "|c5CC2FF", "|cECEAF8", "|cB4B0D8", "|c8A86B0", "|c5EE6A0", "|cFFC857"
+-- Text colors follow the theme (2026.12.19). AS.Theme is made in Fury.lua, which loads after this file,
+-- so they are filled in when the addon finishes loading (SetTextColors in OnLoaded).
+local C_HEAD, C_TEXT, C_SUB, C_MUTED, C_GOOD, C_WARN = "", "", "", "", "", ""
+local function SetTextColors()
+    local H = AS.Theme.HEX
+    C_HEAD, C_TEXT, C_SUB, C_MUTED, C_GOOD, C_WARN = "|c" .. H.BLUE, "|c" .. H.TEXT, "|c" .. H.SUB, "|c" .. H.MUTED, "|c" .. H.GOOD, "|c" .. H.WARN
+end
 
 local function ActionLabel(actionName)
     local stringId = _G["SI_BINDING_NAME_" .. actionName]
@@ -1446,6 +1452,7 @@ end
 local function OnLoaded(_, addonName)
     if addonName ~= AS.name then return end
     EVENT_MANAGER:UnregisterForEvent(AS.name, EVENT_ADD_ON_LOADED)
+    SetTextColors()
 
     local newInstall
     SV, newInstall = AS.Theme.SavedVars("FurysAccountSync_SV")

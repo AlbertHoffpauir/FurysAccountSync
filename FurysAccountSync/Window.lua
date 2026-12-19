@@ -78,7 +78,7 @@ local function FillCombo()
     local found = false
     for _, name in ipairs(names) do
         local b = AS.SV().builds[name]
-        local label = name .. "  |c8A86B0(" .. (b.class or "?") .. ", " .. (b.char or "?") .. ")|r"
+        local label = name .. "  |c" .. AS.Theme.HEX.MUTED .. "(" .. (b.class or "?") .. ", " .. (b.char or "?") .. ")|r"
         local entry = combo:CreateItemEntry(label, function()
             chosenBuild = name
             deleteArmed = false
@@ -115,7 +115,7 @@ local function MakePartBoxes(builds)
 
         -- the words next to the box tick it too
         local label = WINDOW_MANAGER:CreateControl("FurysAccountSync_WindowBuildsPartLabel" .. index, builds, CT_LABEL)
-        label:SetFont("$(ANTIQUE_FONT)|18|soft-shadow-thin")
+        label:SetFont(AS.Theme.Font("$(ANTIQUE_FONT)|18|soft-shadow-thin"))
         label:SetColor(AS.Theme.TEXT:UnpackRGBA())
         label:SetText(part.text)
         label:SetAnchor(LEFT, box, RIGHT, 6, 0)
@@ -226,7 +226,7 @@ local function Refresh(report)
         SyncParts()
     end
     local text = report or AS.PreviewText()
-    if note then text = "|cFFC857" .. note .. "|r\n\n" .. text end
+    if note then text = "|c" .. AS.Theme.HEX.WARN .. note .. "|r\n\n" .. text end
     note = nil
     SetBodyText(text)
 end
@@ -372,7 +372,7 @@ function AS.InitWindow()
     bodyText = WINDOW_MANAGER:CreateControl("FurysAccountSync_WindowBodyText", child, CT_LABEL)
     bodyText:SetAnchor(TOPLEFT, child, TOPLEFT, 0, 0)
     bodyText:SetWidth(700)
-    bodyText:SetFont("$(ANTIQUE_FONT)|18|soft-shadow-thin")
+    bodyText:SetFont(AS.Theme.Font("$(ANTIQUE_FONT)|18|soft-shadow-thin"))
     bodyText:SetColor(AS.Theme.TEXT:UnpackRGBA())
 
     combo = ZO_ComboBox_ObjectFromContainer(win:GetNamedChild("BuildsCombo"))

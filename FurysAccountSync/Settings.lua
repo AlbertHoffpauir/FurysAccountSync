@@ -23,7 +23,7 @@ function AS.InitSettings()
     panel = LAM:RegisterAddonPanel("FurysAccountSync_Settings", {
         type = "panel",
         name = AS.title,
-        displayName = "|cA08CFF" .. AS.title .. "|r",
+        displayName = "|c" .. AS.Theme.HEX.VIOLET .. AS.title .. "|r",
         author = "Furyous",
         version = AS.version,
         website = "https://www.esoui.com/downloads/info5106.html",
@@ -329,6 +329,7 @@ function AS.InitSettings()
     }
 
     for _, o in ipairs(AS.Theme.ChatOptions()) do controls[#controls + 1] = o end   -- 2026.12.11: Chat messages
+    for _, o in ipairs(AS.Theme.ThemeOptions()) do controls[#controls + 1] = o end   -- 2026.12.19: Theme (Fury's theme / ESO theme)
     controls = Boxes(controls)   -- 1.0.2: each part in its own box
     AS.Theme.MoreOptions(controls)   -- 0.5.3: the other Fury addons, at the very end (open)
     LAM:RegisterOptionControls("FurysAccountSync_Settings", controls)

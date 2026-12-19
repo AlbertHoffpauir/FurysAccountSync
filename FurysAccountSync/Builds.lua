@@ -345,12 +345,12 @@ function AS.LoadBuild(name)
 
     AS.Msg(GetString(FURYSACCOUNTSYNC_LOADING) .. name .. "\": " .. table.concat(report, ", ") .. ".")
     RunSteps(steps, function()
-        local lines = { GetString(FURYSACCOUNTSYNC_LOADED) .. name .. "\"|r  |cECEAF8" .. table.concat(report, ", ") .. "|r", "" }
+        local lines = { GetString(FURYSACCOUNTSYNC_LOADED) .. name .. "\"|r  |c" .. AS.Theme.HEX.TEXT .. table.concat(report, ", ") .. "|r", "" }
         if #skipped == 0 then
             lines[#lines + 1] = GetString(FURYSACCOUNTSYNC_EVERYTHING_FIT)
         else
             lines[#lines + 1] = GetString(FURYSACCOUNTSYNC_SKIPPED_OR_CHANGED) .. #skipped .. "):|r"
-            for _, text in ipairs(skipped) do lines[#lines + 1] = "  |cECEAF8" .. text .. "|r" end
+            for _, text in ipairs(skipped) do lines[#lines + 1] = "  |c" .. AS.Theme.HEX.TEXT .. text .. "|r" end
         end
         AS.ShowReport(table.concat(lines, "\n"))
         if #skipped == 1 then
