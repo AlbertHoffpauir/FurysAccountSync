@@ -186,12 +186,12 @@ end
 -- Adds a saved-data name to the player's own list. Returns true, or false and why not.
 function AS.AddExtra(name)
     name = zo_strtrim(name or "")
-    if name == "" then return false, "Type the saved-data name first." end
+    if name == "" then return false, GetString(FURYSACCOUNTSYNC_TYPE_THE_SAVED_DATA_NAME_FIRST) end
     local rule = AS.Rule(name)
-    if rule == "data" or rule == "own" then return false, name .. " only holds data, so it is never copied." end
-    if rule ~= nil then return false, name .. " is already on the built-in list." end
+    if rule == "data" or rule == "own" then return false, name .. GetString(FURYSACCOUNTSYNC_ONLY_HOLDS_DATA_SO_IT_IS) end
+    if rule ~= nil then return false, name .. GetString(FURYSACCOUNTSYNC_IS_ALREADY_ON_THE_BUILT_IN) end
     if type(_G[name]) ~= "table" then
-        return false, "No addon that is running here saves its data as \"" .. name .. "\". Check the spelling, capitals included."
+        return false, GetString(FURYSACCOUNTSYNC_NO_ADDON_THAT_IS_RUNNING_HERE) .. name .. GetString(FURYSACCOUNTSYNC_CHECK_THE_SPELLING_CAPITALS_INCLUDED)
     end
     AS.SV().extra[name] = true
     return true
