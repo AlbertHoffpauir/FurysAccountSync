@@ -5,6 +5,9 @@
 - The report line for bug reports stays in English.
 - Needs a full game restart (not just /reloadui) the first time, because new files were added. Needs LibFury 2026.12.19.04 or newer.
 
+## 2026.12.19.01
+- **Guide:** the README and addon page now describe the Same game settings switch (Copy settings here, /fas game). Nothing changes in the addon.
+
 ## 2026.12.18.03
 - **New names:** Texts now say Fury's Armory Toolset (Fury's Armory's new name).
 

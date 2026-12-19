@@ -85,10 +85,11 @@ Only a small set of well-known addons is ticked to begin with. [B]Tick starter s
 An addon that isn't on the list is left alone. In Account Sync settings > [B]Addons that aren't on the list[/B] you can add one by the name it saves its settings under. Then everything it keeps for the whole account is copied, data included, so only add addons that hold settings.
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Your main account's characters[/B][/COLOR][/FONT][/SIZE]
-The game keeps keybinds, and where the chat window sits, separately for each character. So a key you set on one character is missing on your others. Two switches in Account Sync settings > 1. Main account fix that on your main account. Both start off.
+The game keeps keybinds, game settings and where the chat window sits separately for each character. So a key or setting you change on one character is missing on your others. Three switches in Account Sync settings > 1. Main account fix that on your main account. All start off.
 [LIST]
 [*][B]Same keybinds on all this account's characters:[/B] every other character on the main account takes the main character's keybinds when you log in on it, game and addon keys alike. Set your keys on the main character. [FONT="Courier New"][B]/fas keys[/B][/FONT] copies them right away.
 [*][B]Same chat and meter spots on all characters:[/B] every other character on the main account takes the main character's chat window place and size, frame rate and ping meter and quest tracker when you log in on it. A pop-up asks to reload the UI so they show. [FONT="Courier New"][B]/fas windows[/B][/FONT] copies them right away.
+[*][B]Same game settings on all this account's characters:[/B] every other character on the main account takes the main character's game settings and chat colors, text size and fade when you log in on it (Loot History, for one). It follows the pages ticked under 3. What to copy. No reload needed. The [B]Copy settings here[/B] button or [FONT="Courier New"][B]/fas game[/B][/FONT] copies them right away.
 [/LIST]
 The main character is the one you last pressed [B]Take snapshot[/B] on. Automatic snapshots only come from it.
 
@@ -122,7 +123,7 @@ Copying addon settings starts off. Once you turn it on, it copies when you press
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Settings[/B][/COLOR][/FONT][/SIZE]
 Open them with the gear in the window, or Settings > Addons > Fury's Account Sync, or [FONT="Courier New"][B]/fas settings[/B][/FONT]. Each part has its own box. Click a box to open it. The first four are in the order you set them up.
 [LIST]
-[*][B]1. Main account:[/B] make this the main, automatic snapshot, same keybinds and same chat and meter spots on all characters.
+[*][B]1. Main account:[/B] make this the main, automatic snapshot, same keybinds, same chat and meter spots and same game settings on all characters.
 [*][B]2. This account:[/B] what happens at login when the main has a newer snapshot.
 [*][B]3. What to copy:[/B] game settings pages, keybinds, chat look, addon settings, window spots.
 [*][B]4. Which addons:[/B] a tickbox for each addon whose settings can be copied.
@@ -137,6 +138,7 @@ Open them with the gear in the window, or Settings > Addons > Fury's Account Syn
 [*][FONT="Courier New"][B]/fas apply[/B][/FONT] copy the main's snapshot to this character
 [*][FONT="Courier New"][B]/fas keys[/B][/FONT] on the main account: give this character the main character's keybinds
 [*][FONT="Courier New"][B]/fas windows[/B][/FONT] on the main account: give this character the main character's chat window and meter spots
+[*][FONT="Courier New"][B]/fas game[/B][/FONT] on the main account: give this character the main character's game settings and chat look
 [*][FONT="Courier New"][B]/fas undo[/B][/FONT] put back the addon settings and window spots the account had before it copied
 [*][FONT="Courier New"][B]/fas undo NAME[/B][/FONT] put back one addon's settings and untick it
 [*][FONT="Courier New"][B]/fas report[/B][/FONT] one line to paste into a comment when something goes wrong
