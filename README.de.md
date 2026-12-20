@@ -28,7 +28,7 @@ Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es wede
 3. Gib `/fas` ein und drücke Enter. Das Fenster öffnet sich, und beim ersten Mal öffnet sich auch die Anleitung **Hier starten**. Folge ihr.
 4. Drücke **Diesen Account zum Hauptaccount machen**, dann **Schnappschuss erstellen**. Ein Schnappschuss ist eine gespeicherte Kopie des Setups des Hauptaccounts.
 5. Logge dich aus. Logge dich auf einem anderen Account ein und gib `/fas` ein. Das Fenster listet genau auf, was sich ändern würde. Noch hat sich nichts geändert.
-6. Zufrieden mit der Liste? Drücke **Auf diesen Charakter anwenden**.
+6. Zufrieden mit der Liste? Drücke **Auf Charakter anwenden**.
 
 Das ist alles. Damit spätere Änderungen von selbst folgen, klicke auf diesem Account auf **Beim Login**, bis dort **Nachfragen** oder **Automatisch** steht.
 
