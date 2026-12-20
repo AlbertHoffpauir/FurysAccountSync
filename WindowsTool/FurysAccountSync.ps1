@@ -16,7 +16,7 @@
 param([string]$Live, [string]$SelfTest, [switch]$KeepConsole, [switch]$Launch, [switch]$Detached)
 
 $ErrorActionPreference = 'Stop'
-$toolVersion = '0.2.11'
+$toolVersion = '0.2.12'
 
 # Anything that goes wrong while the window is being built is shown instead of the window just closing.
 # Started by the .cmd file: start this script again in a process of its own with no console window,
@@ -63,6 +63,31 @@ $col = @{
 $fontBody  = New-Object System.Drawing.Font('Segoe UI', 10)
 $fontBold  = New-Object System.Drawing.Font('Segoe UI Semibold', 10)
 $fontTitle = New-Object System.Drawing.Font('Palatino Linotype', 20)
+
+# 0.2.12: the window follows the addon's Theme box (Fury's theme or ESO theme). The choice is kept in
+# LibFury's saved data: "All my addons" first, then Account Sync's own pick. The ESO theme uses the
+# game's own colors (warm greys, parchment text) and a plain title font.
+$theme = 'fury'
+$libSaved = Join-Path $paths.SavedVars 'LibFury.lua'
+if (Test-Path -LiteralPath $libSaved) {
+    try {
+        $lib  = [IO.File]::ReadAllText($libSaved)
+        $look = [regex]::Match($lib, '\["look"\]\s*=\s*\{(?<body>(?:[^{}]|\{[^{}]*\})*)\}')
+        if ($look.Success) {
+            if ($look.Groups['body'].Value -match '\["all"\]\s*=\s*"eso"') { $theme = 'eso' }
+            $own = [regex]::Match($look.Groups['body'].Value, '\["Fury''s Account Sync"\]\s*=\s*"(?<t>fury|eso)"')
+            if ($own.Success) { $theme = $own.Groups['t'].Value }
+        }
+    } catch { }
+}
+if ($theme -eq 'eso') {
+    $col = @{
+        Void = C '000000'; Panel = C '0A0A08'; Stripe = C '17160F'; Hover = C '2A2820'; Select = C '3B372A'; Edge = C '5B5545'
+        Violet = C 'FFFFFF'; Blue = C 'FFFFFF'; Text = C 'C5C29E'; Sub = C 'A9A68A'; Muted = C '7D7A68'
+        Good = C '2DC50E'; Warn = C 'E6C35C'; Bad = C 'D74343'
+    }
+    $fontTitle = New-Object System.Drawing.Font('Segoe UI Semibold', 18)
+}
 $cursorWait   = [System.Windows.Forms.Cursors]::WaitCursor
 $cursorNormal = [System.Windows.Forms.Cursors]::Default
 
@@ -93,6 +118,9 @@ function New-Label($text, $x, $y, $w, $h, $color = $col.Text, $font = $fontBody)
 $buttonLook = @{
     normal = @{ Fill = $col.Stripe; FillOn = $col.Hover; Edge = $col.Edge; EdgeOn = $col.Violet; Text = $col.Sub; TextOn = $col.Text }
     main   = @{ Fill = $col.Violet; FillOn = (C 'B9A9FF'); Edge = $col.Violet; EdgeOn = (C 'CFC3FF'); Text = $col.Panel; TextOn = $col.Void }
+}
+if ($theme -eq 'eso') {
+    $buttonLook.main = @{ Fill = $col.Select; FillOn = (C '4A4536'); Edge = $col.Text; EdgeOn = $col.Violet; Text = $col.Violet; TextOn = $col.Violet }
 }
 function Set-ButtonLook($b, [bool]$on) {
     $look = $buttonLook[[string]$b.Tag]
