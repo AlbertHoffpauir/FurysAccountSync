@@ -17,7 +17,7 @@
 你需要两个小型库。它们是免费的，没有它们插件无法加载。请在 Minion 中逐个搜索并安装。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（版本 43 或更新）。它用来生成设置页面。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.20.01 或更新）。它包含所有 Fury 插件共用的外观、弹出窗口和设置窗口。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.20.02 或更新）。它包含所有 Fury 插件共用的外观、弹出窗口和设置窗口。
 
 本插件为键盘和鼠标设计，没有针对手柄模式开发或测试。
 
