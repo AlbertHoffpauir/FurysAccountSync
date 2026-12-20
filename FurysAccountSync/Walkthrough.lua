@@ -145,7 +145,7 @@ local function StepAddons()
     for _, name in ipairs(AS.SortedCopiedNames()) do
         local addon = name
         controls[#controls + 1] = { type = "checkbox", name = addon,
-            tooltip = GetString(FURYSACCOUNTSYNC_COPY_THIS_ADDON_S_SETTINGS_FROM_2),
+            tooltip = AS.PickTip(addon, GetString(FURYSACCOUNTSYNC_COPY_THIS_ADDON_S_SETTINGS_FROM_2)),
             disabled = function() return type(_G[addon]) ~= "table" end,
             getFunc = function() return AS.IsPicked(addon) end,
             setFunc = function(v) AS.SetPicked(addon, v); AS.RefreshWindow() end }

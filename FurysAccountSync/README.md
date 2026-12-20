@@ -83,6 +83,8 @@ Only a small set of well-known addons is ticked to begin with. **Tick starter se
 
 An addon that isn't on the list is left alone. In Account Sync settings > **Addons that aren't on the list** you can add one by the name it saves its settings under. Then everything it keeps for the whole account is copied, data included, so only add addons that hold settings.
 
+**Fury's Guild Toolset** is on the list (as FuryGMT_SV) and ticked to begin with. Its settings are copied: switches, ads, messages, limits and window spots. Each account keeps its own guild records (history, raffles, applications, bank alerts) and its own choice for what acts by itself: auto-demote, raffle confirmation mails sent automatically and welcome mails sent without a click. Fury's other addons need no copy: they already keep one set of settings for every account on the PC. Only the in-game copy does this; the Windows tool leaves Fury's addons alone.
+
 ## Your main account's characters
 
 The game keeps keybinds, game settings and where the chat window sits separately for each character. So a key or setting you change on one character is missing on your others. Three switches in Account Sync settings > 1. Main account fix that on your main account. All start off.

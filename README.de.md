@@ -87,6 +87,8 @@ Zu Beginn ist nur ein kleiner Satz bekannter Addons angekreuzt. **Nur Startsatz 
 
 Ein Addon, das nicht auf der Liste steht, wird in Ruhe gelassen. Unter Account Sync-Einstellungen > **Addons, die nicht auf der Liste stehen** kannst du eines über den Namen hinzufügen, unter dem es seine Einstellungen speichert. Dann wird alles kopiert, was es für den ganzen Account speichert, einschließlich Daten, also füge nur Addons hinzu, die Einstellungen enthalten.
 
+**Fury's Guild Toolset** steht auf der Liste (als FuryGMT_SV) und ist von Anfang an angekreuzt. Seine Einstellungen werden kopiert: Schalter, Anzeigen, Nachrichten, Grenzen und Fensterplätze. Jeder Account behält seine eigenen Gildendaten (Verlauf, Verlosungen, Bewerbungen, Bankwarnungen) und seine eigene Wahl für alles, was von selbst handelt: automatisches Degradieren, automatisch gesendete Bestätigungsmails für Verlosungen und Willkommensmails ohne Klick. Fury's andere Addons brauchen keine Kopie: Sie haben schon eine Einstellung für alle Accounts auf dem PC. Nur die Kopie im Spiel macht das; das Windows-Tool lässt Fury's Addons in Ruhe.
+
 ## Die Charaktere deines Hauptaccounts
 
 Das Spiel speichert Tastenbelegung, Spieleinstellungen und die Position des Chatfensters für jeden Charakter getrennt. Eine Taste oder Einstellung, die du auf einem Charakter änderst, fehlt also auf deinen anderen. Drei Schalter in Account Sync-Einstellungen > 1. Hauptaccount beheben das auf deinem Hauptaccount. Alle starten aus.

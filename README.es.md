@@ -87,6 +87,8 @@ Para empezar, solo está marcado un pequeño conjunto de addons conocidos. **Mar
 
 Un addon que no está en la lista se deja como está. En ajustes de Account Sync > **Addons que no están en la lista** puedes añadir uno por el nombre con el que guarda sus ajustes. Entonces se copia todo lo que guarda para toda la cuenta, datos incluidos, así que añade solo addons que guarden ajustes.
 
+**Fury's Guild Toolset** está en la lista (como FuryGMT_SV) y marcado desde el principio. Sus ajustes se copian: interruptores, anuncios, mensajes, límites y posiciones de ventanas. Cada cuenta conserva sus propios registros del gremio (historial, rifas, solicitudes, avisos del banco) y su propia elección para lo que actúa solo: degradación automática, correos de confirmación de rifa enviados automáticamente y correos de bienvenida enviados sin clic. Los demás addons de Fury no necesitan copia: ya guardan un solo juego de ajustes para todas las cuentas del PC. Solo la copia dentro del juego hace esto; la herramienta de Windows deja en paz los addons de Fury.
+
 ## Los personajes de tu cuenta principal
 
 El juego guarda los atajos, los ajustes del juego y la posición de la ventana de chat por separado para cada personaje. Así que una tecla o un ajuste que cambias en un personaje falta en los demás. Tres interruptores en ajustes de Account Sync > 1. Cuenta principal lo arreglan en tu cuenta principal. Todos empiezan desactivados.

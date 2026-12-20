@@ -186,7 +186,7 @@ function AS.InitSettings()
     for _, name in ipairs(AS.SortedCopiedNames()) do
         pickBoxes[#pickBoxes + 1] = {
             type = "checkbox", name = name,
-            tooltip = GetString(FURYSACCOUNTSYNC_COPY_THIS_ADDON_S_SETTINGS_FROM),
+            tooltip = AS.PickTip(name, GetString(FURYSACCOUNTSYNC_COPY_THIS_ADDON_S_SETTINGS_FROM)),
             disabled = function() return type(_G[name]) ~= "table" end,
             getFunc = function() return AS.IsPicked(name) end,
             setFunc = function(v) AS.SetPicked(name, v); AS.RefreshWindow() end,

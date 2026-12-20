@@ -87,6 +87,8 @@ Seul un petit ensemble d'addons connus est coché au départ. **Cocher la sélec
 
 Un addon absent de la liste n'est pas touché. Dans les réglages d'Account Sync > **Addons absents de la liste**, vous pouvez en ajouter un par le nom sous lequel il enregistre ses réglages. Alors tout ce qu'il garde pour tout le compte est copié, données comprises : n'ajoutez donc que des addons qui contiennent des réglages.
 
+**Fury's Guild Toolset** est dans la liste (sous FuryGMT_SV) et coché dès le départ. Ses réglages sont copiés : interrupteurs, annonces, messages, limites et places des fenêtres. Chaque compte garde ses propres données de guilde (historique, tombolas, candidatures, alertes de banque) et son propre choix pour ce qui agit tout seul : rétrogradation automatique, mails de confirmation de tombola envoyés automatiquement et mails de bienvenue envoyés sans clic. Les autres addons de Fury n'ont pas besoin de copie : ils gardent déjà un seul jeu de réglages pour tous les comptes du PC. Seule la copie en jeu fait cela ; l'outil Windows laisse les addons de Fury tranquilles.
+
 ## Les personnages de votre compte principal
 
 Le jeu garde les raccourcis, les réglages du jeu et l'emplacement de la fenêtre de chat séparément pour chaque personnage. Une touche ou un réglage que vous changez sur un personnage manque donc sur vos autres. Trois interrupteurs dans les réglages d'Account Sync > 1. Compte principal règlent cela sur votre compte principal. Tous sont désactivés au départ.

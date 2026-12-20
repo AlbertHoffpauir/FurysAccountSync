@@ -559,3 +559,4 @@ SafeAddString(FURYSACCOUNTSYNC_ADD_FROM_TEXT, "Добавить из текст�
 SafeAddString(FURYSACCOUNTSYNC_THING, "шт.", 1)
 SafeAddString(FURYSACCOUNTSYNC_THINGS, "шт.", 1)
 SafeAddString(FURYSACCOUNTSYNC_NEVER, "никогда", 1)
+SafeAddString(FURYSACCOUNTSYNC_GUILD_TOOLSET_COPY_TIP, "Fury's Guild Toolset: его настройки копируются. Каждый аккаунт сохраняет свои данные гильдии (история, розыгрыши, заявки, предупреждения банка) и свой выбор для всего, что работает само: автопонижение, автоматические письма-подтверждения розыгрыша, приветственные письма без клика.", 1)
