@@ -63,11 +63,11 @@ Jeder Account auf demselben PC teilt die Speicherdatei dieses Addons. Dein Haupt
 
 Kreuze in Account Sync-Einstellungen > 3. Was kopiert wird an, was kopiert werden soll.
 
-- **Die Einstellungsseiten des Spiels:** Spielwelt, Kamera, Benutzeroberfläche, Namensanzeigen, Soziales, Kampf und Barrierefreiheit. Jede Seite kann einzeln angekreuzt werden.
+- **Die Einstellungsseiten des Spiels:** Spielablauf, Kamera, Benutzeroberfläche, Namensanzeigen, Soziales, Kampf und Barrierefreiheit. Jede Seite kann einzeln angekreuzt werden.
 - **Tastenbelegung**, einschließlich der Tastenbelegung von Addons. Die Tastenbelegung eines Addons wird kopiert, sobald dieses Addon für den Account eingeschaltet ist.
 - **Chat-Aussehen:** Chatfarben, Textgröße im Chat und wie weit das Chatfenster ausblendet.
 - **Addon-Einstellungen** (startet aus): die Einstellungen des Hauptaccounts für jedes angekreuzte Addon, das für den Account eingeschaltet ist. Dinge wie Optionen, Farben und Fensterpositionen. Statistiken, Protokolle und gesammelte Daten eines Addons bleiben so, wie jeder Account sie hat. Addons, die nur Daten enthalten (Inventare, Wissen, Gildenverlauf und Ähnliches), werden nie angefasst.
-- **Chatfenster, Anzeigen, Questverfolgung und HUD** (startet aus): wo das Chatfenster des Spiels, die Bildraten- und Latenzanzeige und die Questverfolgung sitzen, und die HUD-Fenster, die du im HUD-Editor des Spiels verschoben hast (die Aktionsleiste, Lebensbalken, Buffs, Gruppenrahmen und Ähnliches).
+- **Chatfenster, Anzeigen, Questverfolgung und HUD** (startet aus): wo das Chatfenster des Spiels, die Bildraten- und Latenzanzeige und die Questverfolgung sitzen, und die HUD-Fenster, die du im HUD-Editor des Spiels verschoben hast (die Fähigkeitenleiste, Lebensbalken, Verbesserungen, Gruppenrahmen und Ähnliches).
 
 Grafik und Ton werden nicht kopiert, weil alle Accounts auf demselben PC sie schon teilen.
 
@@ -87,7 +87,7 @@ Zu Beginn ist nur ein kleiner Satz bekannter Addons angekreuzt. **Nur Startsatz 
 
 Ein Addon, das nicht auf der Liste steht, wird in Ruhe gelassen. Unter Account Sync-Einstellungen > **Addons, die nicht auf der Liste stehen** kannst du eines über den Namen hinzufügen, unter dem es seine Einstellungen speichert. Dann wird alles kopiert, was es für den ganzen Account speichert, einschließlich Daten, also füge nur Addons hinzu, die Einstellungen enthalten.
 
-**Fury's Guild Toolset** steht auf der Liste (als FuryGMT_SV) und ist von Anfang an angekreuzt. Seine Einstellungen werden kopiert: Schalter, Anzeigen, Nachrichten, Grenzen und Fensterplätze. Jeder Account behält seine eigenen Gildendaten (Verlauf, Verlosungen, Bewerbungen, Bankwarnungen) und seine eigene Wahl für alles, was von selbst handelt: automatisches Degradieren, automatisch gesendete Bestätigungsmails für Verlosungen und Willkommensmails ohne Klick. Fury's andere Addons brauchen keine Kopie: Sie haben schon eine Einstellung für alle Accounts auf dem PC. Nur die Kopie im Spiel macht das; das Windows-Tool lässt Fury's Addons in Ruhe.
+**Fury's Guild Toolset** steht auf der Liste (als FuryGMT_SV) und ist von Anfang an angekreuzt. Seine Einstellungen werden kopiert: Schalter, Anzeigen, Nachrichten, Grenzen und Fensterplätze. Jeder Account behält seine eigenen Gildendaten (Verlauf, Verlosungen, Bewerbungen, Bankwarnungen) und seine eigene Wahl für alles, was von selbst handelt: automatisches Degradieren, automatisch gesendete Bestätigungsnachrichten für Verlosungen und Willkommensnachrichten ohne Klick. Fury's andere Addons brauchen keine Kopie: Sie haben schon eine Einstellung für alle Accounts auf dem PC. Nur die Kopie im Spiel macht das; das Windows-Tool lässt Fury's Addons in Ruhe.
 
 ## Die Charaktere deines Hauptaccounts
 
@@ -116,10 +116,10 @@ Charakter-Builds ziehen um zu [Fury's Armory Toolset](https://www.esoui.com/down
 
 Ohne Fury's Armory Toolset schalte **Charakter-Builds** in den Account Sync-Einstellungen ein, um in `/fas` einen Bereich für Builds zu bekommen:
 
-- **Build speichern** speichert die vordere und hintere Fertigkeitenleiste, die Championsterne, das Schnellzugriffsrad und die getragene Ausrüstung dieses Charakters unter einem Namen.
+- **Build speichern** speichert die vordere und hintere Fähigkeitenleiste, die Championsterne, das Schnellzugriffsrad und die getragene Ausrüstung dieses Charakters unter einem Namen.
 - **Build laden** legt einen gespeicherten Build außerhalb des Kampfes auf den Charakter, auf dem du gerade bist. Jeder Account auf diesem PC kann ihn laden.
-- Kästchen wählen aus, was geladen wird: Fertigkeitenleisten, Championsterne, Schnellzugriff, Ausrüstung. Ausrüstung startet aus. Sie wird aus dem Inventar des Charakters angelegt. Ein Teil mit demselben Gegenstand, Merkmal und derselben Qualität zählt.
-- **Als Text zeigen** macht aus einem Build eine Textzeile zum Kopieren mit Ctrl+C. **Aus Text hinzufügen** fügt einen Build hinzu, der in dieselbe Box eingefügt wurde.
+- Kästchen wählen aus, was geladen wird: Fähigkeitenleisten, Championsterne, Schnellzugriff, Ausrüstung. Ausrüstung startet aus. Sie wird aus dem Inventar des Charakters angelegt. Ein Teil mit demselben Gegenstand, derselben Eigenschaft und derselben Qualität zählt.
+- **Als Text zeigen** macht aus einem Build eine Textzeile zum Kopieren mit Strg+C. **Aus Text hinzufügen** fügt einen Build hinzu, der in dieselbe Box eingefügt wurde.
 - Alles, was nicht passt, wird übersprungen und aufgelistet: Fertigkeiten einer anderen Klasse, noch nicht freigeschaltete Fertigkeiten, nicht freigeschaltete Championsterne, Gegenstände, die nicht im Inventar sind, Andenken oder Reittiere, die nicht im Besitz sind. Hat der Charakter eine andere Veränderung einer Fertigkeit, wird seine eigene Veränderung eingesetzt. In Fertigkeiten und Championbäume investierte Punkte werden nicht geändert.
 
 ## Das Windows-Tool (optional)
@@ -168,8 +168,8 @@ Ist [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) insta
 
 ## Mehr von Fury
 
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): Mehr Builds, als das Arsenal Plätze hat: unbegrenzt viele Varianten von Fertigkeiten, Leisten, Attributen, Ausrüstung und Championpunkten, geladen mit einer Schritt-für-Schritt-Checkliste.
-- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): Jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Forschung, tägliche Schriebe, Geldbörse und Ausrüstung.
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): Mehr Zusammenstellungen, als das Arsenal Plätze hat: unbegrenzt viele Varianten von Fertigkeiten, Leisten, Attributen, Ausrüstung und Championpunkten, geladen mit einer Schritt-für-Schritt-Checkliste.
+- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): Jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Analyse, tägliche Schriebe, Geldbörse und Ausrüstung.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): eine kleine Leiste mit Live-Zählern aus all deinen Fury-Addons (Bewerbungen, Bankwarnungen, Schriebe, Inventarplatz und mehr) und ein Fenster mit einer Karte für jedes.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): Ein Werkzeugkasten für Offiziere: Bankwarnungen, Mitglieder- und Inaktivitätsberichte, Händler-Wochensummen, Verlosungen, Event-Anmeldungen und Anwerbung.
 - [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html): Jeder Gegenstand, den du besitzt, in einer Liste, über alle Charaktere, die Bank und deine Häuser, mit Export nach Excel.

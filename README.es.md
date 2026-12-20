@@ -63,10 +63,10 @@ Todas las cuentas del mismo PC comparten el archivo guardado de este addon. Tu c
 
 Marca qué copiar en ajustes de Account Sync > 3. Qué copiar.
 
-- **Las páginas de Ajustes del juego:** Jugabilidad, Cámara, Interfaz, Placas de nombre, Social, Combate y Accesibilidad. Cada página se puede marcar por separado.
+- **Las páginas de Ajustes del juego:** Mecánicas de juego, Cámara, Interfaz, Placas de nombre, Social, Combate y Accesibilidad. Cada página se puede marcar por separado.
 - **Atajos**, incluidos los atajos de addons. El atajo de un addon se copia en cuanto ese addon está activado en la cuenta.
 - **Aspecto del chat:** colores del chat, tamaño del texto del chat y cuánto se desvanece la ventana de chat.
-- **Ajustes de addons** (empieza desactivado): los ajustes de la principal para cada addon marcado que está activado en la cuenta. Cosas como opciones, colores y posiciones de ventanas. Las estadísticas, registros y datos recogidos de un addon se quedan como los tiene cada cuenta. Los addons que solo guardan datos (inventarios, conocimientos, historial de la hermandad y similares) nunca se tocan.
+- **Ajustes de addons** (empieza desactivado): los ajustes de la principal para cada addon marcado que está activado en la cuenta. Cosas como opciones, colores y posiciones de ventanas. Las estadísticas, registros y datos recogidos de un addon se quedan como los tiene cada cuenta. Los addons que solo guardan datos (inventarios, conocimientos, historial del gremio y similares) nunca se tocan.
 - **Ventana de chat, medidores, rastreador de misiones y HUD** (empieza desactivado): dónde están la ventana de chat del juego, los medidores de FPS y latencia y el rastreador de misiones, y las ventanas del HUD que moviste en el propio editor de HUD del juego (la barra de acción, las barras de salud, los efectos, los marcos de grupo y similares).
 
 Los gráficos y el sonido no se copian, porque todas las cuentas del mismo PC ya los comparten.
@@ -110,21 +110,21 @@ El personaje principal es el último con el que pulsaste **Tomar instantánea**.
 
 Desactívalo, o desmarca su opción Sync. En cualquier cuenta en la que pulsaste su botón Save, restaura sus propios ajustes y atajos guardados tras cada inicio de sesión. En la principal, eso puede borrar un cambio antes de que se tome la instantánea, y este addon te avisa allí. En una cuenta que copia la principal, deshace la copia, así que este addon no copia nada allí mientras esté activado, y lo dice.
 
-## Builds de personaje (pasan a Fury's Armory Toolset)
+## Arquetipos de personaje (pasan a Fury's Armory Toolset)
 
-Las builds de personaje pasan a [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html), que hace las builds mejor. Con Fury's Armory Toolset activado, tus builds pasan a él como builds compartidas y esta parte se hace a un lado. Tus builds guardadas aquí nunca se cambian.
+Los arquetipos de personaje pasan a [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html), que hace los arquetipos mejor. Con Fury's Armory Toolset activado, tus arquetipos pasan a él como arquetipos compartidos y esta parte se hace a un lado. Tus arquetipos guardados aquí nunca se cambian.
 
-Sin Fury's Armory Toolset, activa **Builds de personaje** en los ajustes de Account Sync para tener una sección de builds en `/fas`:
+Sin Fury's Armory Toolset, activa **Arquetipos de personaje** en los ajustes de Account Sync para tener una sección de arquetipos en `/fas`:
 
-- **Guardar build** guarda con un nombre las barras de habilidades principal y secundaria, las estrellas de campeón, la rueda de accesos rápidos y el equipo puesto de este personaje.
-- **Cargar build** pone una build guardada en el personaje en el que estás, fuera de combate. Todas las cuentas de este PC pueden cargarla.
+- **Guardar arquetipo** guarda con un nombre las barras de habilidades principal y secundaria, las estrellas de campeón, la rueda de accesos rápidos y el equipo puesto de este personaje.
+- **Cargar arquetipo** pone un arquetipo guardado en el personaje en el que estás, fuera de combate. Todas las cuentas de este PC pueden cargarlo.
 - Las casillas eligen qué se carga: barras de habilidades, estrellas de campeón, accesos rápidos, equipo. El equipo empieza desactivado. Se pone desde la bolsa del personaje. Vale una pieza del mismo objeto, rasgo y calidad.
-- **Mostrar como texto** convierte una build en una línea de texto para copiar con Ctrl+C. **Añadir desde texto** añade una build pegada en el mismo cuadro.
+- **Mostrar como texto** convierte un arquetipo en una línea de texto para copiar con Ctrl+C. **Añadir desde texto** añade un arquetipo pegado en el mismo cuadro.
 - Todo lo que no encaja se omite y se lista: habilidades de otra clase, habilidades aún no desbloqueadas, estrellas de campeón no desbloqueadas, objetos que no están en la bolsa, recuerdos o monturas que no tienes. Si el personaje tiene otra transformación de una habilidad, se pone su propia transformación. Los puntos gastados en habilidades y en los árboles de campeón no se cambian.
 
 ## La herramienta de Windows (opcional)
 
-Una herramienta de Windows aparte copia ajustes de addons con el juego cerrado. Úsala para addons que no están activados en una cuenta o no están en la lista de este addon, y cuando quieras antes una copia de seguridad completa. Consíguela con **Obtener las herramientas de Windows** en ajustes de Account Sync > Herramientas de Windows, o con el enlace de la página de ESOUI. Primero hace una copia de seguridad, muestra exactamente lo que va a cambiar, nunca copia datos de addons (inventarios, conocimientos, historial de la hermandad y similares) y puede deshacer.
+Una herramienta de Windows aparte copia ajustes de addons con el juego cerrado. Úsala para addons que no están activados en una cuenta o no están en la lista de este addon, y cuando quieras antes una copia de seguridad completa. Consíguela con **Obtener las herramientas de Windows** en ajustes de Account Sync > Herramientas de Windows, o con el enlace de la página de ESOUI. Primero hace una copia de seguridad, muestra exactamente lo que va a cambiar, nunca copia datos de addons (inventarios, conocimientos, historial del gremio y similares) y puede deshacer.
 
 ## Solo cambia lo que tú le dices
 
@@ -138,7 +138,7 @@ Copiar ajustes de addons empieza desactivado. Una vez que lo activas, copia cuan
 - **2. Esta cuenta:** qué pasa al iniciar sesión cuando la principal tiene una instantánea más nueva.
 - **3. Qué copiar:** páginas de ajustes del juego, atajos, aspecto del chat, ajustes de addons, posiciones de ventanas.
 - **4. Qué addons:** una casilla para cada addon cuyos ajustes se pueden copiar.
-- **Deshacer copias de addons**, **Addons que no están en la lista**, **Builds de personaje**, **Si algo va mal**, **Herramientas de Windows** y **Mensajes del chat**.
+- **Deshacer copias de addons**, **Addons que no están en la lista**, **Arquetipos de personaje**, **Si algo va mal**, **Herramientas de Windows** y **Mensajes del chat**.
 
 ## Comandos
 
@@ -168,12 +168,12 @@ Con [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) insta
 
 ## Más de Fury
 
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): más configuraciones que ranuras en la armería: variantes ilimitadas de habilidades, barras, atributos, equipo y puntos de campeón, cargadas con una lista de pasos.
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): más arquetipos que ranuras en la armería: variantes ilimitadas de habilidades, barras, atributos, equipo y puntos de campeón, cargadas con una lista de pasos.
 - [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): todos tus personajes en un tablero: líneas de habilidades, artesanía, investigación, encargos diarios, monedero y equipo.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): una pequeña barra con recuentos en vivo de todos tus addons de Fury (solicitudes, alertas del banco, encargos, espacio en la bolsa y más), y una ventana con una tarjeta para cada uno.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): el kit del oficial: alertas del banco, informes de miembros e inactividad, totales semanales del comerciante, rifas, inscripciones a eventos y reclutamiento.
 - [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html): cada objeto que tienes en una lista, en todos tus personajes, el banco y tus casas, con exportación a Excel.
-- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): pequeñas comodidades del día a día: Seleccionar todo al desmontar, un aviso de picada al pescar con el cebo correcto, un aviso de cola y un bloqueo para todo lo que llevas.
+- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): pequeñas comodidades del día a día: Seleccionar todo al desmantelar, un aviso de picada al pescar con el cebo correcto, un aviso de cola y un bloqueo para todo lo que llevas.
 - [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): para tanques: un aviso cuando tu objetivo no está provocado, una lista de provocaciones con temporizadores, un medidor, una página con tu mitigación frente a los límites y un análisis completo de cada combate que puedes guardar.
 
 Todos gratis en ESOUI y en Minion.

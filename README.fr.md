@@ -63,11 +63,11 @@ Tous les comptes du même PC partagent le fichier de sauvegarde de cet addon. Vo
 
 Cochez ce qu'il faut copier dans les réglages d'Account Sync > 3. Que copier.
 
-- **Les pages de réglages du jeu :** Jeu, Caméra, Interface, Plaques de nom, Social, Combat et Accessibilité. Chaque page peut être cochée séparément.
+- **Les pages de réglages du jeu :** Gameplay, Caméra, Interface, Plaques de nom, Social, Combat et Accessibilité. Chaque page peut être cochée séparément.
 - **Raccourcis**, raccourcis d'addons compris. Le raccourci d'un addon est copié dès que cet addon est activé pour le compte.
 - **Apparence du chat :** couleurs du chat, taille du texte du chat et degré de fondu de la fenêtre de chat.
 - **Réglages des addons** (désactivé au départ) : les réglages du principal pour chaque addon coché qui est activé pour le compte. Par exemple les options, les couleurs et l'emplacement des fenêtres. Les statistiques, journaux et données collectées d'un addon restent tels que chaque compte les a. Les addons qui ne contiennent que des données (inventaires, connaissances, historique de guilde et autres) ne sont jamais touchés.
-- **Fenêtre de chat, compteurs, suivi de quêtes et HUD** (désactivé au départ) : l'emplacement de la fenêtre de chat du jeu, des compteurs d'images par seconde et de latence et du suivi de quêtes, ainsi que les fenêtres du HUD que vous avez déplacées dans l'éditeur de HUD du jeu (la barre d'action, les barres de vie, les effets, les cadres de groupe et autres).
+- **Fenêtre de chat, compteurs, suivi de quêtes et HUD** (désactivé au départ) : l'emplacement de la fenêtre de chat du jeu, des compteurs d'images par seconde et de latence et du suivi de quêtes, ainsi que les fenêtres du HUD que vous avez déplacées dans l'éditeur de HUD du jeu (la barre de compétences, les barres de vie, les effets, les cadres de groupe et autres).
 
 Les graphismes et le son ne sont pas copiés, car tous les comptes du même PC les partagent déjà.
 
@@ -95,7 +95,7 @@ Le jeu garde les raccourcis, les réglages du jeu et l'emplacement de la fenêtr
 
 - **Mêmes raccourcis sur tous les personnages de ce compte :** chaque autre personnage du compte principal reçoit les raccourcis du personnage principal quand vous vous connectez dessus, touches du jeu et des addons. Réglez vos touches sur le personnage principal. `/fas keys` les copie tout de suite.
 - **Chat et compteurs au même endroit sur tous les personnages :** chaque autre personnage du compte principal reçoit l'emplacement et la taille de la fenêtre de chat, le compteur d'images par seconde et de latence et le suivi de quêtes du personnage principal quand vous vous connectez dessus. Une fenêtre demande de recharger l'interface pour qu'ils s'affichent. `/fas windows` les copie tout de suite.
-- **Mêmes réglages du jeu sur tous les personnages de ce compte :** chaque autre personnage du compte principal reçoit les réglages du jeu et les couleurs, la taille du texte et le fondu du chat du personnage principal quand vous vous connectez dessus (Historique du butin, par exemple). Il suit les pages cochées sous 3. Que copier. Aucun rechargement nécessaire. Le bouton **Copier les réglages ici** ou `/fas game` les copie tout de suite.
+- **Mêmes réglages du jeu sur tous les personnages de ce compte :** chaque autre personnage du compte principal reçoit les réglages du jeu et les couleurs, la taille du texte et le fondu du chat du personnage principal quand vous vous connectez dessus (Historique de butin, par exemple). Il suit les pages cochées sous 3. Que copier. Aucun rechargement nécessaire. Le bouton **Copier les réglages ici** ou `/fas game` les copie tout de suite.
 
 Le personnage principal est celui sur lequel vous avez appuyé en dernier sur **Prendre un instantané**. Les instantanés automatiques ne viennent que de lui.
 
@@ -112,15 +112,15 @@ Désactivez-le, ou décochez son option Sync. Sur tout compte où vous avez appu
 
 ## Builds de personnage (déplacés vers Fury's Armory Toolset)
 
-Les builds de personnage passent à [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html), qui gère mieux les builds. Avec Fury's Armory Toolset activé, vos builds y sont transférés comme builds partagés et cette partie s'efface. Vos builds enregistrés ici ne sont jamais modifiés.
+Les archétypes de personnage passent à [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html), qui gère mieux les archétypes. Avec Fury's Armory Toolset activé, vos archétypes y sont transférés comme archétypes partagés et cette partie s'efface. Vos archétypes enregistrés ici ne sont jamais modifiés.
 
-Sans Fury's Armory Toolset, activez **Builds de personnage** dans les réglages d'Account Sync pour avoir une section de builds dans `/fas` :
+Sans Fury's Armory Toolset, activez **Archétypes de personnage** dans les réglages d'Account Sync pour avoir une section d'archétypes dans `/fas` :
 
-- **Enregistrer le build** enregistre sous un nom les barres de compétences principale et secondaire, les étoiles de champion, la roue d'accès rapide et l'équipement porté de ce personnage.
-- **Charger le build** met un build enregistré sur le personnage où vous êtes, hors combat. Tous les comptes de ce PC peuvent le charger.
-- Des cases à cocher choisissent ce qui est chargé : barres de compétences, étoiles de champion, accès rapide, équipement. L'équipement est désactivé au départ. Il est pris dans le sac du personnage. Une pièce du même objet, du même trait et de la même qualité compte.
-- **Afficher en texte** transforme un build en une ligne de texte à copier avec Ctrl+C. **Ajouter depuis un texte** ajoute un build collé dans le même champ.
-- Tout ce qui ne convient pas est ignoré et listé : compétences d'une autre classe, compétences pas encore débloquées, étoiles de champion non débloquées, objets absents du sac, souvenirs ou montures non possédés. Si le personnage a une autre transformation d'une compétence, c'est sa propre transformation qui est placée. Les points dépensés en compétences et dans les arbres de champion ne sont pas modifiés.
+- **Enregistrer l'archétype** enregistre sous un nom les barres de compétences principale et secondaire, les étoiles de champion, la roue des raccourcis et l'équipement porté de ce personnage.
+- **Charger l'archétype** met un archétype enregistré sur le personnage où vous êtes, hors combat. Tous les comptes de ce PC peuvent le charger.
+- Des cases à cocher choisissent ce qui est chargé : barres de compétences, étoiles de champion, raccourcis, équipement. L'équipement est désactivé au départ. Il est pris dans le sac du personnage. Une pièce du même objet, du même trait et de la même qualité compte.
+- **Afficher en texte** transforme un archétype en une ligne de texte à copier avec Ctrl+C. **Ajouter depuis un texte** ajoute un archétype collé dans le même champ.
+- Tout ce qui ne convient pas est ignoré et listé : compétences d'une autre classe, compétences pas encore débloquées, étoiles de champion non débloquées, objets absents du sac, mémentos ou montures non possédés. Si le personnage a une autre transformation d'une compétence, c'est sa propre transformation qui est placée. Les points dépensés en compétences et dans les arbres de champion ne sont pas modifiés.
 
 ## L'outil Windows (facultatif)
 
@@ -132,13 +132,13 @@ La copie des réglages des addons est désactivée au départ. Une fois activée
 
 ## Réglages
 
-Ouvrez-les avec l'engrenage dans la fenêtre, ou Paramètres > Extensions > Fury's Account Sync, ou `/fas settings`. Chaque partie a son propre cadre. Cliquez sur un cadre pour l'ouvrir. Les quatre premiers sont dans l'ordre où vous les configurez.
+Ouvrez-les avec l'engrenage dans la fenêtre, ou Réglages > Extensions > Fury's Account Sync, ou `/fas settings`. Chaque partie a son propre cadre. Cliquez sur un cadre pour l'ouvrir. Les quatre premiers sont dans l'ordre où vous les configurez.
 
 - **1. Compte principal :** faire de ce compte le principal, instantané automatique, mêmes raccourcis, chat et compteurs au même endroit et mêmes réglages du jeu sur tous les personnages.
 - **2. Ce compte :** ce qui se passe à la connexion quand le principal a un instantané plus récent.
 - **3. Que copier :** pages de réglages du jeu, raccourcis, apparence du chat, réglages des addons, emplacement des fenêtres.
 - **4. Quels addons :** une case à cocher pour chaque addon dont les réglages peuvent être copiés.
-- **Annuler les copies d'addons**, **Addons absents de la liste**, **Builds de personnage**, **En cas de problème**, **Outils Windows** et **Messages du chat**.
+- **Annuler les copies d'addons**, **Addons absents de la liste**, **Archétypes de personnage**, **En cas de problème**, **Outils Windows** et **Messages du chat**.
 
 ## Commandes
 
@@ -168,7 +168,7 @@ Avec [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) inst
 
 ## Plus de Fury
 
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) : plus de builds que l'armurerie n'a d'emplacements : des variantes illimitées de compétences, barres, attributs, équipement et points de champion, chargées avec une liste de contrôle étape par étape.
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html) : plus d'archétypes que l'armurerie n'a d'emplacements : des variantes illimitées de compétences, barres, caractéristiques, équipement et points de champion, chargées avec une liste de contrôle étape par étape.
 - [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html) : tous vos personnages sur un seul tableau : lignes de compétences, artisanat, recherche, commandes quotidiennes, bourse et équipement.
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) : une petite barre de compteurs en direct de tous vos addons Fury (candidatures, alertes de banque, commandes, place dans le sac et plus), et une fenêtre avec une carte pour chacun.
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html) : la boîte à outils de l'officier : alertes de banque, rapports de membres et d'inactivité, totaux hebdomadaires du marchand, tombolas, inscriptions aux événements et recrutement.
