@@ -14,7 +14,7 @@ Du hast mehr als einen Account auf diesem PC? Jeden davon gleich einzurichten da
 
 ## Was du brauchst
 
-Du brauchst zwei kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Minion 3 fügt Bibliotheken nicht von selbst hinzu, also suche jede in Minion und installiere sie.
+Du brauchst zwei kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
 - [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.17.06 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.

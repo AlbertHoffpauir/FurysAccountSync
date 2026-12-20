@@ -14,7 +14,7 @@
 
 ## 你需要什么
 
-你需要两个小型库。它们是免费的，没有它们插件无法加载。Minion 3 不会自动为你添加库，所以请在 Minion 中逐个搜索并安装。
+你需要两个小型库。它们是免费的，没有它们插件无法加载。请在 Minion 中逐个搜索并安装。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（版本 43 或更新）。它用来生成设置页面。
 - [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.17.06 或更新）。它包含所有 Fury 插件共用的外观、弹出窗口和设置窗口。

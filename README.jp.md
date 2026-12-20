@@ -14,7 +14,7 @@
 
 ## 必要なもの
 
-小さなライブラリが2つ必要です。無料で、これがないとアドオンは読み込まれません。Minion 3 はライブラリを自動で追加しないので、Minion でそれぞれを検索してインストールしてください。
+小さなライブラリが2つ必要です。無料で、これがないとアドオンは読み込まれません。Minion でそれぞれを検索してインストールしてください。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（バージョン43以降）。設定ページを作ります。
 - [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.17.06以降）。すべての Fury アドオンが共有する見た目、ポップアップ、設定ウィンドウが入っています。
