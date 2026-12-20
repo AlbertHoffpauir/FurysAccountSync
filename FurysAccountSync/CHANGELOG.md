@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.19.05
+- **German texts reviewed.** German wording corrected after a review, so terms match the game's own German. Every English text now carries a short note for translators. English is unchanged.
+
 ## 2026.12.19.04
 - **New: Fury's Guild Toolset settings are copied.** Guild Toolset keeps its settings per account, so your other accounts stayed on its defaults. It is now on the list (FuryGMT_SV) and ticked to begin with. Its settings are copied: switches, ads, messages, limits and window spots. Each account keeps its own guild records (history, raffles, applications, bank alerts) and its own choice for what acts by itself: auto-demote, raffle confirmation mails sent automatically and welcome mails sent without a click. Fury's other addons already keep one set of settings for every account on the PC.
 - The Windows tool is unchanged and still leaves Fury's addons alone.
