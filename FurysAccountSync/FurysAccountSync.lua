@@ -10,7 +10,7 @@
 FurysAccountSync = {
     name        = "FurysAccountSync",
     title       = "Fury's Account Sync",
-    version     = "2026.12.21.06",
+    version     = "2026.12.21.07",
     toolUrl     = "https://github.com/AlbertHoffpauir/FurysAccountSync",
     SCENE       = "FurysAccountSync_Scene",
 }
@@ -148,6 +148,15 @@ local OTHER_SYNC_TEXT = GetString(FURYSACCOUNTSYNC_SYNCED_ACCOUNT_SETTINGS_IS_TU
 function AS.Msg(text, feature, kind)
     -- 2026.12.11: feature and kind ("imp" or "minor") let the Chat messages setting quiet a line.
     AS.Theme.Chat(text, feature, kind)   -- 0.5.4: the shared chat line (LibFury)
+end
+
+-- 2026.12.21.07 (one-product review, C6): a line for Fury's Command Center's inbox (an optional addon),
+-- for a copy that ran by itself at login while you may not have been reading chat. A click on
+-- the line opens this addon's window.
+function AS.Inbox(text, level)
+    local CC = rawget(_G, "FurysCommandCenter")
+    if not (CC and CC.Post) then return end
+    CC:Post({ addon = AS.Theme.MENU_NAME, text = text, level = level, open = function() AS.OpenWindow() end })
 end
 
 function AS.When(ts)
@@ -773,9 +782,19 @@ local function FinishApply(snap, plan, finished, secondTry, auto)
         elseif left > 1 then
             AS.Msg(zo_strformat(GetString(FURYSACCOUNTSYNC_N_THINGS_DIDN_T_TAKE_OPEN_FAS), tostring(left)), nil, auto and "imp" or nil)
         end
+        if auto then
+            if left == 1 then
+                AS.Inbox(GetString(FURYSACCOUNTSYNC_N1_THING_DIDN_T_TAKE_OPEN), "warn")
+            elseif left > 1 then
+                AS.Inbox(zo_strformat(GetString(FURYSACCOUNTSYNC_N_THINGS_DIDN_T_TAKE_OPEN_FAS), tostring(left)), "warn")
+            else
+                AS.Inbox(zo_strformat(GetString(FURYSACCOUNTSYNC_COPIED_FROM_ACCOUNT_SUMMARY), snap.by, summary), "good")
+            end
+        end
         add(C_GOOD .. zo_strformat(GetString(FURYSACCOUNTSYNC_COPIED_FROM_ACCOUNT_TO_CHARACTER), snap.by, GetUnitName("player"), summary) .. "|r")
     else
         AS.Msg(GetString(FURYSACCOUNTSYNC_COMBAT_STARTED_SO_THE_KEYBINDS_STOPPED), nil, auto and "imp" or nil)
+        if auto then AS.Inbox(GetString(FURYSACCOUNTSYNC_COMBAT_STARTED_SO_THE_KEYBINDS_STOPPED), "warn") end
         add(C_WARN .. GetString(FURYSACCOUNTSYNC_COMBAT_STARTED_SO_THE_KEYBINDS_STOPPED_2))
     end
     if plan.keysMissing > 0 then

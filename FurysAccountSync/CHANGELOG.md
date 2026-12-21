@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.07
+- With Fury's Command Center installed and its inbox on: a copy that runs by itself at login leaves a line in the inbox (copied, or what didn't take), so you see it even when chat scrolled past.
+
 ## 2026.12.21.06
 - The same words work after every Fury command now: `/fas move` unlocks every Fury window on the game screen so you can drag it, and `options` or `config` open the settings like `settings` does. The help list ends with the same two lines in every Fury addon.
 
