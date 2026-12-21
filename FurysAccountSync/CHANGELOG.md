@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.06
+- The same words work after every Fury command now: `/fas move` unlocks every Fury window on the game screen so you can drag it, and `options` or `config` open the settings like `settings` does. The help list ends with the same two lines in every Fury addon.
+
 ## 2026.12.21.05
 - **Start here guide rebuilt.** 10 short steps in the order you do them: pick the main, take a snapshot, what to copy (the safe ones, then the careful ones), your other accounts, look then copy, same setup on all your characters, if something goes wrong, done. New in it: a real **Take snapshot** button, the third switch **Same game settings on all this account's characters**, and **Undo addon copies** and **Make a report line** as buttons. The long list of addons stays in settings > 4. Which addons; the guide shows how many are ticked.
 - The guide no longer numbers its own steps a second time ("Step 1, 2, 3"), and its last step also says what is not ticked.

@@ -10,7 +10,7 @@
 FurysAccountSync = {
     name        = "FurysAccountSync",
     title       = "Fury's Account Sync",
-    version     = "2026.12.21.05",
+    version     = "2026.12.21.06",
     toolUrl     = "https://github.com/AlbertHoffpauir/FurysAccountSync",
     SCENE       = "FurysAccountSync_Scene",
 }
@@ -1446,6 +1446,8 @@ local function Slash(arg)
         AS.ShowWalkthrough()
     elseif arg == "guide" then
         AS.ShowStart()
+    elseif AS.Theme.SlashWord(arg) then
+        -- 2026.12.21.06 (one-product review, B2): the same words after every Fury command (LibFury): move, options
     elseif arg == "" then
         AS.ToggleWindow()
     else
@@ -1462,6 +1464,7 @@ local function Slash(arg)
         AS.Msg(GetString(FURYSACCOUNTSYNC_FAS_UNDO_PUT_BACK_THIS_ACCOUNT))
         AS.Msg(GetString(FURYSACCOUNTSYNC_FAS_REPORT_MAKE_A_LINE_TO))
         AS.Msg(GetString(FURYSACCOUNTSYNC_FAS_SETTINGS_OPEN_THE_SETTINGS))
+        AS.Theme.SlashHelp("/fas", "move", "help")
     end
 end
 
