@@ -19,7 +19,7 @@ Got more than one account on this PC? Setting up each one the same way takes for
 You need two small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
 [LIST]
 [*][URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (version 43 or newer). It makes the settings page.
-[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.20.02 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+[*][URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.20.04 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 [/LIST]
 The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
 
