@@ -10,7 +10,7 @@
 FurysAccountSync = {
     name        = "FurysAccountSync",
     title       = "Fury's Account Sync",
-    version     = "2026.12.19.07",
+    version     = "2026.12.21.01",
     toolUrl     = "https://github.com/AlbertHoffpauir/FurysAccountSync",
     SCENE       = "FurysAccountSync_Scene",
 }
@@ -518,7 +518,7 @@ function AS.Plan(gameOnly, skipAddons, keysOnly, settingsOnly)
     if what.chat and snap.chat then
         local c = snap.chat
         local differs = (c.fontSize ~= KEYBOARD_CHAT_SYSTEM:GetFontSizeFromSetting())
-                     or (c.minAlpha ~= KEYBOARD_CHAT_SYSTEM:GetMinAlpha())
+                     or (math.abs((c.minAlpha or 0) - KEYBOARD_CHAT_SYSTEM:GetMinAlpha()) > 0.002)   -- saved numbers come back with fewer digits
         for category, rgb in pairs(c.colors or {}) do
             local r, g, b = GetChatCategoryColor(category)
             if r and (math.abs(r - rgb[1]) > 0.002 or math.abs(g - rgb[2]) > 0.002 or math.abs(b - rgb[3]) > 0.002) then
@@ -697,9 +697,16 @@ local function SetSettingsAndChat(plan)
     if plan.chat then
         local c = plan.chatData
         for category, rgb in pairs(c.colors or {}) do
-            SetChatCategoryColor(category, rgb[1], rgb[2], rgb[3])
+            -- only the colors that differ: a first Apply used to rewrite all ~50 in one frame
+            local r, g, b = GetChatCategoryColor(category)
+            if math.abs(r - rgb[1]) > 0.002 or math.abs(g - rgb[2]) > 0.002 or math.abs(b - rgb[3]) > 0.002 then
+                SetChatCategoryColor(category, rgb[1], rgb[2], rgb[3])
+            end
         end
-        if c.fontSize then KEYBOARD_CHAT_SYSTEM:SetFontSize(c.fontSize) end
+        if c.fontSize then
+            SetChatFontSize(c.fontSize)   -- the saved setting; SetFontSize alone only re-fonts the open windows
+            KEYBOARD_CHAT_SYSTEM:SetFontSize(c.fontSize)
+        end
         if c.minAlpha then KEYBOARD_CHAT_SYSTEM:SetMinAlpha(c.minAlpha) end
     end
 end

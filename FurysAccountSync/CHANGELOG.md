@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.01
+- Full code review, fixes: chat colors are only written where they differ (far fewer game calls on a sync); chat font size is applied to the open chat too; "Undo" of copied addon settings keeps the undo data of any addon it could not put back; the version shown in the addon matched an older build.
+
 ## 2026.12.20.01
 - **Smoother translations.** Sentences in German, French, Spanish, Russian, Japanese and Chinese that were joined from older pieces were reread and reworded so they read as one natural sentence (word order, agreement, counts, punctuation). English is unchanged.
 
