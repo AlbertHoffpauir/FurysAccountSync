@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.03
+- The settings page opens quicker the first time: the look through your other addons' saved data is done ahead of time, while you stand idle after login. Needs LibFury 2026.12.21.05.
+
 ## 2026.12.21.02
 - Smaller and faster to load: English texts load once (an English game read them twice before), the translator notes moved out of the addon to docs/lang-notes.txt on GitHub, and the language files use one table each. The language files are about a fifth smaller. Common words (Start here, Open settings, Clear, Select all and others) now come from LibFury, so they read the same in every Fury addon. English is unchanged; a few translated words changed to match the other addons.
 - Code tidy (from Baertram's suggestions): fonts and the game language come from LibFury constants, action bar and trait numbers use the game's own constants, and the ESO theme for XML windows is one LibFury helper. Needs LibFury 2026.12.21.04. Needs a full game restart (new file lang/strings.lua).
