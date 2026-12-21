@@ -1,0 +1,462 @@
+Fury's Account Sync: notes for translators, one per text id (id, a tab, then the note).
+The texts themselves are in the addon folder: lang/strings.lua (English) and lang/<language>.lua.
+Note format: where it shows | length limit | what it is about.
+
+SI_BINDING_NAME_FURYSACCOUNTSYNC_TOGGLE	Controls > key name | ~40 chars | open/close the Account Sync window
+FURYSACCOUNTSYNC_CHAT_WINDOW	item in a comma list of copied window parts (after Window layout) | no limit | window positions sync
+FURYSACCOUNTSYNC_FRAME_RATE_AND_PING_METER	item in a comma list of copied window parts (after Window layout) | no limit | window positions sync
+FURYSACCOUNTSYNC_QUEST_TRACKER	item in a comma list of copied window parts (after Window layout) | no limit | window positions sync
+FURYSACCOUNTSYNC_HUD_POSITIONS	item in a comma list of copied window parts (after Window layout) | no limit | window positions sync
+FURYSACCOUNTSYNC_NECKLACE	gear slot name, start of a chat/report line (slot: item ...) | no limit | build loading, equipment
+FURYSACCOUNTSYNC_FRONT_BAR_MAIN_HAND	gear slot name, start of a chat/report line | no limit | build loading, weapon on front skill bar
+FURYSACCOUNTSYNC_FRONT_BAR_OFF_HAND	gear slot name, start of a chat/report line | no limit | build loading, weapon on back skill bar
+FURYSACCOUNTSYNC_BACK_BAR_MAIN_HAND	gear slot name, start of a chat/report line | no limit | build loading, weapon on back skill bar
+FURYSACCOUNTSYNC_BACK_BAR_OFF_HAND	gear slot name, start of a chat/report line (slot: item ...) | no limit | build loading, equipment
+FURYSACCOUNTSYNC_TYPE_A_NAME_FOR_THE_BUILD	chat line | no limit | saving a build (skills, CP, gear)
+FURYSACCOUNTSYNC_SAVED_BUILD_FROM	chat line, %s build name, %s character name | no limit | saving a build
+FURYSACCOUNTSYNC_DELETED_BUILD_NAME	chat line, %s build name | no limit | deleting a build
+FURYSACCOUNTSYNC_SCRIBED_OR_UNKNOWN	note in build report, after slotted (skill could not be resolved) | no limit | skills, scribing
+FURYSACCOUNTSYNC_NOT_UNLOCKED_HERE	note in build report: skill not unlocked on this character | no limit | skills
+FURYSACCOUNTSYNC_YOUR_OWN_MORPH	note in build report: joined as skill: slotted X (other morph name) | no limit | skill morphs
+FURYSACCOUNTSYNC_THE_GAME_DIDN_T_TAKE_THE_CHAMPION_STARS	chat line, <<1>> = the game's error text | no limit | champion points loading, cooldown
+FURYSACCOUNTSYNC_PICK_A_BUILD_FIRST	chat line | no limit | loading a build
+FURYSACCOUNTSYNC_BUILDS_CAN_T_BE_LOADED_IN	chat line | no limit | loading a build, combat lock
+FURYSACCOUNTSYNC_NOTHING_IS_TICKED_TO_LOAD_TICK	chat line | no limit | loading a build, parts to load (skills, CP, quickslots, gear)
+FURYSACCOUNTSYNC_SKILL_SLOTTED_INSTEAD	build report line, <<1>> saved skill, <<2>> note, <<3>> skill slotted instead | no limit | skill morphs
+FURYSACCOUNTSYNC_N_SKILLS	item in a comma list of the load report, <<1>> number | short | skills loaded
+FURYSACCOUNTSYNC_ITEM_NOT_IN_THIS_CHARACTER_S_BAG	build report line, <<1>> item name | no limit | quickslot items
+FURYSACCOUNTSYNC_COLLECTIBLE_NOT_OWNED_ON_THIS_ACCOUNT	build report line, <<1>> collectible name | no limit | quickslot collectibles
+FURYSACCOUNTSYNC_QUICKSLOT_ONLY_ITEMS_AND_COLLECTIBLES	build report line, <<1>> quickslot number | no limit | quickslot wheel
+FURYSACCOUNTSYNC_N_QUICKSLOTS	item in a comma list of the load report, <<1>> number | short | quickslots loaded
+FURYSACCOUNTSYNC_GEAR_SLOT_ITEM_IS_NOT_IN_THIS_BAG	build report line, <<1>> gear slot name, <<2>> item name | no limit | gear loading
+FURYSACCOUNTSYNC_GEAR_THIS_BUILD_WAS_SAVED_BEFORE	report line in the build load window | no limit | gear, old saved builds
+FURYSACCOUNTSYNC_N_PIECES_OF_GEAR	item in a comma list of the load report, <<1>> number | short | gear loaded
+FURYSACCOUNTSYNC_STAR_NAME_NOT_UNLOCKED_HERE	build report line, <<1>> champion star name | no limit | champion points
+FURYSACCOUNTSYNC_N_CHAMPION_STARS	item in a comma list of the load report, <<1>> number | short | champion points loaded
+FURYSACCOUNTSYNC_LOADING_BUILD	chat line, %s build name, %s comma list of what is loaded | no limit | loading a build
+FURYSACCOUNTSYNC_LOADED_BUILD	colored heading of the build load report, %s build name | one line | loading a build
+FURYSACCOUNTSYNC_EVERYTHING_FIT	line in the build load report window, colored | no limit | loading a build
+FURYSACCOUNTSYNC_SKIPPED_OR_CHANGED_N	colored heading in the build load report, <<1>> count | one line | loading a build
+FURYSACCOUNTSYNC_N1_PART_OF_THE_BUILD_DIDN	chat line | no limit | loading a build, skipped parts
+FURYSACCOUNTSYNC_N_PARTS_OF_THE_BUILD_DIDN_T_FIT	chat line, <<1>> count (2 or more) | no limit | loading a build, skipped parts
+FURYSACCOUNTSYNC_THAT_ISN_T_A_BUILD_TEXT	error text when importing a build text | no limit | build sharing as text
+FURYSACCOUNTSYNC_THE_BUILD_TEXT_HAS_NO_NAME	error text when importing a build text | no limit | build sharing as text
+FURYSACCOUNTSYNC_ACCOUNTS_OUT_OF_SYNC	Command Center tile title | tight, ~22 chars (guess) | account sync status
+FURYSACCOUNTSYNC_NO_MAIN_ACCOUNT_CHOSEN_YET	Command Center tile status line | one line, ~35 chars (guess) | account sync status
+FURYSACCOUNTSYNC_NO_SNAPSHOT_TAKEN_ON_THE_MAIN	Command Center tile status line | one line, ~35 chars (guess) | account sync snapshots
+FURYSACCOUNTSYNC_EVERY_OTHER_ACCOUNT_HAS_THE_LATEST	Command Center tile status line | one line, ~45 chars (guess) | account sync snapshots
+FURYSACCOUNTSYNC_ACCOUNTS_BEHIND_N1	Command Center tile status line, count 1 | one line | account sync
+FURYSACCOUNTSYNC_ACCOUNTS_BEHIND_N	Command Center tile status line, %d count (2 or more) | one line | account sync
+FURYSACCOUNTSYNC_THIS_CHARACTER_HAS_THE_LATEST_SNAPSHOT	Command Center tile status line | one line, ~45 chars (guess) | account sync snapshots
+FURYSACCOUNTSYNC_THIS_CHARACTER_HASN_T_COPIED_THE	Command Center tile status line | one line, ~45 chars (guess) | account sync snapshots
+FURYSACCOUNTSYNC_YOUR_OTHER_ACCOUNTS_THAT_DON_T	Command Center tile tooltip | long, wraps | account sync
+FURYSACCOUNTSYNC_ON_EVERY_OTHER_ACCOUNT_AT_LEAST_ONE_CHARACTER	Command Center tile tooltip, <<1>> date/time | long, wraps | account sync snapshots
+FURYSACCOUNTSYNC_NO_CHARACTER_ON_THESE_ACCOUNTS_HAS_COPIED	Command Center tile tooltip line before a list of accounts, <<1>> date/time | long, wraps | account sync
+FURYSACCOUNTSYNC_EACH_CATCHES_UP_THE_NEXT_TIME	Command Center tile tooltip, last line; At login, Ask me, Automatic are option names | wraps | account sync
+FURYSACCOUNTSYNC_THIS_CHARACTER_COPIED_THE_MAIN_S	Command Center tile tooltip | long, wraps | account sync snapshots
+FURYSACCOUNTSYNC_THE_MAIN_TOOK_A_NEWER_SNAPSHOT_THAN	Command Center tile tooltip, <<1>> date/time | long, wraps | account sync snapshots
+FURYSACCOUNTSYNC_LAST_SYNC	Command Center tile title | tight, ~22 chars (guess) | account sync time
+FURYSACCOUNTSYNC_NO_SNAPSHOT_YET	Command Center tile status line | one line, ~35 chars (guess) | account sync snapshots
+FURYSACCOUNTSYNC_LAST_SNAPSHOT_TIME	Command Center tile status line, <<1>> date/time | one line | account sync snapshots
+FURYSACCOUNTSYNC_SNAPSHOT_TIME_COPIED_HERE	Command Center tile status line, <<1>> snapshot date/time, <<2>> date/time of the copy here | one line | account sync snapshots
+FURYSACCOUNTSYNC_SNAPSHOT_TIME_COPIED_HERE_A_COPY_IS_WAITING	Command Center tile status line, <<1>> snapshot date/time, <<2>> date/time of the copy here | one line | account sync snapshots
+FURYSACCOUNTSYNC_WHEN_THE_MAIN_LAST_TOOK_A	Command Center tile tooltip | long, wraps | account sync snapshots
+FURYSACCOUNTSYNC_SYNCED_ACCOUNT_SETTINGS_IS_SYNCING_THIS_ACCOUNT	warning in the /fas window and chat on the main account; Save is the other addon's button | long, wraps | other sync addon conflict
+FURYSACCOUNTSYNC_SYNCED_ACCOUNT_SETTINGS_IS_TURNED_ON_FOR_THIS	warning in the /fas window on other accounts; AddOns list = game Add-Ons menu | long, wraps | other sync addon conflict
+FURYSACCOUNTSYNC_OFF	dropdown choice and setting value | short, ~20 chars | At login mode
+FURYSACCOUNTSYNC_ACCOUNT_IS_NOW_THE_MAIN_THE_SNAPSHOT_FROM	chat line, <<1>> new main @account, <<2>> old main @account | no limit | main account change
+FURYSACCOUNTSYNC_ACCOUNT_IS_NOW_THE_MAIN_PRESS_TAKE	chat line, <<1>> @account | no limit | main account choice
+FURYSACCOUNTSYNC_MAKE_THIS_ACCOUNT_THE_MAIN	Start here LAM button, full width, and pop-up title | ~30 chars, gets cut off | main account
+FURYSACCOUNTSYNC_MAKE_ACCOUNT_THE_MAIN_ACCOUNT	reload dialog text, <<1>> @account (twice) | wraps | main account choice
+FURYSACCOUNTSYNC_MAKE_IT_THE_MAIN	reload dialog confirm button | ~25 chars | main account choice
+FURYSACCOUNTSYNC_CHANGE_THE_MAIN_ACCOUNT	reload dialog title | one line, ~40 chars | main account change
+FURYSACCOUNTSYNC_THE_MAIN_ACCOUNT_IS_MAKE_THE_MAIN	reload dialog text, <<1>> old main @account, <<2>> this @account | wraps | main account change
+FURYSACCOUNTSYNC_THE_MAIN_ACCOUNT_IS_ACCOUNT_SNAPSHOT	settings and guide status line, <<1>> @account, <<2>> date/time of the snapshot or "none yet" | wraps | main account, snapshot status
+FURYSACCOUNTSYNC_CHANGE_THE_MAIN	reload dialog confirm button | ~25 chars | main account change
+FURYSACCOUNTSYNC_ONLY_THE_MAIN_ACCOUNT_TAKES_SNAPSHOTS	chat line; Make this the main = button name | no limit | snapshots
+FURYSACCOUNTSYNC_SNAPSHOT_TAKEN_N_GAME_SETTINGS_1_KEYBIND	chat line, %d number of game settings | no limit | snapshots
+FURYSACCOUNTSYNC_SNAPSHOT_TAKEN_N_GAME_SETTINGS_N_KEYBINDS	chat line, %d number of game settings, %d number of keybinds | no limit | snapshots
+FURYSACCOUNTSYNC_ACTION_KEY_N	keybind change list, <<1>> action name, <<2>> key number (2 or more) | short | keybinds
+FURYSACCOUNTSYNC_SETTING_N_N	fallback name of an unnamed game setting, <<1>>/<<2>> numbers | short | game settings
+FURYSACCOUNTSYNC_KEYBINDS	colored section heading in the change list, followed by (count) | one line | keybinds
+FURYSACCOUNTSYNC_NOT_BOUND	value in the keybind change list: action has no key | short | keybinds
+FURYSACCOUNTSYNC_THE_MAIN_USES_ITS_KEY_FOR_ACTION	muted note in the keybind change list, <<1>> action name | one line | keybinds
+FURYSACCOUNTSYNC_AND_N_MORE	muted end of a cut-off change list, <<1>> number | short | change list
+FURYSACCOUNTSYNC_CHAT	colored section heading in the change list, followed by Z | short | chat look
+FURYSACCOUNTSYNC_COLORS_TEXT_SIZE_AND_FADE	text after the Chat heading in the change list | one line | chat look
+FURYSACCOUNTSYNC_ADDON_SETTINGS	colored section heading in the change list, followed by (count) | one line | addon settings
+FURYSACCOUNTSYNC_NONE_HERE_YET	detail next to an addon name in the change list | short | addon settings
+FURYSACCOUNTSYNC_N1_PART_DIFFERS	detail next to an addon name in the change list | short | addon settings
+FURYSACCOUNTSYNC_N_PARTS_DIFFER	detail next to an addon name in the change list, <<1>> number (2 or more) | short | addon settings
+FURYSACCOUNTSYNC_WINDOW_LAYOUT	colored section heading in the change list, followed by part names | one line | window positions
+FURYSACCOUNTSYNC_THE_ADDON_SETTINGS_ARE_COPIED_TYPE	chat line | no limit | addon settings copy, combat
+FURYSACCOUNTSYNC_THE_MAIN_ACCOUNT_S_ADDON_SETTINGS	reload dialog text; Account Sync settings > Undo addon copies is a menu path | wraps | addon settings copy
+FURYSACCOUNTSYNC_THE_COPIED_ADDON_SETTINGS_LOAD_AT	chat line | no limit | addon settings copy
+FURYSACCOUNTSYNC_N_GAME_SETTINGS_N_KEYBINDS	start of the copy summary, %d settings, %d keybinds | no limit | copy summary
+FURYSACCOUNTSYNC_N_GAME_SETTINGS_N_KEYBINDS_CHAT_LOOK	start of the copy summary, %d settings, %d keybinds | no limit | copy summary
+FURYSACCOUNTSYNC_SETTINGS_OF_1_ADDON	list item appended to the copy summary (starts with a comma) | short | addon settings
+FURYSACCOUNTSYNC_SETTINGS_OF_N_ADDONS	appended to the copy summary, <<1>> number (2 or more) | short | addon settings
+FURYSACCOUNTSYNC_WINDOW_LAYOUT_2	list item appended to the copy summary (starts with a comma) | short | window positions
+FURYSACCOUNTSYNC_COPIED_FROM_ACCOUNT_SUMMARY	chat line, <<1>> @account, <<2>> copy summary | no limit | copy result
+FURYSACCOUNTSYNC_COPIED_FROM_ACCOUNT_TO_CHARACTER	report window line, <<1>> @account, <<2>> character name, <<3>> copy summary | no limit | copy result
+FURYSACCOUNTSYNC_N1_THING_DIDN_T_TAKE_OPEN	chat line | no limit | copy result
+FURYSACCOUNTSYNC_N_THINGS_DIDN_T_TAKE_OPEN_FAS	chat line, <<1>> number (2 or more) | no limit | copy result
+FURYSACCOUNTSYNC_COMBAT_STARTED_SO_THE_KEYBINDS_STOPPED	chat line; Apply = button name | no limit | keybinds copy, combat
+FURYSACCOUNTSYNC_COMBAT_STARTED_SO_THE_KEYBINDS_STOPPED_2	warning line in the report window; Apply = button name | no limit | keybinds copy, combat
+FURYSACCOUNTSYNC_KEYBINDS_BELONG_TO_ADDONS_THAT_AREN	chat line, %d number | no limit | keybinds of disabled addons
+FURYSACCOUNTSYNC_STILL_DIFFERENT_AFTER_COPYING_N	warning line in the report window, <<1>> count | no limit | copy result
+FURYSACCOUNTSYNC_STILL_TO_COPY_N	warning line in the report window, <<1>> count | no limit | copy result
+FURYSACCOUNTSYNC_THE_GAME_KEEPS_SETTINGS_KEYBINDS_AND_CHAT	muted note in the report window; quoted text = option name | no limit | per character copy
+FURYSACCOUNTSYNC_THERE_IS_NO_SNAPSHOT_YET_LOG	chat line | no limit | snapshots
+FURYSACCOUNTSYNC_THIS_IS_THE_MAIN_ACCOUNT_APPLY	chat line | no limit | snapshots
+FURYSACCOUNTSYNC_STILL_COPYING_GIVE_IT_A_MOMENT	chat line | no limit | copy in progress
+FURYSACCOUNTSYNC_KEYBINDS_CAN_T_BE_CHANGED_IN	chat line | no limit | keybinds, combat
+FURYSACCOUNTSYNC_THIS_CHARACTER_ALREADY_MATCHES_NOTHING_TO_COPY	chat line, <<1>> @account | no limit | copy result
+FURYSACCOUNTSYNC_THIS_CHARACTER_ALREADY_MATCHES_ACCOUNT	/fas window status line, <<1>> @account | one line | copy result
+FURYSACCOUNTSYNC_COPYING_KEYBINDS_A_FEW_AT_A	chat line, %d keybinds, %d seconds | no limit | keybinds copy
+FURYSACCOUNTSYNC_THIS_WORKS_ON_THE_MAIN_ACCOUNT	chat line; Apply = button name | no limit | main account characters
+FURYSACCOUNTSYNC_THERE_IS_NO_SNAPSHOT_YET_LOG_2	chat line; Take snapshot = button name | no limit | snapshots
+FURYSACCOUNTSYNC_THIS_IS_THE_MAIN_CHARACTER_THE	chat line | no limit | main character keybinds
+FURYSACCOUNTSYNC_THE_MAIN_CHARACTER	fallback name when the main character name is unknown, used inside chat lines | short | main character
+FURYSACCOUNTSYNC_THIS_CHARACTER_ALREADY_HAS_THE_SAME_KEYBINDS	chat line, <<1>> character name | no limit | keybinds
+FURYSACCOUNTSYNC_KEYBINDS_CAN_T_BE_CHANGED_IN_2	chat line; /fas keys = slash command | no limit | keybinds, combat
+FURYSACCOUNTSYNC_COMBAT_STARTED_SO_THE_KEYBINDS_STOPPED_3	chat line; /fas keys = slash command | no limit | keybinds, combat
+FURYSACCOUNTSYNC_COPIED_1_KEYBIND_FROM	chat line, %s character name | no limit | keybinds copy
+FURYSACCOUNTSYNC_COPIED_N_KEYBINDS_FROM	chat line, %d count (2 or more), %s character name | no limit | keybinds copy
+FURYSACCOUNTSYNC_KEYBINDS_2	word in a list of copied parts and plural of keybind | short | keybinds
+FURYSACCOUNTSYNC_N1_KEYBIND_DIDN_T_TAKE	chat line; /fas keys = slash command | no limit | keybinds copy
+FURYSACCOUNTSYNC_N_KEYBINDS_DIDN_T_TAKE	chat line, %d count (2 or more); /fas keys = slash command | no limit | keybinds copy
+FURYSACCOUNTSYNC_THIS_IS_THE_MAIN_CHARACTER_THE_2	chat line | no limit | main character game settings
+FURYSACCOUNTSYNC_THIS_CHARACTER_S_GAME_SETTINGS_ALREADY_MATCH	chat line, <<1>> character name | no limit | game settings
+FURYSACCOUNTSYNC_N1_GAME_SETTING	list item joined with and | short | game settings copy
+FURYSACCOUNTSYNC_N_GAME_SETTINGS	list item joined with and, %d count (2 or more) | short | game settings copy
+FURYSACCOUNTSYNC_CHAT_LOOK_2	list item joined with and | short | chat look
+FURYSACCOUNTSYNC_COPIED_LIST_FROM_CHARACTER	chat line, <<1>> list of copied parts, <<2>> character name | no limit | copy result
+FURYSACCOUNTSYNC_THERE_IS_NO_MAIN_CHARACTER_YET	chat line; Take snapshot = button name | no limit | main character
+FURYSACCOUNTSYNC_THIS_IS_THE_MAIN_CHARACTER_THE_3	chat line | no limit | main character window positions
+FURYSACCOUNTSYNC_THIS_CHARACTER_S_CHAT_WINDOW_AND_METERS	chat line, <<1>> character name | no limit | window positions
+FURYSACCOUNTSYNC_THEY_SHOW_AFTER_A_RELOADUI_ONCE	chat line | no limit | window positions, combat
+FURYSACCOUNTSYNC_THIS_CHARACTER_NOW_HAS_CHARACTER_S	reload dialog text, <<1>> character name, <<2>> list of window parts | wraps | window positions
+FURYSACCOUNTSYNC_THE_COPIED_WINDOWS_SHOW_AT_YOUR	chat line | no limit | window positions
+FURYSACCOUNTSYNC_THERE_IS_NOTHING_TO_UNDO_ON	chat line | no limit | undo addon copies
+FURYSACCOUNTSYNC_UNDO_RELOADS_THE_UI_SO_IT	chat line | no limit | undo, combat
+FURYSACCOUNTSYNC_UNDO_ADDON_COPIES	reload dialog title and LAM settings header | one line, ~40 chars | undo addon copies
+FURYSACCOUNTSYNC_PUT_BACK_THE_ADDON_SETTINGS_AND_WINDOW_LAYOUT	reload dialog text, <<1>> date/time | wraps | undo addon copies
+FURYSACCOUNTSYNC_UNDO_AND_RELOAD	reload dialog confirm button | ~25 chars | undo addon copies
+FURYSACCOUNTSYNC_THERE_IS_NOTHING_TO_UNDO_ON_2	chat line | no limit | undo addon copies
+FURYSACCOUNTSYNC_TYPED_ISN_T_ONE_OF_THE_ADDONS	chat line, %s typed name, %s list of addon names | no limit | undo one addon
+FURYSACCOUNTSYNC_UNDO_ONE_ADDON	reload dialog title and LAM editbox label | ~40 chars | undo one addon
+FURYSACCOUNTSYNC_PUT_BACK_THE_SETTINGS_ADDON_HAD	reload dialog text, <<1>> addon saved-data name | wraps | undo one addon
+FURYSACCOUNTSYNC_UNDO_THIS_ADDON	reload dialog confirm button | ~25 chars | undo one addon
+FURYSACCOUNTSYNC_ADDONS_TICKED_AND_RUNNING	debug status line label, followed by addon list | no limit | diagnostics
+FURYSACCOUNTSYNC_OTHER_SYNC_ADDON_ACTIVE	debug status line label, followed by true/false | no limit | diagnostics
+FURYSACCOUNTSYNC_DONE	step marker before a guide line, colored, keep spaces | very tight, ~8 chars | getting started guide
+FURYSACCOUNTSYNC_NEXT	step marker at the start of a guide line, colored | very tight, ~8 chars | getting started guide
+FURYSACCOUNTSYNC_LATER	step marker at the start of a guide line, colored | very tight, ~8 chars | getting started guide
+FURYSACCOUNTSYNC_GETTING_STARTED	heading of the getting started guide in the /fas window | one line | getting started guide
+FURYSACCOUNTSYNC_N1_CHOOSE_YOUR_MAIN_ACCOUNT	guide step title | one line, ~40 chars | getting started guide
+FURYSACCOUNTSYNC_THE_MAIN_IS_ACCOUNT_YOUR_OTHER_ACCOUNTS	getting started guide line, <<1>> @account | wraps | getting started guide
+FURYSACCOUNTSYNC_THAT_IS_THE_ACCOUNT_THE_OTHERS_SHOULD	getting started guide line; quoted text = button name | wraps | getting started guide
+FURYSACCOUNTSYNC_N2_TAKE_A_SNAPSHOT_ON_THE	guide step title | one line, ~40 chars | getting started guide
+FURYSACCOUNTSYNC_TAKEN_TIME_ON_CHARACTER	getting started guide line, <<1>> date/time, <<2>> character name | wraps | snapshot status
+FURYSACCOUNTSYNC_PRESS_TAKE_SNAPSHOT_ABOVE_IT_SAVES	/fas window text, guide step hint | wraps, no limit | snapshot on main account
+FURYSACCOUNTSYNC_LOG_IN_ON_ACCOUNT_TYPE_FAS	getting started guide line, <<1>> main @account; quoted text = button name | wraps | setup steps
+FURYSACCOUNTSYNC_IT_SAVES_THE_MAIN_S_GAME	/fas window text, guide step hint | wraps, no limit | snapshot on main account
+FURYSACCOUNTSYNC_N3_COPY_IT_ON_YOUR_OTHER	/fas window text, guide step title | one line, ~45 chars | copy settings to other accounts
+FURYSACCOUNTSYNC_LOG_IN_ON_ANOTHER_ACCOUNT_AND	/fas window text, guide step hint | wraps, no limit | copy settings to other accounts
+FURYSACCOUNTSYNC_THE_LIST_BELOW_IS_WHAT_WOULD	/fas window text, guide step hint | wraps, no limit | apply snapshot to character
+FURYSACCOUNTSYNC_ON_EACH_OTHER_ACCOUNT_FAS_LISTS	/fas window text, guide step hint | wraps, no limit | apply snapshot to character
+FURYSACCOUNTSYNC_LATER_ON_AT_LOGIN_ON_EACH_OTHER_ACCOUNT	/fas window note; At login, Ask me, Automatic are option names | wraps | At login mode
+FURYSACCOUNTSYNC_YOUR_OTHER_ACCOUNTS	/fas window section heading, followed by (count) | one line | other accounts list
+FURYSACCOUNTSYNC_AUTOMATIC	value inserted after at login: | /fas window list row, short | At login mode
+FURYSACCOUNTSYNC_ASK_ME	value inserted after at login: | /fas window list row, short | At login mode
+FURYSACCOUNTSYNC_HAS_NEVER_COPIED	status in an account row | /fas window list row, short | sync status per account
+FURYSACCOUNTSYNC_N1_CHARACTER_HAS_THIS_SNAPSHOT	status in an account row of the /fas window, count 1 | short | sync status per account
+FURYSACCOUNTSYNC_N_CHARACTERS_HAVE_THIS_SNAPSHOT	status in an account row of the /fas window, %d count (2 or more) | short | sync status per account
+FURYSACCOUNTSYNC_BEHIND_LAST_COPIED_THE_SNAPSHOT_OF_TIME	status in an account row of the /fas window, <<1>> date/time | short | sync status per account
+FURYSACCOUNTSYNC_AT_LOGIN	label in an account row of the /fas window, followed by the mode (Off/Ask me/Automatic) | short | At login mode
+FURYSACCOUNTSYNC_A_CHARACTER_CATCHES_UP_THE_NEXT	/fas window text, note under account list | wraps, no limit | At login catch up
+FURYSACCOUNTSYNC_THE_SNAPSHOT_IS_UP_TO_DATE	/fas window text, status line | wraps | snapshot up to date
+FURYSACCOUNTSYNC_N1_THING_HAS_CHANGED_SINCE_THE_SNAPSHOT	/fas window warning line, count 1; Take snapshot = button name | wraps | snapshot out of date
+FURYSACCOUNTSYNC_N_THINGS_HAVE_CHANGED_SINCE_THE_SNAPSHOT	/fas window warning line, %d count (2 or more); Take snapshot = button name | wraps | snapshot out of date
+FURYSACCOUNTSYNC_KEYBIND_2	list line prefix, followed by key name | /fas window change list | keybinds
+FURYSACCOUNTSYNC_CHAT_COLORS_TEXT_SIZE_OR_FADE	list line in change list | /fas window, wraps | chat colors and fade
+FURYSACCOUNTSYNC_THE_GAME_KEEPS_THESE_PER_CHARACTER_SO	/fas window note under the change list | wraps | per character settings
+FURYSACCOUNTSYNC_THIS_IS_THE_MAIN_ACCOUNT	/fas window text, heading line | one line | main account status
+FURYSACCOUNTSYNC_THE_SNAPSHOT_HOLDS_GAME_SETTINGS_KEYBINDS	/fas window text; %d settings, %d keybinds, %s time, %s character | wraps | snapshot contents
+FURYSACCOUNTSYNC_YOUR_OTHER_ACCOUNTS_PICK_UP_A_NEW_SNAPSHOT	/fas window note; At login, Ask me, Automatic are option names | wraps | At login mode
+FURYSACCOUNTSYNC_ADDON_SETTINGS_AND_WINDOW_LAYOUT_AREN_T_PART	/fas window note on the main account | wraps | addon settings SavedVariables
+FURYSACCOUNTSYNC_NEXT_2	label before next step text | /fas window, short | setup steps
+FURYSACCOUNTSYNC_LOG_IN_ON_ANOTHER_ACCOUNT_IT_LISTS	/fas window next step text, after the colored Next: label | wraps | setup steps
+FURYSACCOUNTSYNC_PRESSING_APPLY_CHANGES_1_THING	/fas window heading over the change list, count 1 | one line | apply snapshot
+FURYSACCOUNTSYNC_PRESSING_APPLY_CHANGES_N_THINGS	/fas window heading over the change list, %d count (2 or more) | one line | apply snapshot
+FURYSACCOUNTSYNC_N_KEYBINDS_BELONG_TO_ADDONS_NOT_TURNED_ON	/fas window note, <<1>> number | wraps | keybinds of missing addons
+FURYSACCOUNTSYNC_SNAPSHOT_FROM_ACCOUNT_TAKEN	/fas window note, <<1>> @account, <<2>> character name, <<3>> date/time taken, <<4>> date/time of the last copy here | wraps | snapshot info
+FURYSACCOUNTSYNC_THE_GAME_KEEPS_SETTINGS_KEYBINDS_AND_2	/fas window text, note | wraps, no limit | per character settings
+FURYSACCOUNTSYNC_WARNING_COPYING_ADDON_SETTINGS_CAN_BREAK	red warning sentence in the /fas window, followed by a yellow note | wraps | copying addon settings
+FURYSACCOUNTSYNC_SOME_ADDONS_KEEP_THINGS_THAT_BELONG_TO	/fas window warning, after the red warning sentence; Account Sync settings > Undo addon copies is a menu path | wraps | copying addon settings
+FURYSACCOUNTSYNC_COPYING_ADDON_SETTINGS_OR_WINDOW_LAYOUT	warning sentence in the /fas window, followed by a muted note on undo | wraps | UI reload
+FURYSACCOUNTSYNC_WHAT_THIS_ACCOUNT_HAD_BEFORE_CAN	muted note in the /fas window, after the UI reload warning; Account Sync settings > Undo addon copies is a menu path | wraps | undo addon copies
+FURYSACCOUNTSYNC_ADDON_SETTINGS_AREN_T_COPIED_YET	/fas window text, note | wraps, no limit | addon settings option
+FURYSACCOUNTSYNC_ADDON_SETTINGS_ARE_COPIED_FOR_ADDONS_THAT	/fas window note | wraps | addon settings, Windows tool
+FURYSACCOUNTSYNC_N1_MORE_ADDON_IS_ON_THE_LIST	/fas window note, count 1; Account Sync settings > Which addons is a menu path | wraps | addon pick list
+FURYSACCOUNTSYNC_N_MORE_ADDONS_ARE_ON_THE_LIST	/fas window note, %d count (2 or more); Account Sync settings > Which addons is a menu path | wraps | addon pick list
+FURYSACCOUNTSYNC_NOT_COPIED_1_RUNNING_ADDON	/fas window warning, count 1 | wraps | addon pick list
+FURYSACCOUNTSYNC_NOT_COPIED_N_RUNNING_ADDONS	/fas window warning, %d count (2 or more) | wraps | addon pick list
+FURYSACCOUNTSYNC_THESE_ARE_SAVED_DATA_NAMES_THIS_ADDON	/fas window note under a list of saved-data names; ends with a settings section name | wraps | SavedVariables names
+FURYSACCOUNTSYNC_WELCOME_TYPE_FAS_TO_SET_IT	chat line at first login | no limit | first setup
+FURYSACCOUNTSYNC_MAIN_HAS_A_SETUP_THIS_ACCOUNT_CAN_COPY	chat line at first login, <<1>> main @account | no limit | first setup on other account
+FURYSACCOUNTSYNC_TYPE_FAS_TO_SEE_THE_SETUP	chat line at login | no limit | first setup
+FURYSACCOUNTSYNC_THAT_ADDON_HAS_ITS_OWN_SETTINGS	chat line after undo of one addon | no limit | undo addon copies
+FURYSACCOUNTSYNC_THIS_ACCOUNT_S_OWN_ADDON_SETTINGS_ARE_BACK	chat line after undo; quoted text = checkbox name | no limit | undo addon copies
+FURYSACCOUNTSYNC_THE_MAIN_ACCOUNT_S_SETUP_IS	/fas window title text when opened at login | wraps | newer snapshot on main
+FURYSACCOUNTSYNC_FAS_TYPED_ISN_T_A_COMMAND	chat line, %s typed word | no limit | slash commands
+FURYSACCOUNTSYNC_FAS_OPEN_THE_WINDOW_ALSO_ON	chat help line: command + 2 spaces + description | no limit | slash command help
+FURYSACCOUNTSYNC_FAS_START_THE_START_HERE_GUIDE	chat help line: command (keep) + 2 spaces + description | no limit | slash command help
+FURYSACCOUNTSYNC_FAS_GUIDE_HOW_IT_WORKS_IN	chat help line: command (keep) + 2 spaces + description | no limit | slash command help
+FURYSACCOUNTSYNC_FAS_SNAPSHOT_TAKE_A_SNAPSHOT_ON	chat help line: command (keep) + 2 spaces + description | no limit | slash command help
+FURYSACCOUNTSYNC_FAS_APPLY_COPY_THE_MAIN_S	chat help line: command (keep) + 2 spaces + description | no limit | slash command help
+FURYSACCOUNTSYNC_FAS_GAME_ON_THE_MAIN_ACCOUNT	chat help line: command (keep) + 2 spaces + description | no limit | slash command help
+FURYSACCOUNTSYNC_FAS_KEYS_ON_THE_MAIN_ACCOUNT	chat help line: command (keep) + 2 spaces + description | no limit | slash command help
+FURYSACCOUNTSYNC_FAS_WINDOWS_ON_THE_MAIN_ACCOUNT	chat help line: command (keep) + 2 spaces + description | no limit | slash command help
+FURYSACCOUNTSYNC_FAS_UNDO_PUT_BACK_THIS_ACCOUNT	chat help line: command (keep) + 2 spaces + description | no limit | slash command help
+FURYSACCOUNTSYNC_FAS_REPORT_MAKE_A_LINE_TO	chat help line: command (keep) + 2 spaces + description | no limit | slash command help
+FURYSACCOUNTSYNC_FAS_SETTINGS_OPEN_THE_SETTINGS	chat help line: command (keep) + 2 spaces + description | no limit | slash command help
+FURYSACCOUNTSYNC_TYPE_THE_SAVED_DATA_NAME_FIRST	chat/error line after Also copy this addon editbox | no limit | SavedVariables names
+FURYSACCOUNTSYNC_SV_ONLY_HOLDS_DATA_SO_IT_IS_NEVER	chat line, %s typed saved-data name | no limit | SavedVariables names
+FURYSACCOUNTSYNC_SV_IS_ALREADY_ON_THE_BUILT_IN_LIST	chat line, %s typed saved-data name | no limit | SavedVariables names
+FURYSACCOUNTSYNC_NO_ADDON_THAT_IS_RUNNING_HERE_SAVES	chat line, %s typed saved-data name | no limit | SavedVariables names
+FURYSACCOUNTSYNC_ASK_ME_WHEN_I_LOG_IN	dropdown choice | ~30 chars | At login mode
+FURYSACCOUNTSYNC_AUTOMATICALLY_WHEN_I_LOG_IN	dropdown choice | ~30 chars | At login mode
+FURYSACCOUNTSYNC_MAKE_YOUR_OTHER_ACCOUNTS_ON_THIS_PC_MATCH	LAM description at the top of the settings; Apply, At login, Automatic, Start here are names in the addon | wraps, no limit | addon intro
+FURYSACCOUNTSYNC_START_HERE	Start here window title (size 26) and LAM half-width button | ~14 chars | Start here guide
+FURYSACCOUNTSYNC_A_SHORT_GUIDE_THROUGH_THE_FIRST	LAM settings tooltip of Start here button | long, wraps | Start here guide
+FURYSACCOUNTSYNC_OPENS_THE_FURY_S_ACCOUNT_SYNC	LAM settings tooltip of open window button | long, wraps | /fas window
+FURYSACCOUNTSYNC_SYNCED_ACCOUNT_SETTINGS_IS_ON_SO_NOTHING	LAM settings warning, colored | wraps, no limit | Synced Account Settings conflict
+FURYSACCOUNTSYNC_IN_THIS_ORDER	LAM settings header | one line, ~40 chars | settings sections
+FURYSACCOUNTSYNC_N1_MAIN_ACCOUNT	LAM settings header | one line, ~40 chars | main account
+FURYSACCOUNTSYNC_WHICH_ACCOUNT_THE_OTHERS_COPY_ITS	LAM settings header tooltip | wraps | main account
+FURYSACCOUNTSYNC_NO_MAIN_ACCOUNT_CHOSEN_YET_LOG	LAM settings description | wraps, no limit | main account
+FURYSACCOUNTSYNC_THIS_ACCOUNT_ACCOUNT_IS_THE_MAIN	LAM settings description, <<1>> @account | wraps | main account
+FURYSACCOUNTSYNC_NONE_YET	value after Snapshot: when no snapshot exists (refers to Schnappschuss) | short | snapshot status
+FURYSACCOUNTSYNC_MAKE_THIS_THE_MAIN	LAM settings button, full width | ~30 chars, gets cut off | main account
+FURYSACCOUNTSYNC_THE_ACCOUNT_YOU_RE_ON_BECOMES	LAM settings button tooltip | long, wraps | main account
+FURYSACCOUNTSYNC_TAKE_A_SNAPSHOT_AUTOMATICALLY	LAM checkbox label (Start here and settings) | ~45 chars, wraps | automatic snapshot
+FURYSACCOUNTSYNC_ON_THE_MAIN_ACCOUNT_SAVES_A	LAM settings checkbox tooltip | long, wraps | automatic snapshot
+FURYSACCOUNTSYNC_MAIN_CHARACTER_NONE_YET_PRESS_TAKE	LAM settings description | wraps, no limit | main character
+FURYSACCOUNTSYNC_MAIN_CHARACTER_NAME_AUTOMATIC_SNAPSHOTS	LAM settings description, <<1>> character name; Take snapshot = button name | wraps | main character
+FURYSACCOUNTSYNC_SAME_GAME_SETTINGS_ON_ALL_THIS	LAM settings checkbox label | ~45 chars, wraps | same game settings on all characters
+FURYSACCOUNTSYNC_THE_GAME_KEEPS_ITS_SETTINGS_PER	LAM settings checkbox tooltip | long, wraps | per character game settings
+FURYSACCOUNTSYNC_COPY_SETTINGS_HERE	LAM settings button, full width | ~30 chars, gets cut off | copy game settings
+FURYSACCOUNTSYNC_GIVES_THE_CHARACTER_YOU_RE_ON	LAM settings button tooltip | long, wraps | copy game settings
+FURYSACCOUNTSYNC_SAME_KEYBINDS_ON_ALL_THIS_ACCOUNT	LAM checkbox label (Start here and settings) | ~45 chars, wraps | same keybinds on all characters
+FURYSACCOUNTSYNC_THE_GAME_KEEPS_KEYBINDS_PER_CHARACTER	LAM settings checkbox tooltip | long, wraps | per character keybinds
+FURYSACCOUNTSYNC_COPY_KEYBINDS_HERE	LAM settings button, full width | ~30 chars, gets cut off | copy keybinds
+FURYSACCOUNTSYNC_GIVES_THE_CHARACTER_YOU_RE_ON_2	LAM settings button tooltip | long, wraps | copy keybinds
+FURYSACCOUNTSYNC_SAME_CHAT_AND_METER_SPOTS_ON	LAM checkbox label (Start here and settings) | ~45 chars, wraps | chat and HUD positions
+FURYSACCOUNTSYNC_THE_GAME_KEEPS_THE_CHAT_WINDOW	LAM settings checkbox tooltip | long, wraps | chat window and HUD positions
+FURYSACCOUNTSYNC_COPY_WINDOW_SPOTS_HERE	LAM settings button, full width | ~30 chars, gets cut off | chat window and HUD positions
+FURYSACCOUNTSYNC_GIVES_THE_CHARACTER_YOU_RE_ON_3	LAM settings button tooltip | long, wraps | chat window and HUD positions
+FURYSACCOUNTSYNC_N2_THIS_ACCOUNT	LAM settings header | one line, ~40 chars | this account
+FURYSACCOUNTSYNC_WHETHER_THIS_ACCOUNT_COPIES_THE_MAIN	LAM settings header tooltip | wraps | At login mode
+FURYSACCOUNTSYNC_GREYED_OUT_UNTIL_A_MAIN_ACCOUNT	LAM settings dropdown tooltip | wraps | At login mode
+FURYSACCOUNTSYNC_GREYED_OUT_BECAUSE_THIS_IS_THE	LAM settings dropdown tooltip | wraps | At login mode
+FURYSACCOUNTSYNC_THE_SAME_CHOICE_IS_THE_AT	LAM settings dropdown tooltip | wraps | At login mode
+FURYSACCOUNTSYNC_COPY_THE_MAIN_S_SETUP	LAM dropdown label (Start here and settings) | ~45 chars, wraps | At login mode
+FURYSACCOUNTSYNC_ON_THIS_ACCOUNT_WHEN_THE_MAIN	LAM settings dropdown tooltip | long, wraps | At login mode
+FURYSACCOUNTSYNC_N3_WHAT_TO_COPY	LAM settings header | one line, ~40 chars | what to copy
+FURYSACCOUNTSYNC_GAME_SETTINGS_PAGES_KEYBINDS_CHAT_LOOK	LAM settings header tooltip | wraps | what to copy
+FURYSACCOUNTSYNC_GRAPHICS_AND_SOUND_ARE_ALREADY_THE	LAM settings description | wraps, no limit | what to copy
+FURYSACCOUNTSYNC_SETTINGS_PAGE_NAME	checkbox label (settings and guide), <<1>> = name of a game Settings page | ~45 chars, wraps | game settings pages to copy
+FURYSACCOUNTSYNC_EVERYTHING_ON_THE_GAME_S_PAGE_SETTINGS	checkbox tooltip (settings and guide), <<1>> = name of a game Settings page | long, wraps | which game settings pages to copy
+FURYSACCOUNTSYNC_KEYBINDS_3	settings checkbox label (guide, settings) | ~45 chars, wraps | copy keybinds between accounts
+FURYSACCOUNTSYNC_EVERY_KEY_YOU_CAN_REBIND_INCLUDING	LAM settings checkbox tooltip | wraps | keybinds
+FURYSACCOUNTSYNC_CHAT_COLORS_TEXT_SIZE_AND_FADE	settings checkbox label (guide, settings) | ~45 chars, wraps | copy chat look between accounts
+FURYSACCOUNTSYNC_THE_COLOR_OF_EACH_CHAT_CHANNEL	settings tooltip (guide and Account Sync settings) | long, wraps | copy chat look between accounts
+FURYSACCOUNTSYNC_WARNING_COPYING_ADDON_SETTINGS_CAN_BREAK_2	LAM settings description (red and yellow warning) | wraps, no limit | copying addon settings
+FURYSACCOUNTSYNC_ADDON_SETTINGS_2	settings checkbox label (guide, settings) | ~45 chars, wraps | copy addon settings between accounts
+FURYSACCOUNTSYNC_COPYING_ADDON_SETTINGS_CAN_BREAK_AN	LAM settings checkbox warning | wraps | copying addon settings
+FURYSACCOUNTSYNC_THE_SETTINGS_OF_THE_ADDONS_ON	LAM settings checkbox tooltip | long, wraps | addon settings
+FURYSACCOUNTSYNC_CHAT_WINDOW_METERS_QUEST_TRACKER_AND	settings checkbox label (guide, settings) | ~45 chars, wraps | copy base game UI window positions
+FURYSACCOUNTSYNC_WHERE_THE_BASE_GAME_S_CHAT	LAM settings checkbox tooltip | long, wraps | window layout and HUD
+FURYSACCOUNTSYNC_ONLY_A_SMALL_SET_OF_WELL	LAM settings description | wraps, no limit | addon pick list
+FURYSACCOUNTSYNC_TICK_STARTER_SET_ONLY	LAM settings button, full width | ~30 chars, gets cut off | addon pick list
+FURYSACCOUNTSYNC_BACK_TO_HOW_A_NEW_INSTALL	LAM settings button tooltip | wraps | addon pick list
+FURYSACCOUNTSYNC_UNTICK_ALL	settings button, half width in guide | ~14 chars, cut off | addon pick list for copying
+FURYSACCOUNTSYNC_UNTICKS_EVERY_ADDON_HERE_SO_APPLY	settings tooltip (guide and Account Sync settings) | long, wraps | addon pick list for copying
+FURYSACCOUNTSYNC_COPY_THIS_ADDON_S_SETTINGS_FROM	LAM settings tooltip on each addon checkbox | wraps | addon pick list
+FURYSACCOUNTSYNC_N4_WHICH_ADDONS	LAM settings submenu title | one line, ~40 chars | addon pick list
+FURYSACCOUNTSYNC_CLICK_TO_SHOW_OR_HIDE_THE	LAM settings submenu tooltip | wraps | addon pick list
+FURYSACCOUNTSYNC_EXTRAS	LAM settings header | one line, ~40 chars | extras
+FURYSACCOUNTSYNC_PUT_BACK_THE_ADDON_SETTINGS_THIS	LAM settings header tooltip | wraps | undo addon copies
+FURYSACCOUNTSYNC_UNDO_ONE_ADDON_NOTHING_HAS_BEEN	LAM settings description | wraps | undo addon copies
+FURYSACCOUNTSYNC_UNDO_ONE_ADDON_THIS_ACCOUNT_CAN_UNDO	LAM settings description, <<1>> list of addon names | wraps | undo addon copies
+FURYSACCOUNTSYNC_TYPE_ONE_OF_THE_NAMES_LISTED	LAM settings editbox tooltip | long, wraps | undo addon copies
+FURYSACCOUNTSYNC_PUTS_BACK_THE_ADDON_SETTINGS_AND	LAM settings button tooltip | long, wraps | undo addon copies
+FURYSACCOUNTSYNC_ASKS_FIRST_THEN_RELOADS_THE_UI	LAM settings button warning | wraps | undo addon copies
+FURYSACCOUNTSYNC_ADDONS_THAT_AREN_T_ON_THE_2	LAM settings header | one line, ~40 chars | addons not on list
+FURYSACCOUNTSYNC_COPY_AN_ADDON_THIS_ADDON_DOESN	LAM settings header tooltip | wraps | addons not on list
+FURYSACCOUNTSYNC_ADDON_SETTINGS_COPIES_THE_ADDONS_THIS_ADDON	LAM settings description, red warning inside | wraps, no limit | addons not on list
+FURYSACCOUNTSYNC_CHOOSE_A_MAIN_ACCOUNT_FIRST	LAM description, appended line | wraps | addons not on list
+FURYSACCOUNTSYNC_RUNNING_HERE_AND_NOT_ON_THE	LAM description, appended line + addon names | wraps | addons not on list
+FURYSACCOUNTSYNC_EVERY_RUNNING_ADDON_WITH_SETTINGS_FOR	LAM description, appended line | wraps | addons not on list
+FURYSACCOUNTSYNC_ADDED_BY_YOU	LAM description, appended line + addon names | wraps | addons not on list
+FURYSACCOUNTSYNC_ALSO_COPY_THIS_ADDON	LAM settings editbox label | ~40 chars, wraps | addons not on list
+FURYSACCOUNTSYNC_TYPE_AN_ADDON_S_SAVED_DATA	LAM settings editbox tooltip | long, wraps | SavedVariables names
+FURYSACCOUNTSYNC_SV_IS_NOW_COPIED_WITH_THE_OTHER_ADDON	chat line, %s typed saved-data name | no limit | addons not on list
+FURYSACCOUNTSYNC_REMOVE_THE_ONES_I_ADDED	LAM settings button, full width | ~30 chars, gets cut off | addons not on list
+FURYSACCOUNTSYNC_EMPTIES_YOUR_OWN_LIST_SO_ONLY	LAM settings button tooltip | wraps | addons not on list
+FURYSACCOUNTSYNC_YOUR_ADDED_ADDONS_ARE_REMOVED_FROM	chat line | no limit | addons not on list
+FURYSACCOUNTSYNC_CHARACTER_BUILDS	box header in main window (size 22) and settings header | one line, ~40 chars | character builds
+FURYSACCOUNTSYNC_SAVE_A_CHARACTER_S_SKILL_BARS	LAM settings header tooltip | wraps | character builds
+FURYSACCOUNTSYNC_CHARACTER_BUILDS_ARE_MOVING_TO_FURY	LAM settings description | wraps, no limit | character builds moving to Armory Toolset
+FURYSACCOUNTSYNC_ADDS_A_BUILDS_SECTION_TO_THE	LAM settings checkbox tooltip | long, wraps | character builds
+FURYSACCOUNTSYNC_WHAT_LOAD_BUILD_PUTS_ON_THE	LAM settings description | wraps, no limit | character builds
+FURYSACCOUNTSYNC_LOAD_SKILL_BARS	LAM settings checkbox label | ~45 chars | character builds, skill bars
+FURYSACCOUNTSYNC_THE_FIVE_SKILLS_AND_THE_ULTIMATE	LAM settings checkbox tooltip | wraps | character builds, skill bars
+FURYSACCOUNTSYNC_LOAD_CHAMPION_STARS	LAM settings checkbox label | ~45 chars | character builds, champion points
+FURYSACCOUNTSYNC_SLOTS_THE_SAVED_STARS_THE_CHARACTER	LAM settings checkbox tooltip | wraps | character builds, champion points
+FURYSACCOUNTSYNC_LOAD_QUICKSLOTS	LAM settings checkbox label | ~45 chars | character builds, quickslots
+FURYSACCOUNTSYNC_SLOTS_THE_SAVED_POTIONS_FOOD_AND	LAM settings checkbox tooltip | wraps | character builds, quickslots
+FURYSACCOUNTSYNC_LOAD_GEAR	LAM settings checkbox label | ~45 chars | character builds, gear
+FURYSACCOUNTSYNC_PUTS_ON_THE_BUILD_S_ARMOR	LAM settings checkbox tooltip | wraps | character builds, gear
+FURYSACCOUNTSYNC_IF_SOMETHING_GOES_WRONG	settings header and guide step title | one line, ~40 chars | troubleshooting
+FURYSACCOUNTSYNC_A_REPORT_LINE_TO_PASTE_INTO	LAM settings header tooltip | wraps | bug report
+FURYSACCOUNTSYNC_MAKE_A_REPORT_LINE	LAM settings button, full width | ~30 chars, gets cut off | bug report
+FURYSACCOUNTSYNC_OPENS_THE_WINDOW_WITH_ONE_LINE	LAM settings button tooltip | long, wraps | bug report
+FURYSACCOUNTSYNC_COPY_ADDON_SETTINGS_WITH_THE_GAME	LAM settings header tooltip | wraps | Windows tools
+FURYSACCOUNTSYNC_A_SEPARATE_WINDOWS_TOOL_COPIES_ADDON_SETTINGS	LAM settings description | wraps, no limit | Windows tools
+FURYSACCOUNTSYNC_THIS_GUIDE_TAKES_ABOUT_THREE_MINUTES	guide note on first step | long, wraps | guide intro
+FURYSACCOUNTSYNC_HALFWAY_THERE_NOTHING_HAS_CHANGED_ON	guide note on middle step | long, wraps | reassurance, nothing copied yet
+FURYSACCOUNTSYNC_THAT_S_THE_WHOLE_TOUR_EVERYTHING	guide note on last step | long, wraps | guide outro
+FURYSACCOUNTSYNC_WELCOME_TO_FURY_S_ACCOUNT_SYNC	guide step title | one line, ~40 chars | welcome
+FURYSACCOUNTSYNC_GOT_MORE_THAN_ONE_ACCOUNT_ON	guide step intro | long, wraps | what the addon does
+FURYSACCOUNTSYNC_N1_PICK_ONE_MAIN_ACCOUNT_THAT	guide step text line, numbered | long, wraps | choose main account
+FURYSACCOUNTSYNC_N2_ON_THE_MAIN_ACCOUNT_TAKE	guide step text line, numbered | long, wraps | snapshot of main account
+FURYSACCOUNTSYNC_N3_LOG_IN_ON_ANOTHER_ACCOUNT	guide step text line, numbered | long, wraps | apply on other account
+FURYSACCOUNTSYNC_IT_CAN_COPY_GAME_SETTINGS_KEYBINDS	guide step text line | long, wraps | what can be copied
+FURYSACCOUNTSYNC_NOTHING_CHANGES_ON_ANY_ACCOUNT_UNTIL	guide step text line | long, wraps | safety, nothing automatic
+FURYSACCOUNTSYNC_STEP_1_PICK_YOUR_MAIN_ACCOUNT	guide step title | one line, ~40 chars | choose main account
+FURYSACCOUNTSYNC_ARE_YOU_ON_THE_ACCOUNT_THE	guide step intro | long, wraps | choose main account
+FURYSACCOUNTSYNC_NO_MAIN_ACCOUNT_CHOSEN_YET_2	guide status line | long, wraps | main account not chosen
+FURYSACCOUNTSYNC_DONE_THIS_ACCOUNT_ACCOUNT_IS_THE_MAIN	guide status line, <<1>> @account | long, wraps | main account chosen
+FURYSACCOUNTSYNC_THE_ACCOUNT_YOU_RE_ON_BECOMES_2	tooltip of Make this account the main button | long, wraps | choose main account
+FURYSACCOUNTSYNC_A_SNAPSHOT_IS_A_SAVED_COPY	guide step text | long, wraps | snapshot of main account setup
+FURYSACCOUNTSYNC_ON_THE_MAIN_ACCOUNT_SAVES_A_2	settings tooltip for automatic snapshot checkbox | long, wraps | snapshot of main account
+FURYSACCOUNTSYNC_YOUR_MAIN_ACCOUNT_S_CHARACTERS_OPTIONAL	guide step title | one line, ~40 chars | sync keybinds and layout between characters of main account
+FURYSACCOUNTSYNC_HERE_IS_SOMETHING_ODD_ABOUT_THE	guide step intro | long, wraps | keybinds and chat stored per character
+FURYSACCOUNTSYNC_EVERY_OTHER_CHARACTER_ON_THE_MAIN	settings checkbox tooltip | long, wraps | same keybinds on all characters of main
+FURYSACCOUNTSYNC_EVERY_OTHER_CHARACTER_ON_THE_MAIN_2	settings checkbox tooltip | long, wraps | same chat and meter positions on all characters
+FURYSACCOUNTSYNC_THE_MAIN_CHARACTER_IS_THE_ONE	guide step text | long, wraps | main character definition
+FURYSACCOUNTSYNC_YOUR_OTHER_ACCOUNTS_2	guide step title | one line, ~40 chars | behavior on other accounts
+FURYSACCOUNTSYNC_ON_EACH_OF_YOUR_OTHER_ACCOUNTS	guide step intro | long, wraps | behavior on other accounts at login
+FURYSACCOUNTSYNC_OFF_NOTHING_HAPPENS_BY_ITSELF_YOU	guide step text, explains dropdown choice Off | long, wraps | login behavior
+FURYSACCOUNTSYNC_ASK_ME_AT_LOGIN_THE_WINDOW	guide step text, explains dropdown choice Ask me | long, wraps | login behavior
+FURYSACCOUNTSYNC_AUTOMATICALLY_AT_LOGIN_IT_COPIES_BY	guide step text, explains dropdown choice Automatic | long, wraps | login behavior
+FURYSACCOUNTSYNC_ON_THIS_ACCOUNT_WHEN_THE_MAIN_2	settings dropdown tooltip | long, wraps | login behavior on other accounts
+FURYSACCOUNTSYNC_GREYED_OUT_YOU_RE_ON_THE	guide step text | long, wraps | why login dropdown is disabled
+FURYSACCOUNTSYNC_THE_FIRST_ONES_ARE_SAFE_THEY	guide step text | long, wraps | what to copy, safe and risky parts
+FURYSACCOUNTSYNC_EVERY_KEY_YOU_CAN_REBIND_INCLUDING_2	settings checkbox tooltip | long, wraps | copy keybinds
+FURYSACCOUNTSYNC_THE_SETTINGS_OF_THE_TICKED_ADDONS	settings checkbox tooltip | long, wraps | copy addon settings
+FURYSACCOUNTSYNC_WHERE_THE_BASE_GAME_S_CHAT_2	settings checkbox tooltip | long, wraps | copy UI window positions
+FURYSACCOUNTSYNC_STEP_2_WHAT_TO_COPY	guide step title | one line, ~40 chars | what to copy
+FURYSACCOUNTSYNC_TICK_WHAT_YOUR_OTHER_ACCOUNTS_COPY	guide step intro | long, wraps | what to copy
+FURYSACCOUNTSYNC_CAREFUL_COPYING_ADDON_SETTINGS_CAN_BREAK	guide step text with red colored warning | long, wraps | risk of copying addon settings
+FURYSACCOUNTSYNC_TICK_THE_STARTER_SET_ONLY	settings button, half width | ~14 chars, cut off | addon pick list default set
+FURYSACCOUNTSYNC_BACK_TO_HOW_A_NEW_INSTALL_2	settings button tooltip | long, wraps | addon pick list default set
+FURYSACCOUNTSYNC_COPY_THIS_ADDON_S_SETTINGS_FROM_2	settings checkbox tooltip, one per addon | long, wraps | addon pick list
+FURYSACCOUNTSYNC_AN_ADDON_THAT_ISN_T_ON	guide step text | long, wraps | addons not on the pick list
+FURYSACCOUNTSYNC_WHICH_ADDONS_ONLY_FOR_ADDON_SETTINGS	guide step title | one line, ~40 chars | addon pick list
+FURYSACCOUNTSYNC_THIS_LIST_ONLY_MATTERS_IF_YOU	guide step intro | long, wraps | addon pick list
+FURYSACCOUNTSYNC_STEP_3_COPY_IT	guide step title | one line, ~40 chars | how to copy
+FURYSACCOUNTSYNC_HERE_IS_HOW_YOU_USE_IT	guide step intro | long, wraps | how to copy
+FURYSACCOUNTSYNC_N1_ON_THE_MAIN_ACCOUNT_TYPE	guide step text line, numbered | long, wraps | snapshot on main account
+FURYSACCOUNTSYNC_N2_ON_ANOTHER_ACCOUNT_TYPE_FAS	guide step text line, numbered | long, wraps | preview changes on other account
+FURYSACCOUNTSYNC_N3_HAPPY_WITH_THE_LIST_PRESS	guide step text line, numbered | long, wraps | apply on other account (names the Apply button)
+FURYSACCOUNTSYNC_N4_ADDON_SETTINGS_AND_WINDOW_SPOTS	guide step text line, numbered | long, wraps | UI reload after copy
+FURYSACCOUNTSYNC_THE_GAME_KEEPS_SETTINGS_PER_CHARACTER	guide step text line | long, wraps | copy once per character
+FURYSACCOUNTSYNC_OPENS_THE_FAS_WINDOW_NEXT_TO	settings button tooltip, \n line break | long, wraps | open main window
+FURYSACCOUNTSYNC_DON_T_PANIC_HERE_IS_HOW	guide step intro | long, wraps | troubleshooting
+FURYSACCOUNTSYNC_UNDO_ADDON_COPIES_IN_ACCOUNT_SYNC	guide step text line | long, wraps | undo addon copies
+FURYSACCOUNTSYNC_ONLY_ONE_ADDON_WENT_WRONG_TYPE	guide step text line | long, wraps | undo one addon
+FURYSACCOUNTSYNC_WANT_TO_TELL_ME_ABOUT_IT	guide step text line | long, wraps | bug report line for ESOUI
+FURYSACCOUNTSYNC_WINDOWS_TOOL_OPTIONAL	guide step title | one line, ~40 chars | external Windows helper tool
+FURYSACCOUNTSYNC_THERE_IS_ALSO_A_SEPARATE_TOOL	guide step intro | long, wraps | external Windows helper tool
+FURYSACCOUNTSYNC_CHARACTER_BUILDS_USED_TO_LIVE_HERE	guide step text | long, wraps | builds moving to another addon
+FURYSACCOUNTSYNC_NO_MAIN_ACCOUNT_YET_NEXT_LOG	guide summary status line | long, wraps | next steps, no main yet
+FURYSACCOUNTSYNC_THIS_IS_THE_MAIN_ACCOUNT_NEXT	guide summary status line | long, wraps | next steps on main account
+FURYSACCOUNTSYNC_THIS_ACCOUNT_COPIES_ACCOUNT_NEXT_OPEN	guide summary status line, <<1>> main @account | long, wraps | next steps on other account
+FURYSACCOUNTSYNC_OF_GAME_SETTINGS_PAGES	list item joined with commas in summary line, %d of %d | long, wraps | what is ticked to copy
+FURYSACCOUNTSYNC_CHAT_COLORS_TEXT_SIZE_AND_FADE_2	list item joined with commas in summary line, lowercase | long, wraps | what is ticked to copy
+FURYSACCOUNTSYNC_ADDON_SETTINGS_3	list item joined with commas in summary line, lowercase | long, wraps | what is ticked to copy
+FURYSACCOUNTSYNC_CHAT_WINDOW_METERS_QUEST_TRACKER_AND_2	list item joined with commas in summary line, lowercase | long, wraps | what is ticked to copy
+FURYSACCOUNTSYNC_NOTHING_IS_TICKED_TO_COPY_YET	guide summary status line | long, wraps | nothing ticked, names the What to copy step
+FURYSACCOUNTSYNC_TICKED_TO_COPY_AUTOMATIC_SNAPSHOT_ON	guide summary line, <<1>> comma list of ticked parts, automatic snapshot on | long, wraps | guide summary
+FURYSACCOUNTSYNC_TICKED_TO_COPY_AUTOMATIC_SNAPSHOT_OFF	guide summary line, <<1>> comma list of ticked parts, automatic snapshot off | long, wraps | guide summary
+FURYSACCOUNTSYNC_OPENS_THE_FAS_WINDOW_TAKE_SNAPSHOT	settings button tooltip | long, wraps | open main window
+FURYSACCOUNTSYNC_OPENS_ACCOUNT_SYNC_SETTINGS_WHERE_EVERY	settings button tooltip, \n line break | long, wraps | open Account Sync settings
+FURYSACCOUNTSYNC_HOW_IT_WORKS	settings button half width, also title of How it works page | ~14 chars, cut off | help page
+FURYSACCOUNTSYNC_ONE_PAGE_ON_HOW_IT_WORKS	settings button tooltip, \n line break | long, wraps | help page
+FURYSACCOUNTSYNC_WANT_THIS_GUIDE_AGAIN_LATER_CLICK	guide step text | long, wraps | reopening the guide
+FURYSACCOUNTSYNC_FURY_S_ACCOUNT_SYNC_START_HERE	guide window title | one line, ~40 chars | guide
+FURYSACCOUNTSYNC_SKILL_BARS	checkbox label next to Load build, ~130 px wide | very tight, ~12 chars | builds: skill bars
+FURYSACCOUNTSYNC_LOAD_THE_FIVE_SKILLS_AND_THE	hover tip on checkbox | long, wraps | builds: skill bars and ultimate
+FURYSACCOUNTSYNC_SLOT_THE_BUILD_S_CHAMPION_STARS	hover tip on checkbox | long, wraps | builds: champion point stars
+FURYSACCOUNTSYNC_QUICKSLOTS_2	checkbox label next to Load build, ~130 px wide | very tight, ~12 chars | builds: quickslot wheel
+FURYSACCOUNTSYNC_PUT_THE_BUILD_S_POTIONS_FOOD	hover tip on checkbox | long, wraps | builds: quickslot wheel items
+FURYSACCOUNTSYNC_PUT_ON_THE_BUILD_S_ARMOR	hover tip on checkbox | long, wraps | builds: equip armor, jewelry, weapons
+FURYSACCOUNTSYNC_N1_PICK_YOUR_MAIN_ACCOUNT	How it works page, section title | one line, ~40 chars | choose main account
+FURYSACCOUNTSYNC_EVERY_ACCOUNT_ON_THIS_PC_SHARES	How it works page, numbered section text | long, wraps | choose main account
+FURYSACCOUNTSYNC_N2_TAKE_A_SNAPSHOT	How it works page, section title | one line, ~40 chars | snapshot
+FURYSACCOUNTSYNC_PRESS_TAKE_SNAPSHOT_ON_THE_MAIN	How it works page, numbered section text | long, wraps | snapshot
+FURYSACCOUNTSYNC_N3_COPY_IT_TO_YOUR_OTHER	How it works page, section title | one line, ~40 chars | copy to other accounts
+FURYSACCOUNTSYNC_LOG_IN_ON_ANOTHER_ACCOUNT_AND_3	How it works page, numbered section text | long, wraps | copy to other accounts (names buttons)
+FURYSACCOUNTSYNC_THE_GAME_KEEPS_SETTINGS_KEYBINDS_AND_3	How it works page, numbered section text | long, wraps | copy per character, At login button
+FURYSACCOUNTSYNC_IT_ONLY_CHANGES_OTHER_ADDONS_SETTINGS	How it works page, numbered section text | long, wraps | what the addon changes
+FURYSACCOUNTSYNC_N4_BUILDS	How it works page, section title | one line, ~40 chars | character builds
+FURYSACCOUNTSYNC_TURN_ON_CHARACTER_BUILDS_IN_ACCOUNT	How it works page, numbered section text | long, wraps | character builds
+FURYSACCOUNTSYNC_CHARACTER_BUILDS_ARE_MOVING_TO_FURY_2	How it works page, numbered section text | long, wraps | builds moving to another addon
+FURYSACCOUNTSYNC_N5_IF_SOMETHING_GOES_WRONG	How it works page, section title | one line, ~40 chars | troubleshooting
+FURYSACCOUNTSYNC_COPYING_ADDON_SETTINGS_CAN_BREAK_AN_2	How it works page, numbered section text | long, wraps | undo addon copies
+FURYSACCOUNTSYNC_EVERYTHING_STARTS_TURNED_OFF_THE_GEAR	How it works page, numbered section text | long, wraps | settings cog and help command
+FURYSACCOUNTSYNC_TITLE_VERSION_SET_UP_ONE_ACCOUNT	How it works page subtitle, <<1>> addon title, <<2>> version | long, wraps | addon summary
+FURYSACCOUNTSYNC_ACCOUNT_NO_MAIN_ACCOUNT_CHOSEN_YET	window status line, <<1>> this @account | long | main account status
+FURYSACCOUNTSYNC_ACCOUNT_MAIN_ACCOUNT	window status line, <<1>> this @account | long | main account status
+FURYSACCOUNTSYNC_ACCOUNT_COPIES_FROM_MAIN_BY_ITSELF	window status line, <<1>> this @account, <<2>> main @account; At login is Automatic | long | login behavior auto
+FURYSACCOUNTSYNC_ACCOUNT_COPIES_FROM_MAIN_ASKS	window status line, <<1>> this @account, <<2>> main @account; At login is Ask me | long | login behavior ask
+FURYSACCOUNTSYNC_ACCOUNT_COPIES_FROM_MAIN_ONLY_APPLY	window status line, <<1>> this @account, <<2>> main @account; At login is Off; Apply = button name | long | login behavior off
+FURYSACCOUNTSYNC_DELETE	button in builds box, 180 px, does not shrink | ~18 chars | delete build
+FURYSACCOUNTSYNC_NO_BUILDS_SAVED_YET	dropdown placeholder text in builds box, ~300 px | ~30 chars | character builds
+FURYSACCOUNTSYNC_AT_LOGIN_OFF	button text in main window, 260 px, does not shrink | ~26 chars | login behavior toggle
+FURYSACCOUNTSYNC_AT_LOGIN_ASK_ME	button text in main window, 260 px, does not shrink | ~26 chars | login behavior toggle
+FURYSACCOUNTSYNC_AT_LOGIN_AUTOMATIC	button text in main window, 260 px, does not shrink | ~26 chars | login behavior toggle
+FURYSACCOUNTSYNC_AT_LOGIN_THIS_ACCOUNT_NOW_DOES	chat line after clicking the At login button | no limit | login behavior off
+FURYSACCOUNTSYNC_AT_LOGIN_THIS_ACCOUNT_NOW_OPENS	chat line after clicking the At login button | no limit | login behavior ask
+FURYSACCOUNTSYNC_AT_LOGIN_THIS_ACCOUNT_NOW_COPIES	chat line after clicking the At login button | no limit | login behavior auto
+FURYSACCOUNTSYNC_THE_ACCOUNT_YOU_RE_ON_BECOMES_3	hover tip on Make this account the main button | long, wraps | choose main account
+FURYSACCOUNTSYNC_SAVES_THIS_ACCOUNT_S_GAME_SETTINGS	hover tip on Take snapshot button | long, wraps | snapshot
+FURYSACCOUNTSYNC_WHAT_THIS_ACCOUNT_DOES_AT_LOGIN	hover tip on At login button | long, wraps | login behavior
+FURYSACCOUNTSYNC_GREYED_OUT_BECAUSE_NO_MAIN_ACCOUNT	hover tip on greyed out button | long, wraps | no main chosen
+FURYSACCOUNTSYNC_GREYED_OUT_BECAUSE_THIS_IS_THE_2	hover tip on greyed out Apply button | long, wraps | on main account
+FURYSACCOUNTSYNC_GREYED_OUT_BECAUSE_THERE_IS_NO_SNAPSHOT	hover tip on the greyed out Apply button, <<1>> main @account; Take snapshot = button name | long, wraps | no snapshot yet
+FURYSACCOUNTSYNC_COPIES_THE_MAIN_ACCOUNT_S_SETUP	hover tip on Apply to this character button | long, wraps | copy to this character
+FURYSACCOUNTSYNC_TAKE_SNAPSHOT	button in main window, 260 px, does not shrink | ~26 chars | snapshot
+FURYSACCOUNTSYNC_THE_REPORT_LINE_IS_IN_THE	text shown at top of main window | long, wraps | bug report line
+FURYSACCOUNTSYNC_REPLACE_CLICK_AGAIN	temporary text on Save build button, 180 px, does not shrink | ~18 chars | confirm replacing a build
+FURYSACCOUNTSYNC_THERE_IS_ALREADY_A_BUILD_CALLED_NAME	chat line, %s build name; Save build = button name | no limit | build name already taken
+FURYSACCOUNTSYNC_SAVE_BUILD	button in builds box, 180 px, does not shrink | ~18 chars | save build
+FURYSACCOUNTSYNC_NO_BUILD_CHOSEN	chat line | no limit | character builds
+FURYSACCOUNTSYNC_PICK_A_BUILD_IN_THE_LIST	chat line | no limit | character builds
+FURYSACCOUNTSYNC_THE_TEXT_OF_BUILD_IS_IN_THE_BOX	chat line, %s build name; Ctrl+C = copy keys (German keyboards: Strg+C) | no limit | build as text
+FURYSACCOUNTSYNC_ADDED_BUILD_FROM_TEXT	chat line, %s build name; Load build = button name | no limit | build imported from text
+FURYSACCOUNTSYNC_CLICK_TO_CONFIRM	temporary text on Delete button, 180 px, does not shrink | ~18 chars | confirm deleting a build
+FURYSACCOUNTSYNC_NEW_HERE_A_SHORT_GUIDE_THROUGH	hover tip on Start here button, \n line break | long, wraps | guide
+FURYSACCOUNTSYNC_SHOW_CHANGES	button in main window, 180 px, does not shrink | ~18 chars | preview changes
+FURYSACCOUNTSYNC_APPLY_TO_THIS_CHARACTER	button in main window, 240 px, does not shrink | ~24 chars | copy to this character
+FURYSACCOUNTSYNC_MOVING_TO_FURY_S_ARMORY_TOOLSET	hint label under builds header | one line, ~720 px | builds moving to another addon
+FURYSACCOUNTSYNC_LOAD_BUILD	button in builds box, 180 px, does not shrink | ~18 chars | load build
+FURYSACCOUNTSYNC_LOAD_THESE	label before row of part checkboxes, ~130 px | tight, ~13 chars | builds
+FURYSACCOUNTSYNC_SHOW_AS_TEXT	button in builds box, 180 px, does not shrink | ~18 chars | export build as text
+FURYSACCOUNTSYNC_ADD_FROM_TEXT	button in builds box, 180 px, does not shrink | ~18 chars | import build from text
+FURYSACCOUNTSYNC_NEVER	time value when never done | short, inside status lines | snapshot times
+FURYSACCOUNTSYNC_GUILD_TOOLSET_COPY_TIP	LAM tooltip on an addon pick checkbox | long, wraps | Guild Toolset settings copy

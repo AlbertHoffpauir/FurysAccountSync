@@ -10,7 +10,7 @@
 FurysAccountSync = {
     name        = "FurysAccountSync",
     title       = "Fury's Account Sync",
-    version     = "2026.12.21.01",
+    version     = "2026.12.21.02",
     toolUrl     = "https://github.com/AlbertHoffpauir/FurysAccountSync",
     SCENE       = "FurysAccountSync_Scene",
 }
@@ -681,7 +681,7 @@ local function ReloadSoon(rec, auto)
     rec.reloaded = auto and "auto" or "manual"
     AskReload("Fury's Account Sync",
         GetString(FURYSACCOUNTSYNC_THE_MAIN_ACCOUNT_S_ADDON_SETTINGS),
-        GetString(FURYSACCOUNTSYNC_RELOAD_NOW),
+        GetString(LIBFURY_THEME_RELOAD_NOW),
         function() ReloadUI("ingame") end,
         function() AS.Msg(GetString(FURYSACCOUNTSYNC_THE_COPIED_ADDON_SETTINGS_LOAD_AT)) end)
 end
@@ -990,7 +990,7 @@ function AS.CopyLayoutHere(auto)
     end
     AskReload("Fury's Account Sync",
         zo_strformat(GetString(FURYSACCOUNTSYNC_THIS_CHARACTER_NOW_HAS_CHARACTER_S), from, what),
-        GetString(FURYSACCOUNTSYNC_RELOAD_NOW),
+        GetString(LIBFURY_THEME_RELOAD_NOW),
         function() ReloadUI("ingame") end,
         function() AS.Msg(GetString(FURYSACCOUNTSYNC_THE_COPIED_WINDOWS_SHOW_AT_YOUR)) end)
     return true
@@ -1429,7 +1429,7 @@ local function Slash(arg)
         AS.ToggleWindow()
     else
         if arg ~= "help" then AS.Msg(string.format(GetString(FURYSACCOUNTSYNC_FAS_TYPED_ISN_T_A_COMMAND), arg)) end
-        AS.Msg(zo_strformat(GetString(FURYSACCOUNTSYNC_TITLE_VERSION_COMMANDS), AS.title, AS.version))
+        AS.Msg(zo_strformat(GetString(LIBFURY_W_N_VN_COMMANDS), AS.title, AS.version))
         AS.Msg(GetString(FURYSACCOUNTSYNC_FAS_OPEN_THE_WINDOW_ALSO_ON))
         AS.Msg(GetString(FURYSACCOUNTSYNC_FAS_START_THE_START_HERE_GUIDE))
         AS.Msg(GetString(FURYSACCOUNTSYNC_FAS_GUIDE_HOW_IT_WORKS_IN))

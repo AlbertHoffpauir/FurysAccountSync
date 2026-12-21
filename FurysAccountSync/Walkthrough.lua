@@ -23,7 +23,7 @@ local function StepWelcome()
     return { title = GetString(FURYSACCOUNTSYNC_WELCOME_TO_FURY_S_ACCOUNT_SYNC), note = NOTE_FIRST,
         intro = GetString(FURYSACCOUNTSYNC_GOT_MORE_THAN_ONE_ACCOUNT_ON),
         controls = Lines({
-            GetString(FURYSACCOUNTSYNC_HERE_IS_THE_WHOLE_IDEA_IN),
+            GetString(LIBFURY_W_HERE_IS_THE_WHOLE_IDEA_IN),
             GetString(FURYSACCOUNTSYNC_N1_PICK_ONE_MAIN_ACCOUNT_THAT),
             GetString(FURYSACCOUNTSYNC_N2_ON_THE_MAIN_ACCOUNT_TAKE),
             GetString(FURYSACCOUNTSYNC_N3_LOG_IN_ON_ANOTHER_ACCOUNT),
@@ -50,8 +50,8 @@ local function StepMain()
             { type = "checkbox", name = GetString(FURYSACCOUNTSYNC_TAKE_A_SNAPSHOT_AUTOMATICALLY), suggested = true,
               tooltip = GetString(FURYSACCOUNTSYNC_ON_THE_MAIN_ACCOUNT_SAVES_A_2),
               disabled = function() return not AS.IsMain() end,
-              getFunc = function() return sv.autoSnapshot end,
-              setFunc = function(v) sv.autoSnapshot = v end },
+              getFunc = LibFury.SvGet(sv, "autoSnapshot"),
+              setFunc = LibFury.SvSet(sv, "autoSnapshot") },
         } }
 end
 
@@ -165,7 +165,7 @@ local function StepUse()
             GetString(FURYSACCOUNTSYNC_N4_ADDON_SETTINGS_AND_WINDOW_SPOTS),
             GetString(FURYSACCOUNTSYNC_THE_GAME_KEEPS_SETTINGS_PER_CHARACTER),
         }, {
-            { type = "button", name = GetString(FURYSACCOUNTSYNC_OPEN_THE_WINDOW), tooltip = GetString(FURYSACCOUNTSYNC_OPENS_THE_FAS_WINDOW_NEXT_TO),
+            { type = "button", name = GetString(LIBFURY_W_OPEN_THE_WINDOW), tooltip = GetString(FURYSACCOUNTSYNC_OPENS_THE_FAS_WINDOW_NEXT_TO),
               func = function() AS.OpenWindow() end },
         }) }
 end
@@ -184,8 +184,8 @@ local function StepTool()
     return { title = GetString(FURYSACCOUNTSYNC_WINDOWS_TOOL_OPTIONAL),
         intro = GetString(FURYSACCOUNTSYNC_THERE_IS_ALSO_A_SEPARATE_TOOL),
         controls = {
-            { type = "button", name = GetString(FURYSACCOUNTSYNC_GET_THE_WINDOWS_TOOLS),
-              tooltip = GetString(FURYSACCOUNTSYNC_OPENS_THE_DOWNLOAD_PAGE_ON_GITHUB),
+            { type = "button", name = GetString(LIBFURY_W_GET_THE_WINDOWS_TOOLS),
+              tooltip = GetString(LIBFURY_W_OPENS_THE_DOWNLOAD_PAGE_ON_GITHUB),
               func = function() RequestOpenUnsafeURL(AS.toolUrl) end },
             { type = "description", text = GetString(FURYSACCOUNTSYNC_CHARACTER_BUILDS_USED_TO_LIVE_HERE) },
         } }
@@ -193,7 +193,7 @@ end
 
 local function StepDone()
     local sv = AS.SV()
-    return { title = GetString(FURYSACCOUNTSYNC_YOU_RE_ALL_SET), note = NOTE_LAST,
+    return { title = GetString(LIBFURY_W_YOURE_ALL_SET), note = NOTE_LAST,
         controls = {
             { type = "description", text = function()
                 if not sv.main then return GetString(FURYSACCOUNTSYNC_NO_MAIN_ACCOUNT_YET_NEXT_LOG) end
@@ -213,10 +213,10 @@ local function StepDone()
                 if #names == 0 then return GetString(FURYSACCOUNTSYNC_NOTHING_IS_TICKED_TO_COPY_YET) end
                 return zo_strformat(GetString(sv.autoSnapshot and FURYSACCOUNTSYNC_TICKED_TO_COPY_AUTOMATIC_SNAPSHOT_ON or FURYSACCOUNTSYNC_TICKED_TO_COPY_AUTOMATIC_SNAPSHOT_OFF), table.concat(names, ", "))
               end },
-            { type = "button", name = GetString(FURYSACCOUNTSYNC_OPEN_THE_WINDOW), width = "half",
+            { type = "button", name = GetString(LIBFURY_W_OPEN_THE_WINDOW), width = "half",
               tooltip = GetString(FURYSACCOUNTSYNC_OPENS_THE_FAS_WINDOW_TAKE_SNAPSHOT),
               func = function() walk:Hide() AS.OpenWindow() end },
-            { type = "button", name = GetString(FURYSACCOUNTSYNC_OPEN_SETTINGS), width = "half",
+            { type = "button", name = GetString(LIBFURY_W_OPEN_SETTINGS), width = "half",
               tooltip = GetString(FURYSACCOUNTSYNC_OPENS_ACCOUNT_SYNC_SETTINGS_WHERE_EVERY),
               func = function() walk:Hide() AS.OpenSettings() end },
             { type = "button", name = GetString(FURYSACCOUNTSYNC_HOW_IT_WORKS), width = "half",
