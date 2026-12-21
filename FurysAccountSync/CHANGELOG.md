@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.21.04
+- Copying a lot of game settings at once no longer makes the game stutter: they are now set a few at a time over several frames.
+- Windows tool 0.2.13: its short-lived working copy of a file gets a unique name and is always removed, so no leftover .fas-new file stays in the SavedVariables folder.
+
 ## 2026.12.21.03
 - The settings page opens quicker the first time: the look through your other addons' saved data is done ahead of time, while you stand idle after login. Needs LibFury 2026.12.21.05.
 

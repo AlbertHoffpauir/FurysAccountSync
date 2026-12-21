@@ -25,7 +25,7 @@ also copy addon settings in game, for addons that are turned on for the account.
 addon in the folder, turned on or not, and makes a full backup first.
 Graphics and sound are already the same for every account on one PC.
 
-Version 0.2.12
+Version 0.2.13
 
 Where to put it
 ---------------
@@ -82,6 +82,8 @@ To keep the black window showing all the time, run
 
 Changes
 -------
+0.2.13 While writing a file, the tool's short-lived working copy has its own unique name and is always
+       removed, so no leftover .fas-new file stays in the SavedVariables folder.
 0.2.12 The window follows the addon's Theme box: Fury's theme (as before) or ESO theme (the game's own
        colors). Change it in game in Account Sync settings > Theme, then start the tool again.
 0.2.11 Knows the minimap addon (VotansMiniMap): its place, size and look can be copied like other addon

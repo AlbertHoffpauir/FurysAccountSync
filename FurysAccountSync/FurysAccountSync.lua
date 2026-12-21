@@ -10,7 +10,7 @@
 FurysAccountSync = {
     name        = "FurysAccountSync",
     title       = "Fury's Account Sync",
-    version     = "2026.12.21.03",
+    version     = "2026.12.21.04",
     toolUrl     = "https://github.com/AlbertHoffpauir/FurysAccountSync",
     SCENE       = "FurysAccountSync_Scene",
 }
@@ -686,14 +686,8 @@ local function ReloadSoon(rec, auto)
         function() AS.Msg(GetString(FURYSACCOUNTSYNC_THE_COPIED_ADDON_SETTINGS_LOAD_AT)) end)
 end
 
--- Puts a plan's game settings and chat look on this character.
-local function SetSettingsAndChat(plan)
-    for _, e in ipairs(plan.settings) do
-        SetSetting(e.s, e.i, e.v)
-    end
-    -- The game holds many settings (Auto Loot among them) until its Settings menu closes, and only
-    -- then sends them to the server. Without this they looked set but were gone at the next login.
-    if #plan.settings > 0 then SendAllCachedSettingMessages() end
+-- Chat colors, text size and fade.
+local function SetChat(plan)
     if plan.chat then
         local c = plan.chatData
         for category, rgb in pairs(c.colors or {}) do
@@ -709,6 +703,32 @@ local function SetSettingsAndChat(plan)
         end
         if c.minAlpha then KEYBOARD_CHAT_SYSTEM:SetMinAlpha(c.minAlpha) end
     end
+end
+
+-- Puts a plan's game settings and chat look on this character, then calls done().
+-- 2026.12.21.04: the settings go a batch per frame, so a big first copy doesn't hitch the game.
+local SETTING_BATCH = 20
+
+local function SetSettingsAndChat(plan, done)
+    local index = 1
+    local function step()
+        for _ = 1, SETTING_BATCH do
+            local e = plan.settings[index]
+            if not e then break end
+            SetSetting(e.s, e.i, e.v)
+            index = index + 1
+        end
+        if index <= #plan.settings then
+            zo_callLater(function() step() end, 0)
+            return
+        end
+        -- The game holds many settings (Auto Loot among them) until its Settings menu closes, and only
+        -- then sends them to the server. Without this they looked set but were gone at the next login.
+        if #plan.settings > 0 then SendAllCachedSettingMessages() end
+        SetChat(plan)
+        done()
+    end
+    step()
 end
 
 local function FinishApply(snap, plan, finished, secondTry, auto)
@@ -821,18 +841,18 @@ function AS.Apply(auto)
     end
 
     AS.busy = true
-    SetSettingsAndChat(plan)
-
-    if keys == 0 then
-        FinishApply(snap, plan, true, false, auto)
-        return true
-    end
-    local calls = KeyCalls(plan)
-    if #calls > 20 then
-        AS.Msg(string.format(GetString(FURYSACCOUNTSYNC_COPYING_KEYBINDS_A_FEW_AT_A), keys,
-            zo_ceil(#calls / KEY_BATCH * KEY_PAUSE_MS / 1000)), nil, auto and "minor" or nil)
-    end
-    SendKeybinds(calls, function(finished) FinishApply(snap, plan, finished, false, auto) end)
+    SetSettingsAndChat(plan, function()
+        if keys == 0 then
+            FinishApply(snap, plan, true, false, auto)
+            return
+        end
+        local calls = KeyCalls(plan)
+        if #calls > 20 then
+            AS.Msg(string.format(GetString(FURYSACCOUNTSYNC_COPYING_KEYBINDS_A_FEW_AT_A), keys,
+                zo_ceil(#calls / KEY_BATCH * KEY_PAUSE_MS / 1000)), nil, auto and "minor" or nil)
+        end
+        SendKeybinds(calls, function(finished) FinishApply(snap, plan, finished, false, auto) end)
+    end)
     return true
 end
 
@@ -944,12 +964,13 @@ function AS.CopySettingsHere(auto)
         if not auto then AS.Msg(zo_strformat(GetString(FURYSACCOUNTSYNC_THIS_CHARACTER_S_GAME_SETTINGS_ALREADY_MATCH), from)) end
         return true
     end
-    SetSettingsAndChat(plan)
-    local parts = {}
-    if count > 0 then parts[#parts + 1] = count == 1 and GetString(FURYSACCOUNTSYNC_N1_GAME_SETTING) or string.format(GetString(FURYSACCOUNTSYNC_N_GAME_SETTINGS), count) end
-    if plan.chat then parts[#parts + 1] = GetString(FURYSACCOUNTSYNC_CHAT_LOOK_2) end
-    AS.Msg(zo_strformat(GetString(FURYSACCOUNTSYNC_COPIED_LIST_FROM_CHARACTER), table.concat(parts, GetString(SI_LIST_AND_SEPARATOR)), from), nil, auto and "minor" or nil)
-    AS.RefreshWindow()
+    SetSettingsAndChat(plan, function()
+        local parts = {}
+        if count > 0 then parts[#parts + 1] = count == 1 and GetString(FURYSACCOUNTSYNC_N1_GAME_SETTING) or string.format(GetString(FURYSACCOUNTSYNC_N_GAME_SETTINGS), count) end
+        if plan.chat then parts[#parts + 1] = GetString(FURYSACCOUNTSYNC_CHAT_LOOK_2) end
+        AS.Msg(zo_strformat(GetString(FURYSACCOUNTSYNC_COPIED_LIST_FROM_CHARACTER), table.concat(parts, GetString(SI_LIST_AND_SEPARATOR)), from), nil, auto and "minor" or nil)
+        AS.RefreshWindow()
+    end)
     return true
 end
 

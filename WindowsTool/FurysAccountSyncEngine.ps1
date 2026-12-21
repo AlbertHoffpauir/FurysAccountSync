@@ -972,9 +972,15 @@ function Invoke-FasPlan($paths, $plan, [scriptblock]$onMessage) {
             $check = [FuryAS.Sv]::Parse($item.NewText)
             if ([FuryAS.Sv]::Serialize($check) -ne $item.NewText) { throw "$($item.Name) didn't check out before writing" }
 
-            $tmp = $item.Path + '.fas-new'
-            [System.IO.File]::WriteAllBytes($tmp, $script:Latin1.GetBytes($item.NewText))
-            Move-Item -LiteralPath $tmp -Destination $item.Path -Force
+            # 0.2.13: a unique name next to the file (same drive, so the move is one step), and it is
+            # removed if anything goes wrong before the move, so no .fas-new file is left behind.
+            $tmp = $item.Path + '.' + [guid]::NewGuid().ToString('N') + '.fas-new'
+            try {
+                [System.IO.File]::WriteAllBytes($tmp, $script:Latin1.GetBytes($item.NewText))
+                Move-Item -LiteralPath $tmp -Destination $item.Path -Force
+            } finally {
+                if (Test-Path -LiteralPath $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+            }
             $written += $item
 
             $back = $script:Latin1.GetString([System.IO.File]::ReadAllBytes($item.Path))
