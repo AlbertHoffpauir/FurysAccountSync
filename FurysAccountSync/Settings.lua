@@ -57,7 +57,7 @@ function AS.InitSettings()
               return zo_strformat(GetString(FURYSACCOUNTSYNC_THE_MAIN_ACCOUNT_IS_ACCOUNT_SNAPSHOT), AS.Theme.Account(sv.main),
                      sv.snapshot and AS.When(sv.snapshot.time) or GetString(FURYSACCOUNTSYNC_NONE_YET))
           end },
-        { type = "button", name = GetString(FURYSACCOUNTSYNC_MAKE_THIS_THE_MAIN),
+        { type = "button", name = GetString(FURYSACCOUNTSYNC_MAKE_THIS_ACCOUNT_THE_MAIN),
           tooltip = GetString(FURYSACCOUNTSYNC_THE_ACCOUNT_YOU_RE_ON_BECOMES),
           disabled = function() return AS.IsMain() end,
           func = function() AS.MakeMain() end },

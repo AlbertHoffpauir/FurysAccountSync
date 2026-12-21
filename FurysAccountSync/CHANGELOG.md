@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.21.05
+- **Start here guide rebuilt.** 10 short steps in the order you do them: pick the main, take a snapshot, what to copy (the safe ones, then the careful ones), your other accounts, look then copy, same setup on all your characters, if something goes wrong, done. New in it: a real **Take snapshot** button, the third switch **Same game settings on all this account's characters**, and **Undo addon copies** and **Make a report line** as buttons. The long list of addons stays in settings > 4. Which addons; the guide shows how many are ticked.
+- The guide no longer numbers its own steps a second time ("Step 1, 2, 3"), and its last step also says what is not ticked.
+- The button reads **Make this account the main** in settings too, as it does in the window.
+- New pages on ESOUI and GitHub, in all seven languages.
+
 ## 2026.12.21.04
 - Copying a lot of game settings at once no longer makes the game stutter: they are now set a few at a time over several frames.
 - Windows tool 0.2.13: its short-lived working copy of a file gets a unique name and is always removed, so no leftover .fas-new file stays in the SavedVariables folder.

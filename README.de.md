@@ -1,3 +1,5 @@
+![Fury's Account Sync](docs/images/banner.png)
+
 # Fury's Account Sync
 
 [English](README.md) | **Deutsch** | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
@@ -17,7 +19,7 @@ Du hast mehr als einen Account auf diesem PC? Jeden davon gleich einzurichten da
 Du brauchst zwei kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
 
 Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet.
 
@@ -27,7 +29,7 @@ Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es wede
 2. Logge dich auf deinem **Hauptaccount** ein: dem, dem die anderen gleichen sollen.
 3. Gib `/fas` ein und drücke Enter. Das Fenster öffnet sich, und beim ersten Mal öffnet sich auch die Anleitung **Hier starten**. Folge ihr.
 4. Drücke **Diesen Account zum Hauptaccount machen**, dann **Schnappschuss erstellen**. Ein Schnappschuss ist eine gespeicherte Kopie des Setups des Hauptaccounts.
-5. Logge dich aus. Logge dich auf einem anderen Account ein und gib `/fas` ein. Das Fenster listet genau auf, was sich ändern würde. Noch hat sich nichts geändert.
+5. Logge dich aus. Logge dich auf einem anderen Account ein und gib `/fas` ein. Das Fenster listet genau auf, was sich ändern würde (**Änderungen zeigen** berechnet die Liste neu). Noch hat sich nichts geändert.
 6. Zufrieden mit der Liste? Drücke **Auf Charakter anwenden**.
 
 Das ist alles. Damit spätere Änderungen von selbst folgen, klicke auf diesem Account auf **Beim Login**, bis dort **Nachfragen** oder **Automatisch** steht.
@@ -38,11 +40,22 @@ Hier starten ist eine kurze Tour, die dich Schritt für Schritt durch das Addon 
 
 - Sie öffnet sich von selbst, wenn du das `/fas`-Fenster zum ersten Mal öffnest.
 - Du kannst jederzeit **Zurück**, **Weiter** oder **Überspringen** wählen.
-- Auf keinem Account ändert sich etwas, bis du es dort sagst. Der automatische Schnappschuss ist als guter erster Versuch mit **(empfohlen)** markiert. Zu Beginn sind nur die Dinge angekreuzt, die sich sicher kopieren lassen: die Seiten der Spieleinstellungen, die Tastenbelegung und das Chat-Aussehen.
-- Der letzte Schritt sagt dir, was du auf dem Account, auf dem du gerade bist, als Nächstes tun sollst, und listet auf, was zum Kopieren angekreuzt ist.
+- Auf keinem Account ändert sich etwas, bis du es dort sagst. Der automatische Schnappschuss ist als guter erster Versuch mit **(empfohlen)** markiert; er bleibt aus, bis du ihn anklickst. Zu Beginn sind nur die Dinge angekreuzt, die sich sicher kopieren lassen: die Seiten der Spieleinstellungen, die Tastenbelegung und das Chat-Aussehen.
+- Der letzte Schritt sagt dir, was du auf dem Account, auf dem du gerade bist, als Nächstes tun sollst, und listet auf, was zum Kopieren angekreuzt ist und was nicht.
 - Noch einmal? Klicke auf **Hier starten** in der Titelleiste des Fensters, oder gib `/fas start` ein.
 
-Die Schritte: was es macht, deinen Hauptaccount wählen, die Charaktere deines Hauptaccounts, deine anderen Accounts, was kopiert wird, welche Addons, wie kopiert wird, was zu tun ist, wenn etwas schiefgeht, und das Windows-Tool.
+Die 10 Schritte:
+
+1. **Willkommen bei Fury's Account Sync.** Die ganze Idee in drei Zeilen: ein Hauptaccount, ein Schnappschuss, deine anderen Accounts kopieren ihn.
+2. **Wähle deinen Hauptaccount.** Ein Knopf: **Zum Hauptaccount machen**.
+3. **Erstelle einen Schnappschuss.** Ein Knopf **Schnappschuss erstellen** und der automatische Schnappschuss (empfohlen).
+4. **Was kopiert wird: das Sichere.** Die Einstellungsseiten des Spiels, die Tastenbelegung und das Chat-Aussehen. Kein Neuladen, kein Addon wird angefasst.
+5. **Was kopiert wird: mit Vorsicht.** Addon-Einstellungen und Fensterpositionen. Beide starten ohne Häkchen und enden mit einem Neuladen. Der Schritt zeigt, wie viele Addons angekreuzt sind, und hat einen Knopf für das Starter-Set.
+6. **Deine anderen Accounts.** Was dort beim Login passiert: aus, nachfragen oder automatisch.
+7. **Erst ansehen, dann kopieren.** Öffne das Fenster, lies, was sich ändern würde, und drücke **Auf Charakter anwenden**.
+8. **Dasselbe Setup auf allen deinen Charakteren (optional).** Die drei Schalter, mit denen die anderen Charaktere deines Hauptaccounts deinem Hauptcharakter folgen.
+9. **Wenn etwas schiefgeht.** Addon-Kopien rückgängig machen und eine Berichtszeile erstellen, gleich dort als Knöpfe.
+10. **Alles bereit.** Was als Nächstes zu tun ist, was angekreuzt ist und was nicht.
 
 ## So funktioniert es
 
@@ -52,6 +65,8 @@ Jeder Account auf demselben PC teilt die Speicherdatei dieses Addons. Dein Haupt
 - Auf dem Hauptaccount listet das Fenster außerdem deine anderen Accounts auf und ob sie den neuesten Schnappschuss haben.
 - Das Spiel speichert Einstellungen, Tastenbelegung und Chatfarben **pro Charakter**. Deshalb kopiert jeder Charakter einmal. Mit **Automatisch** passiert das von selbst, wenn sich jeder Charakter nach einem neuen Schnappschuss zum ersten Mal einloggt.
 - Nach dem Kopieren listet das Fenster auf, was kopiert wurde, und alles, was das Spiel nicht angenommen hat.
+- Auf einem anderen Account listet das Fenster genau auf, was **Anwenden** auf dem Charakter ändern würde, auf dem du bist. **Änderungen zeigen** berechnet diese Liste neu. Erst ansehen, dann kopieren.
+- Ist der Tarnmodus an (ein Schalter für alle Fury-Addons, in Fury's Command Center), steht bei Accounts, die du verbergen willst, im Fenster „Verborgen“.
 
 **Beim Login** (auf jedem deiner anderen Accounts):
 
@@ -91,7 +106,7 @@ Ein Addon, das nicht auf der Liste steht, wird in Ruhe gelassen. Unter Account S
 
 ## Die Charaktere deines Hauptaccounts
 
-Das Spiel speichert Tastenbelegung, Spieleinstellungen und die Position des Chatfensters für jeden Charakter getrennt. Eine Taste oder Einstellung, die du auf einem Charakter änderst, fehlt also auf deinen anderen. Drei Schalter in Account Sync-Einstellungen > 1. Hauptaccount beheben das auf deinem Hauptaccount. Alle starten aus.
+Das Spiel speichert Tastenbelegung, Spieleinstellungen und die Position des Chatfensters für jeden Charakter getrennt. Eine Taste oder Einstellung, die du auf einem Charakter änderst, fehlt also auf deinen anderen. Drei Schalter in Account Sync-Einstellungen > 1. Hauptaccount beheben das auf deinem Hauptaccount. Alle starten aus. Sie helfen auch, wenn du nur einen Account hast: Mach ihn zum Hauptaccount und erstelle zuerst einen Schnappschuss.
 
 - **Gleiche Tastenbelegung auf allen Charakteren dieses Accounts:** Jeder andere Charakter auf dem Hauptaccount übernimmt beim Einloggen die Tastenbelegung des Hauptcharakters, für Spiel und Addons gleichermaßen. Lege deine Tasten auf dem Hauptcharakter fest. `/fas keys` kopiert sie sofort.
 - **Gleiche Chat- und Anzeigenpositionen auf allen Charakteren:** Jeder andere Charakter auf dem Hauptaccount übernimmt beim Einloggen Position und Größe des Chatfensters, die Bildraten- und Latenzanzeige und die Questverfolgung des Hauptcharakters. Ein Pop-up fragt, ob die UI neu geladen werden soll, damit sie erscheinen. `/fas windows` kopiert sie sofort.
@@ -106,9 +121,11 @@ Der Hauptcharakter ist der, auf dem du zuletzt **Schnappschuss erstellen** gedr�
 - **Berichtszeile erzeugen** (Account Sync-Einstellungen > Wenn etwas schiefgeht, oder `/fas report`): eine Zeile zum Kopieren und Einfügen in einen Kommentar auf ESOUI, zusammen mit dem, was schiefgegangen ist. Sie enthält keine Account- oder Charakternamen.
 - Das **Windows-Tool** kann ebenfalls eine Sicherung wiederherstellen.
 
-## Wenn du Synced Account Settings nutzt
+## Wenn du schon ein Addon zum Synchronisieren von Einstellungen nutzt
 
-Schalte es aus, oder wähle seine Sync-Option ab. Auf jedem Account, auf dem du seinen Save-Knopf gedrückt hast, stellt es nach jedem Login seine eigenen gespeicherten Einstellungen und Tastenbelegungen wieder her. Auf dem Hauptaccount kann das eine Änderung löschen, bevor der Schnappschuss erstellt wird, und dieses Addon warnt dich dort. Auf einem Account, der den Hauptaccount kopiert, macht es die Kopie rückgängig, deshalb kopiert dieses Addon dort nichts, solange es an ist, und sagt das auch.
+Hast du ein anderes Addon, das Einstellungen zwischen Accounts synchronisiert? Schalte es aus, damit sich die beiden nicht in die Quere kommen.
+
+**Hinweis zur Kompatibilität: Synced Account Settings.** Schalte es aus, oder wähle seine Sync-Option ab. Auf jedem Account, auf dem du seinen Save-Knopf gedrückt hast, stellt es nach jedem Login seine eigenen gespeicherten Einstellungen und Tastenbelegungen wieder her. Auf dem Hauptaccount kann das eine Änderung löschen, bevor der Schnappschuss erstellt wird, und dieses Addon warnt dich dort. Auf einem Account, der den Hauptaccount kopiert, macht es die Kopie rückgängig, deshalb kopiert dieses Addon dort nichts, solange es an ist, und sagt das auch.
 
 ## Charakter-Builds (ziehen um zu Fury's Armory Toolset)
 
@@ -138,7 +155,7 @@ Das Kopieren von Addon-Einstellungen startet aus. Sobald du es einschaltest, kop
 - **2. Dieser Account:** was beim Login passiert, wenn der Hauptaccount einen neueren Schnappschuss hat.
 - **3. Was kopiert wird:** Seiten der Spieleinstellungen, Tastenbelegung, Chat-Aussehen, Addon-Einstellungen, Fensterpositionen.
 - **4. Welche Addons:** ein Kästchen für jedes Addon, dessen Einstellungen kopiert werden können.
-- **Addon-Kopien rückgängig machen**, **Addons, die nicht auf der Liste stehen**, **Charakter-Builds**, **Wenn etwas schiefgeht**, **Windows-Tools** und **Chatnachrichten**.
+- **Addon-Kopien rückgängig machen**, **Addons, die nicht auf der Liste stehen**, **Charakter-Builds**, **Wenn etwas schiefgeht**, **Windows-Tools**, **Chatnachrichten** und **Design** (Fury-Design oder ESO-Design).
 
 ## Befehle
 
@@ -156,7 +173,7 @@ Das Kopieren von Addon-Einstellungen startet aus. Sobald du es einschaltest, kop
 - `/fas settings` oder `/fassettings` die Einstellungen öffnen
 - `/fas help` die Befehle auflisten
 
-**Taste:** Drücke Esc, klicke **Steuerung**, dann **Fury's Addons**. Unter **Fury's Account Sync** kannst du eine Taste zum Öffnen des Fensters festlegen.
+**Taste:** Drücke Esc, klicke auf **Steuerung**, dann auf **Fury's Account Sync**. Dort kannst du eine Taste zum Öffnen des Fensters festlegen. Sie startet ohne Belegung.
 
 ## Optional: Fury's Command Center
 

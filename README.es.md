@@ -1,3 +1,5 @@
+![Fury's Account Sync](docs/images/banner.png)
+
 # Fury's Account Sync
 
 [English](README.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | **Español** | [Русский](README.ru.md) | [日本語](README.jp.md) | [简体中文](README.zh.md)
@@ -17,7 +19,7 @@
 Necesitas dos pequeñas bibliotecas. Son gratis, y el addon no se carga sin ellas. Busca cada una en Minion e instálala.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (versión 43 o más nueva). Crea la página de ajustes.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.20.02 o más nueva). Guarda el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 o más nueva). Guarda el aspecto, las ventanas emergentes y las ventanas de ajustes que comparten todos los addons de Fury.
 
 El addon está hecho para teclado y ratón. No está hecho ni probado para el modo mando.
 
@@ -27,7 +29,7 @@ El addon está hecho para teclado y ratón. No está hecho ni probado para el mo
 2. Inicia sesión en tu **cuenta principal**: aquella a la que deben parecerse las demás.
 3. Escribe `/fas` y pulsa Intro. Se abre la ventana, y la primera vez también se abre la guía **Empieza aquí**. Síguela.
 4. Pulsa **Hacer principal esta cuenta** y luego **Tomar instantánea**. Una instantánea es una copia guardada de la configuración de la principal.
-5. Cierra sesión. Inicia sesión en otra cuenta y escribe `/fas`. La ventana lista exactamente lo que cambiaría. Aún no ha cambiado nada.
+5. Cierra sesión. Inicia sesión en otra cuenta y escribe `/fas`. La ventana lista exactamente lo que cambiaría (**Ver cambios** vuelve a calcular la lista). Aún no ha cambiado nada.
 6. ¿Te convence la lista? Pulsa **Aplicar a este personaje**.
 
 Eso es todo. Para que los cambios posteriores lleguen solos, haz clic en **Al iniciar sesión** en esa cuenta hasta que diga **Preguntarme** o **Automático**.
@@ -38,11 +40,22 @@ Empieza aquí es un recorrido corto que te guía por el addon paso a paso. Cada 
 
 - Se abre sola la primera vez que abres la ventana `/fas`.
 - Puedes ir **Atrás**, **Siguiente** o **Saltar** en cualquier momento.
-- No cambia nada en ninguna cuenta hasta que tú lo digas allí. La instantánea automática lleva la etiqueta **(sugerida)** como un buen primer intento. Para empezar, solo están marcadas las cosas seguras de copiar: las páginas de ajustes del juego, los atajos y el aspecto del chat.
-- El último paso te dice qué hacer a continuación en la cuenta en la que estás, y lista lo que está marcado para copiar.
+- No cambia nada en ninguna cuenta hasta que tú lo digas allí. La instantánea automática lleva la etiqueta **(sugerida)** como un buen primer intento; sigue desactivada hasta que hagas clic en ella. Para empezar, solo están marcadas las cosas seguras de copiar: las páginas de ajustes del juego, los atajos y el aspecto del chat.
+- El último paso te dice qué hacer a continuación en la cuenta en la que estás, y lista lo que está marcado para copiar y lo que no.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la barra de título de la ventana, o escribe `/fas start`.
 
-Los pasos: qué hace, elegir tu cuenta principal, los personajes de tu cuenta principal, tus otras cuentas, qué copiar, qué addons, cómo copiar, qué hacer si algo va mal y la herramienta de Windows.
+Los 10 pasos:
+
+1. **Te damos la bienvenida a Fury's Account Sync.** Toda la idea en tres líneas: una cuenta principal, una instantánea, tus otras cuentas la copian.
+2. **Elige tu cuenta principal.** Un botón: **Hacer principal esta cuenta**.
+3. **Toma una instantánea.** Un botón **Tomar instantánea** y la instantánea automática (sugerida).
+4. **Qué copiar: lo seguro.** Las páginas de ajustes del juego, los atajos y el aspecto del chat. Sin recargar, sin tocar ningún addon.
+5. **Qué copiar: con cuidado.** Los ajustes de addons y las posiciones de las ventanas. Los dos empiezan sin marcar y terminan con una recarga. El paso muestra cuántos addons están marcados y tiene un botón para el conjunto inicial.
+6. **Tus otras cuentas.** Qué pasa allí al iniciar sesión: nada, preguntar o automático.
+7. **Mira y luego copia.** Abre la ventana, lee lo que cambiaría y pulsa **Aplicar a este personaje**.
+8. **La misma configuración en todos tus personajes (opcional).** Los tres interruptores que hacen que los otros personajes de tu cuenta principal sigan a tu personaje principal.
+9. **Si algo va mal.** Deshacer copias de addons y crear una línea de informe, allí mismo como botones.
+10. **Todo listo.** Qué hacer a continuación, qué está marcado y qué no.
 
 ## Cómo funciona
 
@@ -52,6 +65,8 @@ Todas las cuentas del mismo PC comparten el archivo guardado de este addon. Tu c
 - En la principal, la ventana también lista tus otras cuentas y si tienen la instantánea más nueva.
 - El juego guarda los ajustes, los atajos y los colores del chat **por personaje**. Así que cada personaje copia una vez. Con **Automático**, eso pasa solo la primera vez que cada personaje inicia sesión después de una instantánea nueva.
 - Después de copiar, la ventana lista lo que se copió y todo lo que el juego no aceptó.
+- En otra cuenta, la ventana lista exactamente lo que **Aplicar** cambiaría en el personaje en el que estás. **Ver cambios** vuelve a calcular esa lista. Primero mira, luego copia.
+- Con el modo sigilo activado (un interruptor para todos los addons de Fury, en Fury's Command Center), las cuentas que elegiste ocultar aparecen como «Oculto» en la ventana.
 
 **Al iniciar sesión** (en cada una de tus otras cuentas):
 
@@ -91,7 +106,7 @@ Un addon que no está en la lista se deja como está. En ajustes de Account Sync
 
 ## Los personajes de tu cuenta principal
 
-El juego guarda los atajos, los ajustes del juego y la posición de la ventana de chat por separado para cada personaje. Así que una tecla o un ajuste que cambias en un personaje falta en los demás. Tres interruptores en ajustes de Account Sync > 1. Cuenta principal lo arreglan en tu cuenta principal. Todos empiezan desactivados.
+El juego guarda los atajos, los ajustes del juego y la posición de la ventana de chat por separado para cada personaje. Así que una tecla o un ajuste que cambias en un personaje falta en los demás. Tres interruptores en ajustes de Account Sync > 1. Cuenta principal lo arreglan en tu cuenta principal. Todos empiezan desactivados. Ayudan aunque solo tengas una cuenta: hazla la principal y toma primero una instantánea.
 
 - **Mismos atajos en todos los personajes de esta cuenta:** cada uno de los otros personajes de la cuenta principal toma los atajos del personaje principal cuando inicias sesión con él, tanto los del juego como los de addons. Pon tus teclas en el personaje principal. `/fas keys` las copia al momento.
 - **Chat y medidores en el mismo sitio en todos los personajes:** cada uno de los otros personajes de la cuenta principal toma del personaje principal la posición y el tamaño de la ventana de chat, el medidor de FPS y latencia y el rastreador de misiones cuando inicias sesión con él. Una ventana emergente pide recargar la interfaz para que se vean. `/fas windows` los copia al momento.
@@ -106,9 +121,11 @@ El personaje principal es el último con el que pulsaste **Tomar instantánea**.
 - **Crear línea de informe** (ajustes de Account Sync > Si algo va mal, o `/fas report`): una línea para copiar y pegar en un comentario en ESOUI, con lo que salió mal. No contiene nombres de cuentas ni de personajes.
 - La **herramienta de Windows** también puede restaurar una copia de seguridad.
 
-## Si usas Synced Account Settings
+## Si ya usas un addon que sincroniza ajustes
 
-Desactívalo, o desmarca su opción Sync. En cualquier cuenta en la que pulsaste su botón Save, restaura sus propios ajustes y atajos guardados tras cada inicio de sesión. En la principal, eso puede borrar un cambio antes de que se tome la instantánea, y este addon te avisa allí. En una cuenta que copia la principal, deshace la copia, así que este addon no copia nada allí mientras esté activado, y lo dice.
+¿Tienes otro addon que sincroniza ajustes entre cuentas? Desactívalo para que los dos no entren en conflicto.
+
+**Nota de compatibilidad: Synced Account Settings.** Desactívalo, o desmarca su opción Sync. En cualquier cuenta en la que pulsaste su botón Save, restaura sus propios ajustes y atajos guardados tras cada inicio de sesión. En la principal, eso puede borrar un cambio antes de que se tome la instantánea, y este addon te avisa allí. En una cuenta que copia la principal, deshace la copia, así que este addon no copia nada allí mientras esté activado, y lo dice.
 
 ## Arquetipos de personaje (pasan a Fury's Armory Toolset)
 
@@ -138,7 +155,7 @@ Copiar ajustes de addons empieza desactivado. Una vez que lo activas, copia cuan
 - **2. Esta cuenta:** qué pasa al iniciar sesión cuando la principal tiene una instantánea más nueva.
 - **3. Qué copiar:** páginas de ajustes del juego, atajos, aspecto del chat, ajustes de addons, posiciones de ventanas.
 - **4. Qué addons:** una casilla para cada addon cuyos ajustes se pueden copiar.
-- **Deshacer copias de addons**, **Addons que no están en la lista**, **Arquetipos de personaje**, **Si algo va mal**, **Herramientas de Windows** y **Mensajes del chat**.
+- **Deshacer copias de addons**, **Addons que no están en la lista**, **Arquetipos de personaje**, **Si algo va mal**, **Herramientas de Windows**, **Mensajes del chat** y **Tema** (tema de Fury o tema de ESO).
 
 ## Comandos
 
@@ -156,7 +173,7 @@ Copiar ajustes de addons empieza desactivado. Una vez que lo activas, copia cuan
 - `/fas settings` o `/fassettings` abre los ajustes
 - `/fas help` lista los comandos
 
-**Tecla:** pulsa Esc, haz clic en **Controles** y luego en **Fury's Addons**. Bajo **Fury's Account Sync** puedes poner una tecla para abrir la ventana.
+**Tecla:** pulsa Esc, haz clic en **Controles** y luego en **Fury's Account Sync**. Allí puedes poner una tecla para abrir la ventana. Empieza sin tecla.
 
 ## Opcional: Fury's Command Center
 
