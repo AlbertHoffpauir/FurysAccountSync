@@ -231,8 +231,9 @@ local function Walk(count)
     if not main then return true end
     local key = walk.key
     -- the global it stopped at is gone: start over (names already found are kept). The walk only
-    -- stops on a global that is not a function, so this look never touches one of the game's
-    -- private functions (2026.12.22.04: reading one from addon code is an error).
+    -- stops on a global that held a table, so this look never touches one of the game's private
+    -- functions (reading one from addon code is an error). 2026.12.22.05: .04 stopped on anything
+    -- but a function, and the game hands private functions to the walk as something else.
     if key ~= nil and rawget(_G, key) == nil then key = nil end
     local value
     local looked = 0
@@ -250,7 +251,7 @@ local function Walk(count)
             end
         end
         looked = looked + 1
-        if looked >= count and type(value) ~= "function" then break end
+        if looked >= count and type(value) == "table" then break end
     end
     walk.key = key
     return false

@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.22.05
+- The same error came back for another game function ("PerformInterrupt"). The look now pauses only on saved settings tables, which can never be one of the game's private functions.
+
 ## 2026.12.22.04
 - Fixed an error a few seconds after login or /reloadui ("Attempt to access a private function ... Rules.lua:234"), from the look for addons that are not on the settings list. It now never stops on one of the game's own private functions.
 
