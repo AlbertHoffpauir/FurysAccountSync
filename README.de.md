@@ -125,7 +125,7 @@ Der Hauptcharakter ist der, auf dem du zuletzt **Schnappschuss erstellen** gedr�
 
 Hast du ein anderes Addon, das Einstellungen zwischen Accounts synchronisiert? Schalte es aus, damit sich die beiden nicht in die Quere kommen.
 
-**Hinweis zur Kompatibilität: Synced Account Settings.** Schalte es aus, oder wähle seine Sync-Option ab. Auf jedem Account, auf dem du seinen Save-Knopf gedrückt hast, stellt es nach jedem Login seine eigenen gespeicherten Einstellungen und Tastenbelegungen wieder her. Auf dem Hauptaccount kann das eine Änderung löschen, bevor der Schnappschuss erstellt wird, und dieses Addon warnt dich dort. Auf einem Account, der den Hauptaccount kopiert, macht es die Kopie rückgängig, deshalb kopiert dieses Addon dort nichts, solange es an ist, und sagt das auch.
+**Hinweis zur Kompatibilität.** Wenn du ein anderes Addon hast, das Account-Einstellungen synchronisiert, schalte es aus oder schalte seine Synchronisierung aus. So ein Addon stellt nach jedem Login seine eigenen gespeicherten Einstellungen und Tastenbelegungen wieder her. Auf dem Hauptaccount kann das eine Änderung löschen, bevor der Schnappschuss erstellt wird, und dieses Addon warnt dich dort. Auf einem Account, der den Hauptaccount kopiert, macht es die Kopie rückgängig, deshalb kopiert dieses Addon dort nichts, solange es an ist, und sagt das auch.
 
 ## Charakter-Builds (ziehen um zu Fury's Armory Toolset)
 

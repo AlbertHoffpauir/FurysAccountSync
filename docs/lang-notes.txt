@@ -232,7 +232,7 @@ SI_FURYSACCOUNTSYNC_MAKE_YOUR_OTHER_ACCOUNTS_ON_THIS_PC_MATCH	LAM description at
 SI_FURYSACCOUNTSYNC_START_HERE	Start here window title (size 26) and LAM half-width button | ~14 chars | Start here guide
 SI_FURYSACCOUNTSYNC_A_SHORT_GUIDE_THROUGH_THE_FIRST	LAM settings tooltip of Start here button | long, wraps | Start here guide
 SI_FURYSACCOUNTSYNC_OPENS_THE_FURY_S_ACCOUNT_SYNC	LAM settings tooltip of open window button | long, wraps | /fas window
-SI_FURYSACCOUNTSYNC_SYNCED_ACCOUNT_SETTINGS_IS_ON_SO_NOTHING	LAM settings warning, colored | wraps, no limit | Synced Account Settings conflict
+SI_FURYSACCOUNTSYNC_SYNCED_ACCOUNT_SETTINGS_IS_ON_SO_NOTHING	LAM settings warning, colored | wraps, no limit | conflict with another account-settings sync addon
 SI_FURYSACCOUNTSYNC_IN_THIS_ORDER	LAM settings header | one line, ~40 chars | settings sections
 SI_FURYSACCOUNTSYNC_N1_MAIN_ACCOUNT	LAM settings header | one line, ~40 chars | main account
 SI_FURYSACCOUNTSYNC_WHICH_ACCOUNT_THE_OTHERS_COPY_ITS	LAM settings header tooltip | wraps | main account
