@@ -11,12 +11,12 @@ local UNDO_DAYS = 30
 
 -- The parts of the base game's per-character saved data that hold where its windows sit.
 local LAYOUT_PARTS = {
-    { key = "Chat",                  name = GetString(FURYSACCOUNTSYNC_CHAT_WINDOW) },
-    { key = "PerformanceMeters",     name = GetString(FURYSACCOUNTSYNC_FRAME_RATE_AND_PING_METER) },
-    { key = "ZO_HUDTracker_Manager", name = GetString(FURYSACCOUNTSYNC_QUEST_TRACKER) },
+    { key = "Chat",                  name = GetString(SI_FURYSACCOUNTSYNC_CHAT_WINDOW) },
+    { key = "PerformanceMeters",     name = GetString(SI_FURYSACCOUNTSYNC_FRAME_RATE_AND_PING_METER) },
+    { key = "ZO_HUDTracker_Manager", name = GetString(SI_FURYSACCOUNTSYNC_QUEST_TRACKER) },
     -- Where the HUD windows sit after you move them in the game's own HUD editor. The game keeps
     -- this once per account, not per character.
-    { key = "ZO_HUDManager",         name = GetString(FURYSACCOUNTSYNC_HUD_POSITIONS), wide = true },
+    { key = "ZO_HUDManager",         name = GetString(SI_FURYSACCOUNTSYNC_HUD_POSITIONS), wide = true },
 }
 
 local function Copy(value, depth)

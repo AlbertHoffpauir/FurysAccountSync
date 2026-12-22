@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.21.08
+- Text ids now start with SI_ like the game's own (thanks to Baertram). Nothing you see changes. Needs LibFury 2026.12.21.30.
+
 ## 2026.12.21.07
 - With Fury's Command Center installed and its inbox on: a copy that runs by itself at login leaves a line in the inbox (copied, or what didn't take), so you see it even when chat scrolled past.
 
