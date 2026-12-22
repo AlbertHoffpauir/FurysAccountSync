@@ -230,10 +230,13 @@ local function Walk(count)
     if not walk or walk.main ~= main then walk = { main = main, found = {} } end
     if not main then return true end
     local key = walk.key
-    -- the global it stopped at is gone: start over (names already found are kept)
+    -- the global it stopped at is gone: start over (names already found are kept). The walk only
+    -- stops on a global that is not a function, so this look never touches one of the game's
+    -- private functions (2026.12.22.04: reading one from addon code is an error).
     if key ~= nil and rawget(_G, key) == nil then key = nil end
     local value
-    for _ = 1, count do
+    local looked = 0
+    while true do
         key, value = zo_insecureNext(_G, key)
         if key == nil then
             walk.key = nil
@@ -246,6 +249,8 @@ local function Walk(count)
                 walk.found[key] = true
             end
         end
+        looked = looked + 1
+        if looked >= count and type(value) ~= "function" then break end
     end
     walk.key = key
     return false
