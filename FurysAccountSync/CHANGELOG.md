@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.22.01
+- The three warnings about another addon that keeps putting its own saved settings back no longer name that addon. They now say "another addon that syncs account settings", in all seven languages.
+
 ## 2026.12.21.08
 - Text ids now start with SI_ like the game's own (thanks to Baertram). Nothing you see changes. Needs LibFury 2026.12.21.30.
 
