@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.22.02
+- Smoother first seconds after a login or /reloadui: the look for addons that are not on the settings list is now done in small pieces instead of one 0.3 second pause. Needs LibFury 2026.12.22.02.
+
 ## 2026.12.22.01
 - The three warnings about another addon that keeps putting its own saved settings back no longer name that addon. They now say "another addon that syncs account settings", in all seven languages.
 

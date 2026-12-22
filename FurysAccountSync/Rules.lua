@@ -218,28 +218,61 @@ end
 -- addon can't tell their settings from their data. Found by looking at what is loaded: saved data
 -- with a "Default" profile that has a section for the main account. Worked out once per session.
 local unlisted, unlistedFor
-function AS.UnlistedAddons()
+-- 2026.12.22.02 (ESO Profiler after a /reloadui: the walk was 0.3 s in one frame): the walk is
+-- made ahead in pieces of WALK_STEP globals, one piece per LibFury.Prebuild tick. Opening the
+-- settings page before it is done finishes the rest at once, as before.
+local WALK_STEP = 1000
+local walk   -- the walk in progress: { main =, key = the last global looked at, found = { name = true } }
+
+-- Looks at up to `count` more globals. Answers true when every global has been looked at.
+local function Walk(count)
     local main = AS.SV().main
-    if unlisted and unlistedFor == main then return unlisted end
-    unlisted = {}
-    unlistedFor = main
-    if not main then return unlisted end
-    for name, value in zo_insecureNext, _G do
-        if type(name) == "string" and type(value) == "table" and AS.Rule(name) == nil then
+    if not walk or walk.main ~= main then walk = { main = main, found = {} } end
+    if not main then return true end
+    local key = walk.key
+    -- the global it stopped at is gone: start over (names already found are kept)
+    if key ~= nil and rawget(_G, key) == nil then key = nil end
+    local value
+    for _ = 1, count do
+        key, value = zo_insecureNext(_G, key)
+        if key == nil then
+            walk.key = nil
+            return true
+        end
+        if type(key) == "string" and type(value) == "table" and AS.Rule(key) == nil then
             local profile = rawget(value, "Default")
             local node = type(profile) == "table" and rawget(profile, main)
             if type(node) == "table" and type(rawget(node, "$AccountWide")) == "table" then
-                unlisted[#unlisted + 1] = name
+                walk.found[key] = true
             end
         end
     end
+    walk.key = key
+    return false
+end
+
+local function FinishWalk()
+    unlisted, unlistedFor = {}, walk.main
+    for name in pairs(walk.found) do unlisted[#unlisted + 1] = name end
     table.sort(unlisted)
+    walk = nil
+end
+
+function AS.UnlistedAddons()
+    local main = AS.SV().main
+    if unlisted and unlistedFor == main then return unlisted end
+    while not Walk(math.huge) do end
+    FinishWalk()
     return unlisted
 end
 
 -- 2026.12.21.03 (ESO Profiler: the settings page's first open spent about 0.3 s on this walk):
 -- the walk is done ahead of time, once you stand idle after login (LibFury.Prebuild).
-LibFury.Prebuild({ function() AS.UnlistedAddons() end })
+LibFury.Prebuild({ function()
+    if unlisted and unlistedFor == AS.SV().main then return end
+    if not Walk(WALK_STEP) then return true end
+    FinishWalk()
+end })
 
 -- Adds a saved-data name to the player's own list. Returns true, or false and why not.
 function AS.AddExtra(name)
