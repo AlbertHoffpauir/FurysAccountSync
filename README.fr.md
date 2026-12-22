@@ -125,7 +125,7 @@ Le personnage principal est celui sur lequel vous avez appuyé en dernier sur **
 
 Vous avez un autre addon qui synchronise les réglages entre comptes ? Désactivez-le pour que les deux n'entrent pas en conflit.
 
-**Note de compatibilité : Synced Account Settings.** Désactivez-le, ou décochez son option Sync. Sur tout compte où vous avez appuyé sur son bouton Save, il remet ses propres réglages et raccourcis enregistrés après chaque connexion. Sur le principal, cela peut effacer un changement avant la prise de l'instantané, et cet addon vous en avertit là. Sur un compte qui copie le principal, il annule la copie : cet addon n'y copie donc rien tant qu'il est activé, et le dit.
+**Note de compatibilité.** Si vous avez une autre extension qui synchronise les réglages du compte, désactivez-la ou coupez sa synchronisation. Une telle extension remet ses propres réglages et raccourcis enregistrés après chaque connexion. Sur le principal, cela peut effacer un changement avant la prise de l'instantané, et cet addon vous en avertit là. Sur un compte qui copie le principal, elle annule la copie : cet addon n'y copie donc rien tant qu'elle est activée, et le dit.
 
 ## Builds de personnage (déplacés vers Fury's Armory Toolset)
 

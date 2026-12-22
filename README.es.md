@@ -125,7 +125,7 @@ El personaje principal es el último con el que pulsaste **Tomar instantánea**.
 
 ¿Tienes otro addon que sincroniza ajustes entre cuentas? Desactívalo para que los dos no entren en conflicto.
 
-**Nota de compatibilidad: Synced Account Settings.** Desactívalo, o desmarca su opción Sync. En cualquier cuenta en la que pulsaste su botón Save, restaura sus propios ajustes y atajos guardados tras cada inicio de sesión. En la principal, eso puede borrar un cambio antes de que se tome la instantánea, y este addon te avisa allí. En una cuenta que copia la principal, deshace la copia, así que este addon no copia nada allí mientras esté activado, y lo dice.
+**Nota de compatibilidad.** Si tienes otro complemento que sincroniza los ajustes de la cuenta, desactívalo o apaga su sincronización. Un complemento así restaura sus propios ajustes y atajos guardados tras cada inicio de sesión. En la principal, eso puede borrar un cambio antes de que se tome la instantánea, y este addon te avisa allí. En una cuenta que copia la principal, deshace la copia, así que este addon no copia nada allí mientras esté activado, y lo dice.
 
 ## Arquetipos de personaje (pasan a Fury's Armory Toolset)
 

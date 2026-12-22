@@ -119,7 +119,7 @@ The main character is the one you last pressed **Take snapshot** on. Automatic s
 
 Have another addon that syncs settings between accounts? Turn it off so the two don't conflict.
 
-Compatibility note: **Synced Account Settings** is the one this addon knows about. Turn it off, or untick its Sync option. On any account where you pressed its Save button, it puts its own saved settings and keybinds back after every login. On the main, that can erase a change before the snapshot is taken, and this addon warns you there. On an account that copies the main, it undoes the copy, so this addon copies nothing there while it is on, and says so.
+Compatibility note: if you have another addon that syncs account settings, turn it off, or turn off its sync option. Such an addon puts its own saved settings and keybinds back after every login. On the main, that can erase a change before the snapshot is taken, and this addon warns you there. On an account that copies the main, it undoes the copy, so this addon copies nothing there while it is on, and says so.
 
 ## Character builds (moving to Fury's Armory Toolset)
 
