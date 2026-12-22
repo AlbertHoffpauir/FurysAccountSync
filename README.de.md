@@ -116,7 +116,7 @@ Der Hauptcharakter ist der, auf dem du zuletzt **Schnappschuss erstellen** gedr�
 
 ## Wenn etwas schiefgeht
 
-- **Addon-Kopien rückgängig machen** (Account Sync-Einstellungen, oder `/fas undo`) stellt die Addon-Einstellungen und Fensterpositionen wieder her, die dieser Account vor seinem ersten Kopieren hatte. Das funktioniert einen Monat lang nach diesem ersten Kopieren.
+- **Addon-Kopien rückgängig machen** (Account Sync-Einstellungen, oder `/fas undo`) stellt die Addon-Einstellungen und Fensterpositionen wieder her, die dieser Account vor seinem ersten Kopieren hatte. Das funktioniert eine Woche lang nach diesem ersten Kopieren.
 - **Ein Addon rückgängig machen:** Gib seinen Namen an derselben Stelle in die Box ein, oder `/fas undo NAME`. Nur dieses Addon wird zurückgesetzt, und es wird abgewählt.
 - **Berichtszeile erzeugen** (Account Sync-Einstellungen > Wenn etwas schiefgeht, oder `/fas report`): eine Zeile zum Kopieren und Einfügen in einen Kommentar auf ESOUI, zusammen mit dem, was schiefgegangen ist. Sie enthält keine Account- oder Charakternamen.
 - Das **Windows-Tool** kann ebenfalls eine Sicherung wiederherstellen.

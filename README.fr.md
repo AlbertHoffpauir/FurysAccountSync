@@ -116,7 +116,7 @@ Le personnage principal est celui sur lequel vous avez appuyé en dernier sur **
 
 ## En cas de problème
 
-- **Annuler les copies d'addons** (réglages d'Account Sync, ou `/fas undo`) remet les réglages des addons et l'emplacement des fenêtres que ce compte avait avant sa première copie. Cela fonctionne pendant un mois après cette première copie.
+- **Annuler les copies d'addons** (réglages d'Account Sync, ou `/fas undo`) remet les réglages des addons et l'emplacement des fenêtres que ce compte avait avant sa première copie. Cela fonctionne pendant une semaine après cette première copie.
 - **Annuler un addon :** tapez son nom dans le champ au même endroit, ou `/fas undo NAME`. Seul cet addon revient en arrière, et il est décoché.
 - **Créer une ligne de rapport** (réglages d'Account Sync > En cas de problème, ou `/fas report`) : une ligne à copier et coller dans un commentaire sur ESOUI, avec ce qui n'a pas marché. Elle ne contient aucun nom de compte ni de personnage.
 - L'**outil Windows** peut aussi restaurer une sauvegarde.

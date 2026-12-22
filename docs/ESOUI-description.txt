@@ -19,7 +19,7 @@ Got more than one account on this PC? Set up one the way you like it, and your o
 
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/icon-people.png[/IMG] [COLOR="#A08CFF"][B]Same keys and settings on every character.[/B][/COLOR] The game keeps them per character. Three switches fix that, even if you have only one account.
 
-[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/icon-shield.png[/IMG] [COLOR="#A08CFF"][B]Safe with addon settings.[/B][/COLOR] A small starter set, one addon at a time, undo for a month, undo for one addon.
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/icon-shield.png[/IMG] [COLOR="#A08CFF"][B]Safe with addon settings.[/B][/COLOR] A small starter set, one addon at a time, undo for a week, undo for one addon.
 
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/icon-clock.png[/IMG] [COLOR="#A08CFF"][B]Hands-off once it is set up.[/B][/COLOR] An automatic snapshot on the main, and Automatic at login on the others.
 
@@ -138,7 +138,7 @@ Open them with the gear in the window, or Settings > Addons > Fury's Account Syn
 The same text, with more detail, is in the README (links at the top).[/SPOILER]
 [B]If something goes wrong[/B]
 [SPOILER][LIST]
-[*][B]Undo addon copies[/B] (Account Sync settings, or [FONT="Courier New"][B]/fas undo[/B][/FONT]) puts back the addon settings and window spots this account had before it first copied. It works for a month after that first copy.
+[*][B]Undo addon copies[/B] (Account Sync settings, or [FONT="Courier New"][B]/fas undo[/B][/FONT]) puts back the addon settings and window spots this account had before it first copied. It works for a week after that first copy.
 [*][B]Undo one addon:[/B] type its name in the box in the same place, or [FONT="Courier New"][B]/fas undo NAME[/B][/FONT]. Only that addon goes back, and it is unticked.
 [*][B]Make a report line[/B] (Account Sync settings > If something goes wrong, or [FONT="Courier New"][B]/fas report[/B][/FONT]): one line to copy and paste into a comment on ESOUI, with what went wrong. It holds no account or character names.
 [*]The [B]Windows tool[/B] can also restore a backup.

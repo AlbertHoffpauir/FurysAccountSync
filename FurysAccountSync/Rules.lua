@@ -83,7 +83,7 @@ AS.RULES = {
     EzStalking_SavedVars              = { keep = { "log" } },
     MagicCarpetSavedVars              = { keep = { "EarnedTrophies", "LastOogyBoogy" } },
     MagicSorter                       = { keep = { "Data" } },
-    PCHAT_OPTS                        = { keep = { "LineStrings", "history" } },
+    PCHAT_OPTS                        = { keep = { "LineStrings", "history", "chatConfSync" } },   -- 2026.12.22.03: chatConfSync = each character's chat window, by character id
     PortToFriendsHouseVars            = { keep = { "myHousesFavorites" } },
     ResearchAssistant_Settings_Server = { keep = { "acquiredTraits", "blacksmithCharacter", "clothierCharacter", "leatherworkerCharacter", "weaponsmithCharacter", "woodworkingCharacter", "jewelryCraftingCharacter" } },
     SkillLinesSavedVars               = { keep = { "NA Megaserver", "EU Megaserver" } },

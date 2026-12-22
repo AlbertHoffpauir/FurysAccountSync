@@ -116,7 +116,7 @@ El personaje principal es el último con el que pulsaste **Tomar instantánea**.
 
 ## Si algo va mal
 
-- **Deshacer copias de addons** (ajustes de Account Sync, o `/fas undo`) restaura los ajustes de addons y las posiciones de ventanas que esta cuenta tenía antes de su primera copia. Funciona durante un mes después de esa primera copia.
+- **Deshacer copias de addons** (ajustes de Account Sync, o `/fas undo`) restaura los ajustes de addons y las posiciones de ventanas que esta cuenta tenía antes de su primera copia. Funciona durante una semana después de esa primera copia.
 - **Deshacer un addon:** escribe su nombre en el cuadro del mismo sitio, o `/fas undo NAME`. Solo ese addon vuelve atrás, y se desmarca.
 - **Crear línea de informe** (ajustes de Account Sync > Si algo va mal, o `/fas report`): una línea para copiar y pegar en un comentario en ESOUI, con lo que salió mal. No contiene nombres de cuentas ni de personajes.
 - La **herramienta de Windows** también puede restaurar una copia de seguridad.

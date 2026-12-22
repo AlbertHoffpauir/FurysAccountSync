@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.22.03
+- Smaller saved file, faster login. pChat keeps each character's chat window spot, and copying pChat's settings used to take the main's whole list to every account. Each account now keeps its own, and at login the characters that aren't on that account are dropped from its list (only when pChat is ticked for copying). On a 10-account PC this was about 5 MB loaded at every login.
+- Undo addon copies now keeps what it needs for a week instead of a month (it was 3.8 MB of saved data on a 10-account PC).
 ## 2026.12.22.02
 - Smoother first seconds after a login or /reloadui: the look for addons that are not on the settings list is now done in small pieces instead of one 0.3 second pause. Needs LibFury 2026.12.22.02.
 

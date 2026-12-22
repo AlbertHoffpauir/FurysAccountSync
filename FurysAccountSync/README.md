@@ -110,7 +110,7 @@ The main character is the one you last pressed **Take snapshot** on. Automatic s
 
 ## If something goes wrong
 
-- **Undo addon copies** (Account Sync settings, or `/fas undo`) puts back the addon settings and window spots this account had before it first copied. It works for a month after that first copy.
+- **Undo addon copies** (Account Sync settings, or `/fas undo`) puts back the addon settings and window spots this account had before it first copied. It works for a week after that first copy.
 - **Undo one addon:** type its name in the box in the same place, or `/fas undo NAME`. Only that addon goes back, and it is unticked.
 - **Make a report line** (Account Sync settings > If something goes wrong, or `/fas report`): one line to copy and paste into a comment on ESOUI, with what went wrong. It holds no account or character names.
 - The **Windows tool** can also restore a backup.
