@@ -186,10 +186,10 @@
 ## Fury 的更多插件
 
 - [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)：比军械库槽位更多的配装：技能、技能栏、属性、装备和勇士点数的变体不限数量，并按分步清单加载。
-- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html)：所有角色在一张面板上：技能线、制作、研究、每日委托、钱包和装备。
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html)：所有角色在一张面板上：技能线、制作、研究、每日委托、钱包和装备。
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html)：一条小小的图标条，实时显示你所有 Fury 插件的计数（申请、银行警报、委托、背包空间等），外加一个为每个插件各配一张卡片的窗口。
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html)：公会干部的工具箱：银行警报、成员和不活跃报告、商人周合计、抽奖、活动报名和招募。
-- [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html)：你拥有的每件物品都在一个列表中，涵盖所有角色、银行和你的住宅，并可导出到 Excel。
+- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html)：你拥有的每件物品都在一个列表中，涵盖所有角色、银行和你的住宅，并可导出到 Excel。
 - [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html)：日常游戏的小便利：分解时“全选”、提示正确鱼饵的钓鱼咬钩提醒、排队提醒，以及锁定你穿戴的所有物品。
 - [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)：为坦克准备：目标未被嘲讽时的警告、带计时器的嘲讽列表、计量表、一页显示你的减伤与上限的对比，以及可保存的每场战斗完整分析。
 

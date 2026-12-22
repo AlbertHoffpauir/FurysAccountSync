@@ -186,10 +186,10 @@ Fury's Armory Toolset がない場合は、Account Sync の設定で **キャラ
 ## Fury のほかのアドオン
 
 - [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): 武装の枠より多くのビルドを: スキル、バー、能力値、装備、チャンピオンポイントのバリエーションを無制限に保存し、ステップごとのチェックリストで読み込みます。
-- [Fury's Character Tracker](https://www.esoui.com/downloads/info5078.html): 全キャラクターを1枚のボードに: スキルライン、クラフト、研究、デイリー依頼、所持金、装備。
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): 全キャラクターを1枚のボードに: スキルライン、クラフト、研究、デイリー依頼、所持金、装備。
 - [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): すべての Fury アドオンのライブカウント（応募、銀行の警告、依頼、バッグの空きなど）を並べた小さなバーと、アドオンごとのカードが入ったウィンドウ1つ。
 - [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): オフィサーのための道具箱: 銀行の警告、メンバーと非アクティブのレポート、トレーダーの週間合計、くじ引き、イベント参加登録、募集。
-- [Fury's Inventory Ledger](https://www.esoui.com/downloads/info5099.html): 持っているすべてのアイテムを1つのリストに。全キャラクター、銀行、家をまたいで、Excel への書き出し付き。
+- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html): 持っているすべてのアイテムを1つのリストに。全キャラクター、銀行、家をまたいで、Excel への書き出し付き。
 - [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): 毎日のプレイを少し快適に: 解体時の「すべて選択」、正しい餌を教える釣りの当たり通知、キュー通知、身に着けているものすべてのロック。
 - [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): タンク向け: ターゲットが挑発されていないときの警告、タイマー付きの挑発リスト、メーター、上限に対するダメージ軽減のページ、保存できる戦闘ごとの詳しい内訳。
 
