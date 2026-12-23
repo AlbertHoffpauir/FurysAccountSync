@@ -1,6 +1,6 @@
 # Fury's Account Sync
 
-**AI disclosure:** This addon's code was written with the assistance of an AI coding assistant (Claude by Anthropic), working from my designs and instructions. I test every release in game on my own accounts before it goes up, and I maintain it. Please report any problem in the comments.
+**AI disclosure:** This addon's code was written with the assistance of AI, working from my designs and direction. I test every release in game on my own accounts before it goes up, and I maintain it.
 
 <!-- md-only -->
 **Set up one account. Your others copy it.**
