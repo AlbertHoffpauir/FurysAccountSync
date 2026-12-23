@@ -407,6 +407,20 @@ function Get-FasNewestWrite([string]$folder) {
     return $null
 }
 
+# 0.2.15: the megaservers that have saved files on this PC, for the window's Server picker:
+# @( @{ Name = 'NA'; Live = ...\live }, @{ Name = 'EU'; Live = ...\liveeu } ), only those found.
+function Get-FasServers {
+    $root = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Elder Scrolls Online'
+    $found = @()
+    foreach ($server in @(@{ Name = 'NA'; Leaf = 'live' }, @{ Name = 'EU'; Leaf = 'liveeu' })) {
+        $live = Join-Path $root $server.Leaf
+        if (Test-Path -LiteralPath (Join-Path $live 'SavedVariables')) {
+            $found += [pscustomobject]@{ Name = $server.Name; Live = $live }
+        }
+    }
+    return ,$found
+}
+
 function Get-FasPaths {
     param([string]$Live)
     if (-not $Live) {

@@ -25,7 +25,7 @@ also copy addon settings in game, for addons that are turned on for the account.
 addon in the folder, turned on or not, and makes a full backup first.
 Graphics and sound are already the same for every account on one PC.
 
-Version 0.2.14
+Version 0.2.15
 
 Where to put it
 ---------------
@@ -87,6 +87,9 @@ To keep the black window showing all the time, run
 
 Changes
 -------
+0.2.15 Server picker: when this PC has saved files for both megaservers, a "Server: NA / EU" box
+       sits at the top. The tool opens on the server you played last; picking the other one opens
+       the tool again on that server.
 0.2.14 EU megaserver: the tool finds the liveeu folder. It only looked in live, so EU players got
        "Can't find" and players on both servers always got their NA files. Each server has its own
        backups now.

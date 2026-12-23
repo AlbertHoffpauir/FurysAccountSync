@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.02
+- Windows tool 0.2.15: a "Server: NA / EU" box at the top when this PC has saved files for both megaservers. Picking the other server opens the tool again on that server's folder. The addon itself is unchanged.
+
 ## 2026.12.23.01
 - Copying Guild Toolset settings no longer overwrites another account's rank snapshot and its records of who left a guild. Each account keeps its own.
 - The look for addons that are not on the settings list no longer runs after every login. It runs ahead only on accounts that copy addon settings, last in line, and otherwise when you open the settings page or the report.

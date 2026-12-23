@@ -17,7 +17,7 @@
 param([string]$Live, [string]$SelfTest, [switch]$KeepConsole, [switch]$Launch, [switch]$Detached)
 
 $ErrorActionPreference = 'Stop'
-$toolVersion = '0.2.14'
+$toolVersion = '0.2.15'
 
 # Anything that goes wrong while the window is being built is shown instead of the window just closing.
 # Started by the .cmd file: start this script again in a process of its own with no console window,
@@ -187,6 +187,34 @@ $mainBox.DropDownStyle = [System.Windows.Forms.ComboBoxStyle]::DropDownList
 $mainBox.BackColor = $col.Void; $mainBox.ForeColor = $col.Text; $mainBox.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
 $tip.SetToolTip($mainBox, 'The account the others should look like. Its addon settings are never changed.')
 $form.Controls.Add($mainBox)
+
+# 0.2.15: Server picker. Only there when this PC has saved files for both megaservers. The tool
+# opens on the server you played last; picking the other one starts the tool again on that
+# server's folder (its own accounts, backups and remembered choices), so nothing of the two mixes.
+$servers = Get-FasServers
+if ($servers.Count -gt 1 -and -not $script:testing) {
+    $form.Controls.Add((New-Label 'Server:' 500 70 60 24 $col.Sub))
+    $serverBox = New-Object System.Windows.Forms.ComboBox
+    $serverBox.Left = 560; $serverBox.Top = 67; $serverBox.Width = 70
+    $serverBox.DropDownStyle = [System.Windows.Forms.ComboBoxStyle]::DropDownList
+    $serverBox.BackColor = $col.Void; $serverBox.ForeColor = $col.Text; $serverBox.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
+    foreach ($server in $servers) { [void]$serverBox.Items.Add($server.Name) }
+    $serverNow = -1
+    for ($i = 0; $i -lt $servers.Count; $i++) {
+        if ($servers[$i].Live.TrimEnd('\') -ieq $paths.Live.TrimEnd('\')) { $serverNow = $i }
+    }
+    $serverBox.SelectedIndex = $serverNow
+    $script:serverShown = $serverNow
+    $tip.SetToolTip($serverBox, "The megaserver whose saved files this window works on. Each server has its own accounts, backups and remembered choices. Picking the other one opens the tool again on that server.")
+    $serverBox.Add_SelectedIndexChanged({
+        $pick = $serverBox.SelectedIndex
+        if ($pick -lt 0 -or $pick -eq $script:serverShown) { return }
+        $again = @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $PSCommandPath + '"'), '-Detached', '-Live', ('"' + $servers[$pick].Live + '"'))
+        Start-Process -FilePath (Join-Path $PSHOME 'powershell.exe') -ArgumentList $again -WindowStyle Hidden
+        $form.Close()
+    })
+    $form.Controls.Add($serverBox)
+}
 
 # alts
 $form.Controls.Add((New-Label 'Copy to these accounts:' 20 108 260 24 $col.Blue $fontBold))
