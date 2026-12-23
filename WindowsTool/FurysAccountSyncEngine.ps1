@@ -5,7 +5,9 @@
 #   - Files are read and written byte for byte (Latin-1), so text in any language survives untouched.
 #   - A file is only edited if reading it and writing it back unchanged gives exactly the same bytes.
 #   - Every written file is read back and checked. Any failure restores the whole folder from the backup.
-#   - Only the chosen alt accounts' sections change. The main account's own sections are never written.
+#   - Only the chosen alt accounts' sections change. The main account's addon settings are never
+#     written. The "Chat, meters, quest tracker, HUD" box, when ticked, also sets the main account's
+#     other characters (0.2.10).
 
 $ErrorActionPreference = 'Stop'
 
@@ -397,16 +399,37 @@ $script:Latin1 = [System.Text.Encoding]::GetEncoding(28591)
 # ---------------------------------------------------------------------------------------------
 # Where things are
 # ---------------------------------------------------------------------------------------------
+# When the newest saved file in a SavedVariables folder was written, or $null when there is none.
+function Get-FasNewestWrite([string]$folder) {
+    if (-not (Test-Path -LiteralPath $folder)) { return $null }
+    $newest = Get-ChildItem -LiteralPath $folder -Filter '*.lua' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+    if ($newest) { return $newest.LastWriteTime }
+    return $null
+}
+
 function Get-FasPaths {
     param([string]$Live)
     if (-not $Live) {
-        $Live = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Elder Scrolls Online\live'
+        $root = Join-Path ([Environment]::GetFolderPath('MyDocuments')) 'Elder Scrolls Online'
+        $Live = Join-Path $root 'live'
+        # 0.2.14: the EU megaserver keeps its files in "liveeu" (NA uses "live"). Only "live" was
+        # looked at, so an EU player got "Can't find ...", and a player on both got the NA files
+        # without a word. With only one of the two there, that one is used. With both, the one whose
+        # saved files were written last, which is the server you played last. -Live picks by hand.
+        $eu = Join-Path $root 'liveeu'
+        $naTime = Get-FasNewestWrite (Join-Path $Live 'SavedVariables')
+        $euTime = Get-FasNewestWrite (Join-Path $eu 'SavedVariables')
+        if ($euTime -and ((-not $naTime) -or ($euTime -gt $naTime))) { $Live = $eu }
     }
+    # 0.2.14: the EU folder has its own backups and its own remembered choices, so the two
+    # servers' backups can never be mixed up in "Restore a backup".
+    $tag = ''
+    if ((Split-Path $Live -Leaf) -eq 'liveeu') { $tag = ' EU' }
     [pscustomobject]@{
         Live       = $Live
         SavedVars  = Join-Path $Live 'SavedVariables'
-        Backups    = Join-Path (Split-Path $Live -Parent) "Fury's Account Sync Backups"
-        Choices    = Join-Path (Split-Path $Live -Parent) "Fury's Account Sync choices.json"
+        Backups    = Join-Path (Split-Path $Live -Parent) "Fury's Account Sync Backups$tag"
+        Choices    = Join-Path (Split-Path $Live -Parent) "Fury's Account Sync choices$tag.json"
     }
 }
 
@@ -889,7 +912,10 @@ function New-FasPlan($inventory, $options) {
 # ---------------------------------------------------------------------------------------------
 # Backups
 # ---------------------------------------------------------------------------------------------
-function New-FasBackup($paths, [string]$label = '') {
+# $prune = $false (0.2.14): the backup made right before a restore removes no older backup. It
+# used to, and with a full set of 11 it deleted the oldest of the newest ten, which could be the
+# very backup that was picked to be restored.
+function New-FasBackup($paths, [string]$label = '', [bool]$prune = $true) {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     if (-not (Test-Path -LiteralPath $paths.Backups)) { New-Item -ItemType Directory -Path $paths.Backups | Out-Null }
     $stamp = Get-Date -Format 'yyyy-MM-dd HHmmss'
@@ -899,7 +925,7 @@ function New-FasBackup($paths, [string]$label = '') {
     # Keep the newest 10 and, always, the oldest one: the first backup is the only copy of the files
     # as they were before this tool ever changed them.
     $allBackups = @(Get-ChildItem -LiteralPath $paths.Backups -Filter 'SavedVariables *.zip' | Sort-Object LastWriteTime -Descending)
-    if ($allBackups.Count -gt 11) {
+    if ($prune -and $allBackups.Count -gt 11) {
         for ($b = 10; $b -le ($allBackups.Count - 2); $b++) { Remove-Item -LiteralPath $allBackups[$b].FullName -Force }
     }
     return $zip

@@ -2,7 +2,8 @@
 # Copies your main account's addon settings and the base game's window positions to your other accounts
 # on this PC. Run it with the game closed. It backs up first, shows what will change, and can undo.
 #
-# It only reads and writes files in Documents\Elder Scrolls Online\live\SavedVariables, plus its own
+# It only reads and writes files in Documents\Elder Scrolls Online\live\SavedVariables (liveeu for
+# the EU megaserver, 0.2.14), plus its own
 # backups and choices next to that folder, plus its helper code built once into
 # %LOCALAPPDATA%\FurysAccountSync (0.2.9). It never connects to the internet.
 #
@@ -16,7 +17,7 @@
 param([string]$Live, [string]$SelfTest, [switch]$KeepConsole, [switch]$Launch, [switch]$Detached)
 
 $ErrorActionPreference = 'Stop'
-$toolVersion = '0.2.13'
+$toolVersion = '0.2.14'
 
 # Anything that goes wrong while the window is being built is shown instead of the window just closing.
 # Started by the .cmd file: start this script again in a process of its own with no console window,
@@ -47,7 +48,7 @@ $script:logLines = New-Object System.Collections.Generic.List[string]
 
 $paths = Get-FasPaths $Live
 if (-not (Test-Path -LiteralPath $paths.SavedVars)) {
-    $missing = "Can't find $($paths.SavedVars).`n`nStart the game once, log in, then close it and try again."
+    $missing = "Can't find $($paths.SavedVars) (or the EU megaserver's liveeu\SavedVariables).`n`nStart the game once, log in, then close it and try again."
     if ($script:testing) { Write-Output $missing; exit 2 }
     [System.Windows.Forms.MessageBox]::Show($missing, "Fury's Account Sync") | Out-Null
     exit 1
@@ -184,7 +185,7 @@ $mainBox = New-Object System.Windows.Forms.ComboBox
 $mainBox.Left = 250; $mainBox.Top = 67; $mainBox.Width = 220
 $mainBox.DropDownStyle = [System.Windows.Forms.ComboBoxStyle]::DropDownList
 $mainBox.BackColor = $col.Void; $mainBox.ForeColor = $col.Text; $mainBox.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
-$tip.SetToolTip($mainBox, 'The account the others should look like. Its own files are never changed.')
+$tip.SetToolTip($mainBox, 'The account the others should look like. Its addon settings are never changed.')
 $form.Controls.Add($mainBox)
 
 # alts
@@ -306,7 +307,7 @@ $howToText = @(
     "How it works",
     "",
     "1. Play on your main account until everything looks right, then close the game completely.",
-    "2. 'Copy from' at the top is your main account. Its own files are never changed.",
+    "2. 'Copy from' at the top is your main account. Its addon settings are never changed. The 'Chat, meters, quest tracker, HUD' box, if ticked, also sets the main account's other characters.",
     "3. Tick the accounts to copy to, on the left.",
     "4. Look over the addon list. On the first start only a small set of well-known addons is ticked. Tick more a few at a time and check them in game. White rows are settings and are copied. Grey rows are data (inventories, history and the like) and are never copied. Yellow rows are addons this tool doesn't know: tick one only if you know it holds settings.",
     "5. Press Preview. It shows what would change. Nothing is written.",
@@ -580,7 +581,7 @@ function Do-Restore {
         "Fury's Account Sync", [System.Windows.Forms.MessageBoxButtons]::OKCancel, [System.Windows.Forms.MessageBoxIcon]::Warning)
     if ($answer -ne [System.Windows.Forms.DialogResult]::OK) { return }
     $form.Cursor = $cursorWait
-    $now = New-FasBackup $paths ' before restore'
+    $now = New-FasBackup $paths ' before restore' $false   # 0.2.14: removes no older backup
     Log "Backed up the current files to $now"
     try {
         Restore-FasBackup $paths $dlg.FileName
@@ -610,7 +611,7 @@ function Do-RestoreOne {
         "Fury's Account Sync", [System.Windows.Forms.MessageBoxButtons]::OKCancel, [System.Windows.Forms.MessageBoxIcon]::Warning)
     if ($answer -ne [System.Windows.Forms.DialogResult]::OK) { return }
     $form.Cursor = $cursorWait
-    $now = New-FasBackup $paths ' before restore'
+    $now = New-FasBackup $paths ' before restore' $false   # 0.2.14: removes no older backup
     Log "Backed up the current files to $now"
     $found = Restore-FasBackupFile $paths $dlg.FileName $fileName
     $form.Cursor = $cursorNormal

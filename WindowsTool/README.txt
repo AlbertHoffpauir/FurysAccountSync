@@ -25,7 +25,7 @@ also copy addon settings in game, for addons that are turned on for the account.
 addon in the folder, turned on or not, and makes a full backup first.
 Graphics and sound are already the same for every account on one PC.
 
-Version 0.2.13
+Version 0.2.14
 
 Where to put it
 ---------------
@@ -53,12 +53,17 @@ What it never does
   - It never copies addon data: inventories, character knowledge, guild history, sales, fight logs,
     maps, catalogues and the like. Each known addon has a rule. Addons it doesn't know are left alone
     unless you tick them.
-  - It never changes your main account's own files.
+  - It never changes your main account's addon settings. The "Chat, meters, quest tracker, HUD" box,
+    if ticked, also sets the main account's other characters.
   - It never connects to the internet.
 
 Files it reads and writes
 -------------------------
   - Reads and writes:  Documents\Elder Scrolls Online\live\SavedVariables\*.lua
+    On the EU megaserver the folder is liveeu instead of live. If you have both, the tool uses the
+    one you played last and says which in its first line. To pick by hand, start it with
+        "Fury's Account Sync.cmd" -Live "<the live or liveeu folder>"
+    The EU folder has its own backups (Fury's Account Sync Backups EU) and its own choices.
   - Writes backups to: Documents\Elder Scrolls Online\Fury's Account Sync Backups\ (keeps the newest 10 and the very first)
   - Remembers your choices in: Documents\Elder Scrolls Online\Fury's Account Sync choices.json
   - Keeps its helper code, built once, in: %LOCALAPPDATA%\FurysAccountSync\ (one small .dll; safe to delete)
@@ -82,6 +87,14 @@ To keep the black window showing all the time, run
 
 Changes
 -------
+0.2.14 EU megaserver: the tool finds the liveeu folder. It only looked in live, so EU players got
+       "Can't find" and players on both servers always got their NA files. Each server has its own
+       backups now.
+       Restore: the backup made right before a restore no longer removes an older backup. With a full
+       set it could delete the very backup you had picked.
+       Texts: the tool said in four places that the main account is never changed. Since 0.2.10 the
+       "Chat, meters, quest tracker, HUD" box also sets the main account's other characters; the
+       texts say so now.
 0.2.13 While writing a file, the tool's short-lived working copy has its own unique name and is always
        removed, so no leftover .fas-new file stays in the SavedVariables folder.
 0.2.12 The window follows the addon's Theme box: Fury's theme (as before) or ESO theme (the game's own
