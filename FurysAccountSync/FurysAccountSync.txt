@@ -5,7 +5,7 @@
 ## AddOnVersion: 2026122302
 ## APIVersion: 101051 101052
 ## SavedVariables: FurysAccountSync_SV
-## DependsOn: LibAddonMenu-2.0>=43 LibFury>=2026122202
+## DependsOn: LibAddonMenu-2.0>=43 LibFury>=2026122307
 ## OptionalDependsOn: FurysCommandCenter
 
 lang/strings.lua
