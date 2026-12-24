@@ -125,15 +125,14 @@ local function PartToggled(box, checked)
 end
 
 local function MakePartBoxes(builds)
+    local prefix = builds:GetName() .. "Part"
     for index, part in ipairs(PARTS) do
-        local box = WINDOW_MANAGER:CreateControlFromVirtual("FurysAccountSync_WindowBuildsPart" .. index, builds,
-            "FurysAccountSync_PartBox")
+        local box = WINDOW_MANAGER:CreateControlFromVirtual(prefix .. index, builds, "FurysAccountSync_PartBox")
         box.furyPart = part
         box:SetAnchor(TOPLEFT, builds, TOPLEFT, part.x, 138)
         ZO_CheckButton_SetToggleFunction(box, PartToggled)
 
-        local label = WINDOW_MANAGER:CreateControlFromVirtual("FurysAccountSync_WindowBuildsPartLabel" .. index, builds,
-            "FurysAccountSync_PartLabel")
+        local label = WINDOW_MANAGER:CreateControlFromVirtual(prefix .. "Label" .. index, builds, "FurysAccountSync_PartLabel")
         label.furyPart = part
         label:SetFont(AS.Theme.Font(LibFury.FONT_18))
         label:SetColor(AS.Theme.TEXT:UnpackRGBA())
