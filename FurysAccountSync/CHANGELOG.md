@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.24.01
+- The window can be resized by dragging an edge; the size is remembered.
+
 ## 2026.12.23.06
 - The copy report kept across the reload is saved as lines, so a long report can no longer pass the game's limit for one saved string. README: the ZeniMax disclaimer the Add-On Terms ask for. Nothing changes in game.
 

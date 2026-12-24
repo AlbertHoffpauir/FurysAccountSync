@@ -385,6 +385,7 @@ function AS.InitWindow()
     scene:AddFragment(ZO_SimpleSceneFragment:New(win))
 
     AS.Theme.Window(win)
+    AS.Theme.KeepSize(win, { sides = "height" })   -- taller only: the rows have fixed widths
     AS.Theme.SkinAll(win, { [win:GetNamedChild("Apply")] = "main" })   -- Fury Night buttons and text boxes
     -- The same header as every Fury addon (LibFury): title and version, Start here after them, the
     -- gear and close button at the right, each with a hover tip.
