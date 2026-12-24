@@ -19,12 +19,13 @@ local LAYOUT_PARTS = {
     { key = "ZO_HUDManager",         name = GetString(SI_FURYSACCOUNTSYNC_HUD_POSITIONS), wide = true },
 }
 
-local function Copy(value, depth)
+-- A deep copy that stops 60 tables down (the game's copy has no such stop).
+local function CopyCapped(value, depth)
     if type(value) ~= "table" then return value end
     depth = depth or 0
     local out = {}
     if depth > 60 then return out end
-    for k, v in pairs(value) do out[k] = Copy(v, depth + 1) end
+    for k, v in pairs(value) do out[k] = CopyCapped(v, depth + 1) end
     return out
 end
 
@@ -85,7 +86,7 @@ local function Merge(main, mine, keep, depth)
     depth = depth or 0
     if keep == nil then
         if main == nil then return nil end
-        return Copy(main, depth)
+        return CopyCapped(main, depth)
     end
     local out = {}
     for k, v in pairs(type(main) == "table" and main or {}) do
@@ -94,7 +95,7 @@ local function Merge(main, mine, keep, depth)
         if sub ~= true and deeper then
             out[k] = Merge(v, type(mine) == "table" and mine[k] or nil, sub, depth + 1) or {}
         elseif sub ~= true then
-            out[k] = Copy(v, depth + 1)
+            out[k] = CopyCapped(v, depth + 1)
         end
     end
     if type(mine) == "table" then
@@ -305,7 +306,7 @@ local function CopyHarvest(e, undo, known, main, me)
     local accounts, mainNode, myNode = HarvestNodes(e.name, main, me)
     if not mainNode then return 0 end
     -- a new table: the running addon keeps writing to the old one until the reload
-    accounts[BareName(me)] = Copy(mainNode)
+    accounts[BareName(me)] = CopyCapped(mainNode)
     RememberCopy(AddonKey(e.name, e.profile), mainNode, {})
     if not known then
         undo.items[#undo.items + 1] = { name = e.name, profile = e.profile, old = myNode or false, harvest = true }
@@ -406,7 +407,7 @@ function AS.CopyLayout(list, undo)
                 undo.layouts[undoKey] = old
             end
             if old[part.key] == nil then old[part.key] = to[part.key] or false end
-            to[part.key] = Copy(from[part.key])
+            to[part.key] = CopyCapped(from[part.key])
             RememberCopy(LayoutKey(part), from[part.key])
             n = n + 1
         end
@@ -442,7 +443,7 @@ function AS.CopyMainLayout(list)
     local n = 0
     for _, part in ipairs(list) do
         if type(from[part.key]) == "table" then
-            to[part.key] = Copy(from[part.key])
+            to[part.key] = CopyCapped(from[part.key])
             RememberCopy(LayoutKey(part), from[part.key])
             n = n + 1
         end

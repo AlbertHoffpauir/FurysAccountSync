@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.24.02
+- Tidier code, nothing you see changes: every finding of the addon checker is fixed (long lines, crammed lines, small helpers the game already has).
+- The part boxes on the main tab get their mouse handlers from a template, so the window opens with fewer slow game calls.
+
 ## 2026.12.24.01
 - The window can be resized by dragging an edge; the size is remembered.
 

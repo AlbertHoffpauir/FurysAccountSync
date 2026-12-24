@@ -270,7 +270,8 @@ function AS.InitSettings()
         type = "button", name = GetString(SI_FURYSACCOUNTSYNC_REMOVE_THE_ONES_I_ADDED),
         tooltip = GetString(SI_FURYSACCOUNTSYNC_EMPTIES_YOUR_OWN_LIST_SO_ONLY),
         disabled = function() return next(sv.extra) == nil end,
-        func = function() ZO_ClearTable(sv.extra); AS.Msg(GetString(SI_FURYSACCOUNTSYNC_YOUR_ADDED_ADDONS_ARE_REMOVED_FROM)); AS.RefreshWindow() end,
+        func = function() ZO_ClearTable(sv.extra); AS.Msg(GetString(
+            SI_FURYSACCOUNTSYNC_YOUR_ADDED_ADDONS_ARE_REMOVED_FROM)); AS.RefreshWindow() end,
     }
 
     controls[#controls + 1] = { type = "header", name = GetString(SI_FURYSACCOUNTSYNC_CHARACTER_BUILDS),

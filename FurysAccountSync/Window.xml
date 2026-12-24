@@ -1,5 +1,15 @@
 <GuiXml>
     <Controls>
+        <!-- A build part's tick box and its words (Window.lua MakePartBoxes): hover tip, the words tick the box. -->
+        <Button name="FurysAccountSync_PartBox" inherits="ZO_CheckButton" virtual="true">
+            <OnMouseEnter>FurysAccountSync.PartEnter(self)</OnMouseEnter>
+            <OnMouseExit>FurysAccountSync.Theme.HideTip()</OnMouseExit>
+        </Button>
+        <Label name="FurysAccountSync_PartLabel" mouseEnabled="true" virtual="true">
+            <OnMouseEnter>FurysAccountSync.PartEnter(self)</OnMouseEnter>
+            <OnMouseExit>FurysAccountSync.Theme.HideTip()</OnMouseExit>
+            <OnMouseUp>if upInside and button == MOUSE_BUTTON_INDEX_LEFT then FurysAccountSync.PartLabelClicked(self) end</OnMouseUp>
+        </Label>
         <TopLevelControl name="FurysAccountSync_Window" hidden="true" mouseEnabled="true" movable="true" clampedToScreen="true" tier="HIGH">
             <Dimensions x="760" y="680" />
             <Anchor point="CENTER" />

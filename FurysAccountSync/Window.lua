@@ -13,7 +13,8 @@ local PARTS = {
         tip = GetString(SI_FURYSACCOUNTSYNC_SLOT_THE_BUILD_S_CHAMPION_STARS) },
     { key = "quick", text = GetString(SI_FURYSACCOUNTSYNC_QUICKSLOTS_2),     x = 420,
         tip = GetString(SI_FURYSACCOUNTSYNC_PUT_THE_BUILD_S_POTIONS_FOOD) },
-    { key = "gear",  text = GetString(SI_LIBFURY_W_GEAR),           x = 550, tip = GetString(SI_FURYSACCOUNTSYNC_PUT_ON_THE_BUILD_S_ARMOR) },
+    { key = "gear",  text = GetString(SI_LIBFURY_W_GEAR),           x = 550,
+        tip = GetString(SI_FURYSACCOUNTSYNC_PUT_ON_THE_BUILD_S_ARMOR) },
 }
 local chosenBuild
 local deleteArmed = false
@@ -106,33 +107,38 @@ local function SyncParts()
     end
 end
 
+function AS.PartEnter(control)
+    AS.Tip(control, control.furyPart.tip)
+end
+
+-- The words next to a box tick it too.
+function AS.PartLabelClicked(label)
+    local key = label.furyPart.key
+    local parts = AS.SV().buildParts
+    parts[key] = not parts[key]
+    ZO_CheckButton_SetCheckState(partBoxes[key], parts[key])
+    PlaySound(SOUNDS.DEFAULT_CLICK)
+end
+
+local function PartToggled(box, checked)
+    AS.SV().buildParts[box.furyPart.key] = checked
+end
+
 local function MakePartBoxes(builds)
     for index, part in ipairs(PARTS) do
-        local box = WINDOW_MANAGER:CreateControlFromVirtual("FurysAccountSync_WindowBuildsPart" .. index, builds, "ZO_CheckButton")
+        local box = WINDOW_MANAGER:CreateControlFromVirtual("FurysAccountSync_WindowBuildsPart" .. index, builds,
+            "FurysAccountSync_PartBox")
+        box.furyPart = part
         box:SetAnchor(TOPLEFT, builds, TOPLEFT, part.x, 138)
-        ZO_CheckButton_SetToggleFunction(box, function(_, checked)
-            AS.SV().buildParts[part.key] = checked
-        end)
-        box:SetHandler("OnMouseEnter", function(self) AS.Tip(self, part.tip) end)
-        box:SetHandler("OnMouseExit", AS.Theme.HideTip)
+        ZO_CheckButton_SetToggleFunction(box, PartToggled)
 
-        -- the words next to the box tick it too
-        local label = WINDOW_MANAGER:CreateControl("FurysAccountSync_WindowBuildsPartLabel" .. index, builds, CT_LABEL)
+        local label = WINDOW_MANAGER:CreateControlFromVirtual("FurysAccountSync_WindowBuildsPartLabel" .. index, builds,
+            "FurysAccountSync_PartLabel")
+        label.furyPart = part
         label:SetFont(AS.Theme.Font(LibFury.FONT_18))
         label:SetColor(AS.Theme.TEXT:UnpackRGBA())
         label:SetText(part.text)
         label:SetAnchor(LEFT, box, RIGHT, 6, 0)
-        label:SetMouseEnabled(true)
-        label:SetHandler("OnMouseEnter", function(self) AS.Tip(self, part.tip) end)
-        label:SetHandler("OnMouseExit", AS.Theme.HideTip)
-        label:SetHandler("OnMouseUp", function(_, button, upInside)
-            if upInside and button == MOUSE_BUTTON_INDEX_LEFT then
-                local parts = AS.SV().buildParts
-                parts[part.key] = not parts[part.key]
-                ZO_CheckButton_SetCheckState(box, parts[part.key])
-                PlaySound(SOUNDS.DEFAULT_CLICK)
-            end
-        end)
         partBoxes[part.key] = box
     end
 end

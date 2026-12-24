@@ -122,7 +122,8 @@ end
 local function FindGear(link, taken)
     local close
     for slot = 0, GetBagSize(BAG_BACKPACK) - 1 do
-        local have = not taken[slot] and GetItemLink(BAG_BACKPACK, slot) or ""
+        local have = ""
+        if not taken[slot] then have = GetItemLink(BAG_BACKPACK, slot) end
         if have ~= "" and have == link then return slot end
         if have ~= "" and not close and SameKind(have, link) then close = slot end
     end

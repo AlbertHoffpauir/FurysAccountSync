@@ -7,7 +7,7 @@
 FurysAccountSync = {
     name        = "FurysAccountSync",
     title       = "Fury's Account Sync",
-    version     = "2026.12.24.01",
+    version     = "2026.12.24.02",
     toolUrl     = "https://github.com/AlbertHoffpauir/FurysAccountSync",
     SCENE       = "FurysAccountSync_Scene",
 }
@@ -432,7 +432,8 @@ local function HeldKeys()
         for binding = 1, GetMaxBindingsPerAction() do
             local key, m1, m2, m3, m4 = GetActionBindingInfo(layer, category, action, binding)
             if key ~= 0 then
-                held[layer .. "|" .. Combo(key, m1, m2, m3, m4)] = { layer, category, action, binding, 0, 0, 0, 0, 0, actionName, had = key }
+                held[layer .. "|" .. Combo(key, m1, m2, m3, m4)] = { layer, category, action, binding, 0, 0, 0, 0, 0, actionName,
+                    had = key }
             end
         end
     end)
@@ -933,7 +934,8 @@ function AS.CopyKeysNow(auto, whenDone)
             end
         end
         if plan.keysMissing > 0 then
-            AS.Msg(string.format(GetString(SI_FURYSACCOUNTSYNC_KEYBINDS_BELONG_TO_ADDONS_THAT_AREN), plan.keysMissing), nil, auto and "minor"
+            AS.Msg(string.format(GetString(SI_FURYSACCOUNTSYNC_KEYBINDS_BELONG_TO_ADDONS_THAT_AREN), plan.keysMissing), nil, auto
+                and "minor"
                 or nil)
         end
         AS.RefreshWindow()
@@ -980,7 +982,8 @@ function AS.CopySettingsHere(auto)
                 or string.format(GetString(SI_FURYSACCOUNTSYNC_N_GAME_SETTINGS), count)
         end
         if plan.chat then parts[#parts + 1] = GetString(SI_FURYSACCOUNTSYNC_CHAT_LOOK_2) end
-        AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_COPIED_LIST_FROM_CHARACTER), table.concat(parts, GetString(SI_LIST_AND_SEPARATOR)),
+        AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_COPIED_LIST_FROM_CHARACTER),
+            table.concat(parts, GetString(SI_LIST_AND_SEPARATOR)),
                 from),
             nil, auto and "minor" or nil)
         AS.RefreshWindow()
