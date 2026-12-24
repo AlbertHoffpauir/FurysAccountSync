@@ -19,9 +19,7 @@ local reportShown = false   -- the report line's box sits under the buttons unti
 local note        -- one-off line shown above the preview (e.g. "the main's setup changed")
 
 
-------------------------------------------------------------------------------
--- Start here (0.5.2): one page on how it works, the same window as every Fury addon.
-------------------------------------------------------------------------------
+-- Start here: one page on how it works, the same window as every Fury addon.
 local START = {
     { title = GetString(SI_FURYSACCOUNTSYNC_N1_PICK_YOUR_MAIN_ACCOUNT), lines = {
         GetString(SI_FURYSACCOUNTSYNC_EVERY_ACCOUNT_ON_THIS_PC_SHARES),
@@ -44,7 +42,7 @@ local START = {
     } },
 }
 
--- 1.0.15: this page is now "How it works" (last step of Start here, /fas guide).
+-- This page is now "How it works" (last step of Start here, /fas guide).
 function AS.ShowStart()
     AS.Theme.StartPage(FurysAccountSync_StartHere,
         zo_strformat(GetString(SI_FURYSACCOUNTSYNC_TITLE_VERSION_SET_UP_ONE_ACCOUNT), AS.title, AS.version), START)
@@ -52,11 +50,11 @@ function AS.ShowStart()
 end
 
 function AS.Tip(control, text)
-    AS.Theme.ShowTip(control, text)   -- 1.0.5: the Fury Night tip box
+    AS.Theme.ShowTip(control, text)   -- the Fury Night tip box
 end
 
 local function SetBodyText(text)
-    bodyText:SetText(AS.Theme.Scrub(text))   -- 1.0.14: hidden accounts read "Hidden" in Stealth mode
+    bodyText:SetText(AS.Theme.Scrub(text))   -- hidden accounts read "Hidden" in Stealth mode
     ZO_Scroll_ResetToTop(body)
 end
 
@@ -253,7 +251,7 @@ function AS.OpenWindow(message)
     local report = rec.report
     rec.report = nil
     Refresh(report)
-    AS.WalkthroughIfPending()   -- 1.0.15: Start here, the first time on a new install
+    AS.WalkthroughIfPending()   -- Start here, the first time on a new install
 end
 
 function AS.CloseWindow()
@@ -279,9 +277,7 @@ function AS.ToggleWindow()
     end
 end
 
-------------------------------------------------------------------------------
 -- Builds buttons
-------------------------------------------------------------------------------
 function AS.SaveBuildFromWindow()
     local edit = win:GetNamedChild("BuildsNameBgEdit")
     local button = win:GetNamedChild("BuildsSave")
@@ -361,12 +357,10 @@ function AS.DeleteBuildFromWindow()
     FillCombo()
 end
 
-------------------------------------------------------------------------------
 -- Setup
-------------------------------------------------------------------------------
 function AS.InitWindow()
     win = FurysAccountSync_Window
-    AS.Theme.OnStealth(function() AS.RefreshWindow() end)   -- 1.0.14: Stealth mode turned on or off
+    AS.Theme.OnStealth(function() AS.RefreshWindow() end)   -- Stealth mode turned on or off
     body = win:GetNamedChild("Body")
     local child = body:GetNamedChild("ScrollChild")
     bodyText = WINDOW_MANAGER:CreateControl("FurysAccountSync_WindowBodyText", child, CT_LABEL)
@@ -384,9 +378,9 @@ function AS.InitWindow()
     scene:AddFragment(ZO_SimpleSceneFragment:New(win))
 
     AS.Theme.Window(win)
-    AS.Theme.SkinAll(win, { [win:GetNamedChild("Apply")] = "main" })   -- 1.0.5: Fury Night buttons and text boxes
-    -- 0.5.2: the same header as every Fury addon (LibFury): title and version, Start here
-    -- after them, the gear and close button at the right, each with a hover tip.
+    AS.Theme.SkinAll(win, { [win:GetNamedChild("Apply")] = "main" })   -- Fury Night buttons and text boxes
+    -- The same header as every Fury addon (LibFury): title and version, Start here after them, the
+    -- gear and close button at the right, each with a hover tip.
     AS.Theme.SetTitle(win, AS.title, AS.version)
     AS.Theme.StartButton(win, AS.ShowWalkthrough,
         GetString(SI_FURYSACCOUNTSYNC_NEW_HERE_A_SHORT_GUIDE_THROUGH))

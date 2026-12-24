@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.03
+- Nothing changes in game. The comments in the code were shortened and tidied; the longer explanations moved to docs/CODE-NOTES.md on GitHub.
+
 ## 2026.12.23.02
 - Windows tool 0.2.15: a "Server: NA / EU" box at the top when this PC has saved files for both megaservers. Picking the other server opens the tool again on that server's folder. The addon itself is unchanged.
 

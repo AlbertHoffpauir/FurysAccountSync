@@ -8,9 +8,9 @@ local function ModeChoices()
     return { GetString(SI_FURYSACCOUNTSYNC_OFF), GetString(SI_FURYSACCOUNTSYNC_ASK_ME_WHEN_I_LOG_IN), GetString(SI_FURYSACCOUNTSYNC_AUTOMATICALLY_WHEN_I_LOG_IN) }, { "off", "ask", "auto" }
 end
 
--- Every feature sits in its own box that opens and closes. 1.0.5: done by the shared file
--- (LibFury, T.Boxes). 1.0.16: two groups. "In this order" holds the four numbered boxes you set up
--- in order; "Extras" holds the rest, A to Z.
+-- Every feature sits in its own box that opens and closes. Done by the shared file (LibFury, T.Boxes).
+-- Two groups. "In this order" holds the four numbered boxes you set up in order; "Extras" holds the
+-- rest, A to Z.
 local function Boxes(options)
     return AS.Theme.Boxes(options)
 end
@@ -321,12 +321,12 @@ function AS.InitSettings()
         func = function() RequestOpenUnsafeURL(AS.toolUrl) end,
     }
 
-    for _, o in ipairs(AS.Theme.ChatOptions()) do controls[#controls + 1] = o end   -- 2026.12.11: Chat messages
-    for _, o in ipairs(AS.Theme.ThemeOptions()) do controls[#controls + 1] = o end   -- 2026.12.19: Theme (Fury's theme / ESO theme)
-    controls = Boxes(controls)   -- 1.0.2: each part in its own box
-    AS.Theme.MoreOptions(controls)   -- 0.5.3: the other Fury addons, at the very end (open)
+    for _, o in ipairs(AS.Theme.ChatOptions()) do controls[#controls + 1] = o end   -- Chat messages
+    for _, o in ipairs(AS.Theme.ThemeOptions()) do controls[#controls + 1] = o end   -- Theme (Fury's theme / ESO theme)
+    controls = Boxes(controls)   -- each part in its own box
+    AS.Theme.MoreOptions(controls)   -- the other Fury addons, at the very end (open)
     LAM:RegisterOptionControls("FurysAccountSync_Settings", controls)
-    AS.Theme.StylePanel(panel)   -- 1.0.5: glyph and Prose Antique title
+    AS.Theme.StylePanel(panel)   -- glyph and Prose Antique title
 end
 
 function AS.OpenSettings()

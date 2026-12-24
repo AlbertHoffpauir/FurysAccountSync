@@ -7,10 +7,8 @@ if not FurysCommandCenter then return end
 local CC = FurysCommandCenter
 local ADDON = AS.Theme.MENU_NAME
 
-------------------------------------------------------------------------------
 -- D4a: accounts out of sync. On the main: the other accounts where no character has copied the
 -- latest snapshot. On another account: this character, when it hasn't copied it yet.
-------------------------------------------------------------------------------
 local function Behind()
     local sv = AS.SV()
     local snap = sv.snapshot
@@ -18,7 +16,7 @@ local function Behind()
     if not (sv.main and snap) then return list end
     if AS.IsMain() then
         for account, rec in pairs(sv.accounts) do
-            -- 1.0.14: hidden accounts are left out in Stealth mode (LibFury)
+            -- Hidden accounts are left out in Stealth mode (LibFury)
             if account ~= sv.main and type(rec) == "table" and not AS.Theme.HiddenAccount(account) then
                 local current = false
                 for _, copiedAt in pairs(rec.chars or {}) do
@@ -72,9 +70,7 @@ CC:RegisterTile({
     open = function() AS.OpenWindow() end,
 })
 
-------------------------------------------------------------------------------
 -- D4b: when the last snapshot and the last copy here were, and whether a copy is waiting
-------------------------------------------------------------------------------
 CC:RegisterTile({
     id = "FurysAccountSync.lastSync",
     addon = ADDON,

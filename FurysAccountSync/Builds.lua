@@ -1,4 +1,4 @@
--- Fury's Account Sync - character builds
+-- Fury's Account Sync - character builds.
 -- Save the skill bars, champion point stars and quickslot wheel of the character you're on under a
 -- name, then load that build onto any character on any account on this PC. You choose which parts
 -- to load. Whatever the character can't use (another class's skills, a morph it doesn't have, a
@@ -6,9 +6,9 @@
 
 local AS = FurysAccountSync
 
--- 2026.12.17.01 (Albert: the same way as the Quality of Life armory move): character builds move
--- to Fury's Armory Toolset. While it is on, Fury's Armory Toolset brings these builds over (once, as shared
--- builds) and this builds section steps aside. Nothing here is changed or deleted.
+-- Character builds move to Fury's Armory Toolset. While it is on, Fury's Armory Toolset brings these
+-- builds over (once, as shared builds) and this builds section steps aside. Nothing here is changed or
+-- deleted.
 function AS.BuildsMoved()
     local FA = FurysArmory
     return FA ~= nil and FA.SV ~= nil and FA.SV() ~= nil and FA.IsOn ~= nil and FA.IsOn()
@@ -54,9 +54,7 @@ local function AbilityName(id)
     return zo_strformat("<<C:1>>", GetAbilityName(id))
 end
 
-------------------------------------------------------------------------------
 -- Save
-------------------------------------------------------------------------------
 local function ReadBars()
     local bars = {}
     for _, bar in ipairs(BARS) do
@@ -172,9 +170,7 @@ function AS.BuildNames()
     return names
 end
 
-------------------------------------------------------------------------------
 -- Load
-------------------------------------------------------------------------------
 -- Works out what each saved skill becomes on this character: the same ability, this character's
 -- own morph of it, or nothing (not unlocked, another class, scribed).
 local function ResolveSkill(abilityId)
@@ -364,12 +360,8 @@ function AS.LoadBuild(name)
 end
 
 
-------------------------------------------------------------------------------
 -- A build as one line of text, to copy to another PC or hand to a friend
-------------------------------------------------------------------------------
 -- FASB1;name;class;P=ids;B=ids;C=ids;Q=slot:kind:id,...;G=slot:link fields,...
--- Item links are kept as their number fields only, joined with "_", so the text holds no link
--- characters and survives a chat box, a note or a forum post.
 local function LinkToFields(link)
     local fields = link:match("|H%d:item:([%d:%-]+)|h")
     if not fields then return nil end

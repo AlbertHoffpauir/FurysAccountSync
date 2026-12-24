@@ -1,13 +1,7 @@
--- Fury's Account Sync - Start here (1.0.15): a first-time walkthrough with the real settings in it
--- (LibFury, LIB 35). It opens with the /fas window the first time on a new install; the Start here
--- button on the window, the settings page and /fas start bring it back. The one-page guide it
--- replaced is still there, as "How it works" (last step, and /fas guide).
--- 2026.12.18.01: rewritten in plain words, one idea per step, every feature covered; the real
--- switches and buttons stay in the steps so you try things while you read.
--- 2026.12.21.05: 10 steps in the order you do them: main, snapshot, what to copy (safe, then
--- careful), the other accounts, look then copy, same setup on all characters, if something goes
--- wrong, done. New in the steps: Take snapshot, the third "same on all characters" switch, Undo
--- addon copies and Make a report line as real buttons. The long addon list stays in settings.
+-- Fury's Account Sync - Start here: a first-time walkthrough with the real settings in it (LibFury).
+-- It opens with the /fas window the first time on a new install; the Start here button on the window,
+-- the settings page and /fas start bring it back. The one-page guide it replaced is still there, as
+-- "How it works" (last step, and /fas guide).
 
 local AS = FurysAccountSync
 
