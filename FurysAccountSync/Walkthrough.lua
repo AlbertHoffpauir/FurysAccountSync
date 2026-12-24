@@ -37,8 +37,11 @@ local function StepMain()
         controls = {
             { type = "description", text = function()
                 if not sv.main then return GetString(SI_FURYSACCOUNTSYNC_NO_MAIN_ACCOUNT_CHOSEN_YET_2) end
-                if AS.IsMain() then return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_DONE_THIS_ACCOUNT_ACCOUNT_IS_THE_MAIN), AS.Theme.Account(sv.main)) end
-                return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THE_MAIN_ACCOUNT_IS_ACCOUNT_SNAPSHOT), AS.Theme.Account(sv.main), sv.snapshot and AS.When(sv.snapshot.time) or GetString(SI_FURYSACCOUNTSYNC_NONE_YET))
+                if AS.IsMain() then
+                    return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_DONE_THIS_ACCOUNT_ACCOUNT_IS_THE_MAIN), AS.Theme.Account(sv.main))
+                end
+                return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THE_MAIN_ACCOUNT_IS_ACCOUNT_SNAPSHOT), AS.Theme.Account(sv.main),
+                    sv.snapshot and AS.When(sv.snapshot.time) or GetString(SI_FURYSACCOUNTSYNC_NONE_YET))
               end },
             { type = "button", name = GetString(SI_FURYSACCOUNTSYNC_MAKE_THIS_ACCOUNT_THE_MAIN),
               tooltip = GetString(SI_FURYSACCOUNTSYNC_THE_ACCOUNT_YOU_RE_ON_BECOMES_2),
@@ -53,7 +56,8 @@ local function StepSnapshot()
         intro = GetString(SI_FURYSACCOUNTSYNC_G_SNAP_INTRO),
         controls = {
             { type = "description", text = function()
-                return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_G_SNAP_STATUS), sv.snapshot and AS.When(sv.snapshot.time) or GetString(SI_FURYSACCOUNTSYNC_NONE_YET))
+                return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_G_SNAP_STATUS), sv.snapshot and AS.When(sv.snapshot.time)
+                    or GetString(SI_FURYSACCOUNTSYNC_NONE_YET))
               end },
             { type = "button", name = GetString(SI_FURYSACCOUNTSYNC_TAKE_SNAPSHOT),
               tooltip = GetString(SI_FURYSACCOUNTSYNC_G_SNAP_TIP),
@@ -132,7 +136,9 @@ local function StepCareful()
 end
 
 local function ModeNames()
-    return { GetString(SI_FURYSACCOUNTSYNC_OFF), GetString(SI_FURYSACCOUNTSYNC_ASK_ME_WHEN_I_LOG_IN), GetString(SI_FURYSACCOUNTSYNC_AUTOMATICALLY_WHEN_I_LOG_IN) }, { "off", "ask", "auto" }
+    return { GetString(SI_FURYSACCOUNTSYNC_OFF), GetString(SI_FURYSACCOUNTSYNC_ASK_ME_WHEN_I_LOG_IN),
+            GetString(SI_FURYSACCOUNTSYNC_AUTOMATICALLY_WHEN_I_LOG_IN) },
+        { "off", "ask", "auto" }
 end
 
 local function StepOthers()
@@ -164,7 +170,8 @@ local function StepLook()
             GetString(SI_FURYSACCOUNTSYNC_THE_GAME_KEEPS_SETTINGS_PER_CHARACTER),
             GetString(SI_FURYSACCOUNTSYNC_G_LOOK_MAIN),
         }, {
-            { type = "button", name = GetString(SI_LIBFURY_W_OPEN_THE_WINDOW), tooltip = GetString(SI_FURYSACCOUNTSYNC_OPENS_THE_FAS_WINDOW_NEXT_TO),
+            { type = "button", name = GetString(SI_LIBFURY_W_OPEN_THE_WINDOW),
+                tooltip = GetString(SI_FURYSACCOUNTSYNC_OPENS_THE_FAS_WINDOW_NEXT_TO),
               func = function() AS.OpenWindow() end },
         }) }
 end
@@ -245,8 +252,12 @@ local function StepDone()
                     if sv.what.panels[p.key] then pages = pages + 1 end
                 end
                 local total = #AS.PANELS
-                if pages > 0 then on[#on + 1] = string.format(GetString(SI_FURYSACCOUNTSYNC_OF_GAME_SETTINGS_PAGES), pages, total) end
-                if pages < total then off[#off + 1] = string.format(GetString(SI_FURYSACCOUNTSYNC_OF_GAME_SETTINGS_PAGES), total - pages, total) end
+                if pages > 0 then
+                    on[#on + 1] = string.format(GetString(SI_FURYSACCOUNTSYNC_OF_GAME_SETTINGS_PAGES), pages, total)
+                end
+                if pages < total then
+                    off[#off + 1] = string.format(GetString(SI_FURYSACCOUNTSYNC_OF_GAME_SETTINGS_PAGES), total - pages, total)
+                end
                 local function Add(ticked, name)
                     local list = ticked and on or off
                     list[#list + 1] = name
@@ -259,8 +270,12 @@ local function StepDone()
                 if #on == 0 then
                     text = GetString(SI_FURYSACCOUNTSYNC_NOTHING_IS_TICKED_TO_COPY_YET)
                 else
-                    text = zo_strformat(GetString(sv.autoSnapshot and SI_FURYSACCOUNTSYNC_TICKED_TO_COPY_AUTOMATIC_SNAPSHOT_ON or SI_FURYSACCOUNTSYNC_TICKED_TO_COPY_AUTOMATIC_SNAPSHOT_OFF), table.concat(on, ", "))
-                    if #off > 0 then text = text .. "\n" .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_G_DONE_NOT_TICKED), table.concat(off, ", ")) end
+                    text = zo_strformat(GetString(sv.autoSnapshot and SI_FURYSACCOUNTSYNC_TICKED_TO_COPY_AUTOMATIC_SNAPSHOT_ON
+                            or SI_FURYSACCOUNTSYNC_TICKED_TO_COPY_AUTOMATIC_SNAPSHOT_OFF),
+                        table.concat(on, ", "))
+                    if #off > 0 then
+                        text = text .. "\n" .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_G_DONE_NOT_TICKED), table.concat(off, ", "))
+                    end
                 end
                 return text
               end },
@@ -268,12 +283,15 @@ local function StepDone()
             { type = "description", text = function()
                 if not sv.main then return "" end
                 if AS.IsMain() then
-                    return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_G_DONE_CHARS), OnOff(sv.mainSettings), OnOff(sv.mainKeys), OnOff(sv.mainLayout))
+                    return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_G_DONE_CHARS), OnOff(sv.mainSettings), OnOff(sv.mainKeys),
+                        OnOff(sv.mainLayout))
                 end
                 local names, values = ModeNames()
                 local mode = AS.AccountRecord().mode
                 for i, value in ipairs(values) do
-                    if value == mode then return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_G_DONE_LOGIN), names[i]) end
+                    if value == mode then
+                        return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_G_DONE_LOGIN), names[i])
+                    end
                 end
                 return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_G_DONE_LOGIN), names[1])
               end },

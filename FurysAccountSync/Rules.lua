@@ -68,15 +68,18 @@ AS.RULES = {
     WhoPulledVariables                     = "settings",
     WritWorthyVars                         = "settings",
 
-    BeamMeUp_SV                       = { keep = { "portCounterPerZone", "lastPortedZones", "savedGold", "initialTimeStamp", "houseFurnitureCount_LII", "lastofflineReminder" } },
+    BeamMeUp_SV                       = { keep = { "portCounterPerZone", "lastPortedZones", "savedGold", "initialTimeStamp",
+        "houseFurnitureCount_LII", "lastofflineReminder" } },
     CSPSSavedVariables                = { keep = { "charData" } },
     DolgubonsWritCrafterSavedVars     = { keep = { "rewards", "craftLog", "writLocations", "skipItemQuests", "totalCraftsCount" } },
     EzStalking_SavedVars              = { keep = { "log" } },
     MagicCarpetSavedVars              = { keep = { "EarnedTrophies", "LastOogyBoogy" } },
     MagicSorter                       = { keep = { "Data" } },
-    PCHAT_OPTS                        = { keep = { "LineStrings", "history", "chatConfSync" } },   -- chatConfSync = each character's chat window, by character id
+    PCHAT_OPTS                        = { keep = { "LineStrings", "history",
+        "chatConfSync" } },   -- chatConfSync = each character's chat window, by character id
     PortToFriendsHouseVars            = { keep = { "myHousesFavorites" } },
-    ResearchAssistant_Settings_Server = { keep = { "acquiredTraits", "blacksmithCharacter", "clothierCharacter", "leatherworkerCharacter", "weaponsmithCharacter", "woodworkingCharacter", "jewelryCraftingCharacter" } },
+    ResearchAssistant_Settings_Server = { keep = { "acquiredTraits", "blacksmithCharacter", "clothierCharacter", "leatherworkerCharacter",
+        "weaponsmithCharacter", "woodworkingCharacter", "jewelryCraftingCharacter" } },
     SkillLinesSavedVars               = { keep = { "NA Megaserver", "EU Megaserver" } },
     TamrielTradeCentreVars            = { keep = { "NAData", "EUData" } },
     WizardsWardrobeSV                 = { keep = { "accountWideStorage" } },
@@ -273,8 +276,12 @@ function AS.AddExtra(name)
     name = zo_strtrim(name or "")
     if name == "" then return false, GetString(SI_FURYSACCOUNTSYNC_TYPE_THE_SAVED_DATA_NAME_FIRST) end
     local rule = AS.Rule(name)
-    if rule == "data" or rule == "own" then return false, string.format(GetString(SI_FURYSACCOUNTSYNC_SV_ONLY_HOLDS_DATA_SO_IT_IS_NEVER), name) end
-    if rule ~= nil then return false, string.format(GetString(SI_FURYSACCOUNTSYNC_SV_IS_ALREADY_ON_THE_BUILT_IN_LIST), name) end
+    if rule == "data" or rule == "own" then
+        return false, string.format(GetString(SI_FURYSACCOUNTSYNC_SV_ONLY_HOLDS_DATA_SO_IT_IS_NEVER), name)
+    end
+    if rule ~= nil then
+        return false, string.format(GetString(SI_FURYSACCOUNTSYNC_SV_IS_ALREADY_ON_THE_BUILT_IN_LIST), name)
+    end
     if type(_G[name]) ~= "table" then
         return false, string.format(GetString(SI_FURYSACCOUNTSYNC_NO_ADDON_THAT_IS_RUNNING_HERE_SAVES), name)
     end
@@ -312,7 +319,9 @@ end
 -- The hover tip of an addon's tick box: the usual one, plus what stays per account where that isn't
 -- the whole addon.
 function AS.PickTip(name, tip)
-    if name == "FuryGMT_SV" then return tip .. "\n\n" .. GetString(SI_FURYSACCOUNTSYNC_GUILD_TOOLSET_COPY_TIP) end
+    if name == "FuryGMT_SV" then
+        return tip .. "\n\n" .. GetString(SI_FURYSACCOUNTSYNC_GUILD_TOOLSET_COPY_TIP)
+    end
     return tip
 end
 

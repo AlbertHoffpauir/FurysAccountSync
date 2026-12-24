@@ -58,11 +58,16 @@ CC:RegisterTile({
     end,
     tip = function()
         local sv = AS.SV()
-        if not (sv.main and sv.snapshot) then return GetString(SI_FURYSACCOUNTSYNC_YOUR_OTHER_ACCOUNTS_THAT_DON_T) end
+        if not (sv.main and sv.snapshot) then
+            return GetString(SI_FURYSACCOUNTSYNC_YOUR_OTHER_ACCOUNTS_THAT_DON_T)
+        end
         local list = Behind()
         if AS.IsMain() then
-            if #list == 0 then return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_ON_EVERY_OTHER_ACCOUNT_AT_LEAST_ONE_CHARACTER), AS.When(sv.snapshot.time)) end
-            local lines = { zo_strformat(GetString(SI_FURYSACCOUNTSYNC_NO_CHARACTER_ON_THESE_ACCOUNTS_HAS_COPIED), AS.When(sv.snapshot.time)) }
+            if #list == 0 then
+                return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_ON_EVERY_OTHER_ACCOUNT_AT_LEAST_ONE_CHARACTER), AS.When(sv.snapshot.time))
+            end
+            local lines = { zo_strformat(GetString(SI_FURYSACCOUNTSYNC_NO_CHARACTER_ON_THESE_ACCOUNTS_HAS_COPIED),
+                AS.When(sv.snapshot.time)) }
             for _, account in ipairs(list) do lines[#lines + 1] = account end
             lines[#lines + 1] = GetString(SI_FURYSACCOUNTSYNC_EACH_CATCHES_UP_THE_NEXT_TIME)
             return table.concat(lines, "\n")
@@ -84,9 +89,12 @@ CC:RegisterTile({
     line = function()
         local sv = AS.SV()
         if not sv.snapshot then return GetString(SI_FURYSACCOUNTSYNC_NO_SNAPSHOT_YET) end
-        if AS.IsMain() then return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_LAST_SNAPSHOT_TIME), AS.When(sv.snapshot.time)) end
+        if AS.IsMain() then
+            return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_LAST_SNAPSHOT_TIME), AS.When(sv.snapshot.time))
+        end
         local copied = AS.CopiedHere()
-        local id = copied < sv.snapshot.time and SI_FURYSACCOUNTSYNC_SNAPSHOT_TIME_COPIED_HERE_A_COPY_IS_WAITING or SI_FURYSACCOUNTSYNC_SNAPSHOT_TIME_COPIED_HERE
+        local id = copied < sv.snapshot.time and SI_FURYSACCOUNTSYNC_SNAPSHOT_TIME_COPIED_HERE_A_COPY_IS_WAITING
+            or SI_FURYSACCOUNTSYNC_SNAPSHOT_TIME_COPIED_HERE
         return zo_strformat(GetString(id), AS.When(sv.snapshot.time), AS.When(copied))
     end,
     tip = GetString(SI_FURYSACCOUNTSYNC_WHEN_THE_MAIN_LAST_TOOK_A),

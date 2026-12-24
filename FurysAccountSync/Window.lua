@@ -7,9 +7,12 @@ local partBoxes = {}
 
 -- What Load build puts on the character: one tickbox each, next to the Load build button.
 local PARTS = {
-    { key = "skills", text = GetString(SI_FURYSACCOUNTSYNC_SKILL_BARS),    x = 130, tip = GetString(SI_FURYSACCOUNTSYNC_LOAD_THE_FIVE_SKILLS_AND_THE) },
-    { key = "cp",    text = GetString(SI_LIBFURY_W_CHAMPION_STARS), x = 260, tip = GetString(SI_FURYSACCOUNTSYNC_SLOT_THE_BUILD_S_CHAMPION_STARS) },
-    { key = "quick", text = GetString(SI_FURYSACCOUNTSYNC_QUICKSLOTS_2),     x = 420, tip = GetString(SI_FURYSACCOUNTSYNC_PUT_THE_BUILD_S_POTIONS_FOOD) },
+    { key = "skills", text = GetString(SI_FURYSACCOUNTSYNC_SKILL_BARS),    x = 130,
+        tip = GetString(SI_FURYSACCOUNTSYNC_LOAD_THE_FIVE_SKILLS_AND_THE) },
+    { key = "cp",    text = GetString(SI_LIBFURY_W_CHAMPION_STARS), x = 260,
+        tip = GetString(SI_FURYSACCOUNTSYNC_SLOT_THE_BUILD_S_CHAMPION_STARS) },
+    { key = "quick", text = GetString(SI_FURYSACCOUNTSYNC_QUICKSLOTS_2),     x = 420,
+        tip = GetString(SI_FURYSACCOUNTSYNC_PUT_THE_BUILD_S_POTIONS_FOOD) },
     { key = "gear",  text = GetString(SI_LIBFURY_W_GEAR),           x = 550, tip = GetString(SI_FURYSACCOUNTSYNC_PUT_ON_THE_BUILD_S_ARMOR) },
 }
 local chosenBuild
@@ -61,7 +64,9 @@ end
 local function StatusLine()
     local sv = AS.SV()
     local me = GetDisplayName()
-    if not sv.main then return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_ACCOUNT_NO_MAIN_ACCOUNT_CHOSEN_YET), me) end
+    if not sv.main then
+        return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_ACCOUNT_NO_MAIN_ACCOUNT_CHOSEN_YET), me)
+    end
     if AS.IsMain() then return zo_strformat(GetString(SI_FURYSACCOUNTSYNC_ACCOUNT_MAIN_ACCOUNT), me) end
     local mode = AS.AccountRecord().mode
     local id = (mode == "auto" and SI_FURYSACCOUNTSYNC_ACCOUNT_COPIES_FROM_MAIN_BY_ITSELF)
@@ -140,7 +145,8 @@ local function FirstRole()
     return "mode"
 end
 
-local MODE_TEXT = { off = GetString(SI_FURYSACCOUNTSYNC_AT_LOGIN_OFF), ask = GetString(SI_FURYSACCOUNTSYNC_AT_LOGIN_ASK_ME), auto = GetString(SI_FURYSACCOUNTSYNC_AT_LOGIN_AUTOMATIC) }
+local MODE_TEXT = { off = GetString(SI_FURYSACCOUNTSYNC_AT_LOGIN_OFF), ask = GetString(SI_FURYSACCOUNTSYNC_AT_LOGIN_ASK_ME),
+    auto = GetString(SI_FURYSACCOUNTSYNC_AT_LOGIN_AUTOMATIC) }
 local MODE_NEXT = { off = "ask", ask = "auto", auto = "off" }
 local MODE_SAID = {
     off  = GetString(SI_FURYSACCOUNTSYNC_AT_LOGIN_THIS_ACCOUNT_NOW_DOES),

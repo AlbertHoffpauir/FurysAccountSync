@@ -173,7 +173,9 @@ local function ResolveSkill(abilityId)
     local progression = SKILLS_DATA_MANAGER:GetProgressionDataByAbilityId(abilityId)
     if not progression then return nil, GetString(SI_FURYSACCOUNTSYNC_SCRIBED_OR_UNKNOWN) end
     local skill = progression:GetSkillData()
-    if not skill or not skill:IsPurchased() then return nil, GetString(SI_FURYSACCOUNTSYNC_NOT_UNLOCKED_HERE) end
+    if not skill or not skill:IsPurchased() then
+        return nil, GetString(SI_FURYSACCOUNTSYNC_NOT_UNLOCKED_HERE)
+    end
     local current = skill:GetCurrentProgressionData()
     if current and current ~= progression then
         return current:GetAbilityId(), GetString(SI_FURYSACCOUNTSYNC_YOUR_OWN_MORPH)
@@ -192,7 +194,8 @@ end
 local function OnChampionResult(_, result)
     EVENT_MANAGER:UnregisterForEvent(AS.name .. "Builds", EVENT_CHAMPION_PURCHASE_RESULT)
     if result ~= CHAMPION_PURCHASE_SUCCESS then
-        AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THE_GAME_DIDN_T_TAKE_THE_CHAMPION_STARS), GetString("SI_CHAMPIONPURCHASERESULT", result)))
+        AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THE_GAME_DIDN_T_TAKE_THE_CHAMPION_STARS),
+            GetString("SI_CHAMPIONPURCHASERESULT", result)))
     end
 end
 
@@ -227,7 +230,10 @@ local function PlanBar(build, job, category)
         if abilityId > 0 then useId, note = ResolveSkill(abilityId) end
         if useId then
             slotted = slotted + 1
-            if note then Skip(job, zo_strformat(GetString(SI_FURYSACCOUNTSYNC_SKILL_SLOTTED_INSTEAD), AbilityName(abilityId), note, AbilityName(useId))) end
+            if note then
+                Skip(job,
+                    zo_strformat(GetString(SI_FURYSACCOUNTSYNC_SKILL_SLOTTED_INSTEAD), AbilityName(abilityId), note, AbilityName(useId)))
+            end
             job.steps[#job.steps + 1] = function() hotbar:AssignSkillToSlotByAbilityId(slot, useId) end
         elseif abilityId > 0 then
             Skip(job, AbilityName(abilityId) .. ": " .. note)
@@ -241,7 +247,8 @@ local function PlanQuickslot(job, slot, q)
     if q.kind == "item" then
         local bagSlot = FindItem(q.id)
         if not bagSlot then
-            Skip(job, zo_strformat(GetString(SI_FURYSACCOUNTSYNC_ITEM_NOT_IN_THIS_CHARACTER_S_BAG), zo_strformat("<<t:1>>", q.link or "item")))
+            Skip(job,
+                zo_strformat(GetString(SI_FURYSACCOUNTSYNC_ITEM_NOT_IN_THIS_CHARACTER_S_BAG), zo_strformat("<<t:1>>", q.link or "item")))
             return 0
         end
         job.steps[#job.steps + 1] = function()
@@ -288,7 +295,9 @@ local function PlanStars(build, job)
         if usable then
             stars[#stars + 1] = { slot, starId }
         elseif starId > 0 then
-            Skip(job, zo_strformat(GetString(SI_FURYSACCOUNTSYNC_STAR_NAME_NOT_UNLOCKED_HERE), zo_strformat("<<C:1>>", GetChampionSkillName(starId))))
+            Skip(job,
+                zo_strformat(GetString(SI_FURYSACCOUNTSYNC_STAR_NAME_NOT_UNLOCKED_HERE),
+                    zo_strformat("<<C:1>>", GetChampionSkillName(starId))))
         end
     end
     return stars
@@ -352,7 +361,8 @@ function AS.LoadBuild(name)
 
     AS.Msg(string.format(GetString(SI_FURYSACCOUNTSYNC_LOADING_BUILD), name, table.concat(report, ", ")))
     RunSteps(steps, function()
-        local lines = { string.format(GetString(SI_FURYSACCOUNTSYNC_LOADED_BUILD), name) .. "  |c" .. AS.Theme.HEX.TEXT .. table.concat(report, ", ") .. "|r", "" }
+        local lines = { string.format(GetString(SI_FURYSACCOUNTSYNC_LOADED_BUILD), name) .. "  |c" .. AS.Theme.HEX.TEXT
+            .. table.concat(report, ", ") .. "|r", "" }
         if #skipped == 0 then
             lines[#lines + 1] = GetString(SI_FURYSACCOUNTSYNC_EVERYTHING_FIT)
         else

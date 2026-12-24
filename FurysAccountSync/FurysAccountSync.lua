@@ -7,7 +7,7 @@
 FurysAccountSync = {
     name        = "FurysAccountSync",
     title       = "Fury's Account Sync",
-    version     = "2026.12.23.04",
+    version     = "2026.12.23.05",
     toolUrl     = "https://github.com/AlbertHoffpauir/FurysAccountSync",
     SCENE       = "FurysAccountSync_Scene",
 }
@@ -496,7 +496,8 @@ function AS.Plan(gameOnly, skipAddons, keysOnly, settingsOnly)
     if what.chat and snap.chat then
         local c = snap.chat
         local differs = (c.fontSize ~= KEYBOARD_CHAT_SYSTEM:GetFontSizeFromSetting())
-                     or (math.abs((c.minAlpha or 0) - KEYBOARD_CHAT_SYSTEM:GetMinAlpha()) > 0.002)   -- saved numbers come back with fewer digits
+                     or (math.abs((c.minAlpha
+                         or 0) - KEYBOARD_CHAT_SYSTEM:GetMinAlpha()) > 0.002)   -- saved numbers come back with fewer digits
         for category, rgb in pairs(c.colors or {}) do
             local r, g, b = GetChatCategoryColor(category)
             if r and (math.abs(r - rgb[1]) > 0.002 or math.abs(g - rgb[2]) > 0.002 or math.abs(b - rgb[3]) > 0.002) then
@@ -528,7 +529,8 @@ end
 local C_HEAD, C_TEXT, C_SUB, C_MUTED, C_GOOD, C_WARN = "", "", "", "", "", ""
 local function SetTextColors()
     local H = AS.Theme.HEX
-    C_HEAD, C_TEXT, C_SUB, C_MUTED, C_GOOD, C_WARN = "|c" .. H.BLUE, "|c" .. H.TEXT, "|c" .. H.SUB, "|c" .. H.MUTED, "|c" .. H.GOOD, "|c" .. H.WARN
+    C_HEAD, C_TEXT, C_SUB, C_MUTED, C_GOOD, C_WARN = "|c" .. H.BLUE, "|c" .. H.TEXT, "|c" .. H.SUB, "|c" .. H.MUTED, "|c" .. H.GOOD, "|c"
+        .. H.WARN
 end
 
 local function ActionLabel(actionName)
@@ -539,7 +541,9 @@ end
 
 local function KeyLabel(e)
     local label = ActionLabel(e[10])
-    if e[4] > 1 then label = zo_strformat(GetString(SI_FURYSACCOUNTSYNC_ACTION_KEY_N), label, tostring(e[4])) end
+    if e[4] > 1 then
+        label = zo_strformat(GetString(SI_FURYSACCOUNTSYNC_ACTION_KEY_N), label, tostring(e[4]))
+    end
     return label
 end
 
@@ -550,14 +554,20 @@ local function KeyLines(plan, add)
     for _, list in ipairs({ plan.bind, plan.steal, plan.unbind }) do
         for _, e in ipairs(list) do
             if shown < 60 then
-                local keyText = (e[5] and e[5] ~= 0) and ZO_Keybindings_GetBindingStringFromKeys(e[5], e[6], e[7], e[8], e[9]) or GetString(SI_FURYSACCOUNTSYNC_NOT_BOUND)
-                local why = e.takenBy and ("  " .. C_MUTED .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THE_MAIN_USES_ITS_KEY_FOR_ACTION), ActionLabel(e.takenBy))) or ""
+                local keyText = (e[5] and e[5] ~= 0) and ZO_Keybindings_GetBindingStringFromKeys(e[5], e[6], e[7], e[8], e[9])
+                    or GetString(SI_FURYSACCOUNTSYNC_NOT_BOUND)
+                local why = e.takenBy
+                    and ("  " .. C_MUTED
+                        .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THE_MAIN_USES_ITS_KEY_FOR_ACTION), ActionLabel(e.takenBy)))
+                    or ""
                 add("  " .. C_TEXT .. KeyLabel(e) .. "|r  " .. C_MUTED .. "> |r" .. C_TEXT .. keyText .. "|r" .. why)
             end
             shown = shown + 1
         end
     end
-    if shown > 60 then add("  " .. C_MUTED .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_AND_N_MORE), tostring(shown - 60))) end
+    if shown > 60 then
+        add("  " .. C_MUTED .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_AND_N_MORE), tostring(shown - 60)))
+    end
 end
 
 local function PlanLines(plan, add)
@@ -581,7 +591,9 @@ local function PlanLines(plan, add)
     if #plan.addons > 0 then
         add(C_HEAD .. GetString(SI_FURYSACCOUNTSYNC_ADDON_SETTINGS) .. C_MUTED .. "(" .. #plan.addons .. ")|r")
         for _, e in ipairs(plan.addons) do
-            local detail = e.added and (GetString(SI_FURYSACCOUNTSYNC_NONE_HERE_YET)) or (e.parts == 1 and (GetString(SI_FURYSACCOUNTSYNC_N1_PART_DIFFERS)) or zo_strformat(GetString(SI_FURYSACCOUNTSYNC_N_PARTS_DIFFER), tostring(e.parts)))
+            local detail = e.added and (GetString(SI_FURYSACCOUNTSYNC_NONE_HERE_YET))
+                or (e.parts == 1 and (GetString(SI_FURYSACCOUNTSYNC_N1_PART_DIFFERS))
+                    or zo_strformat(GetString(SI_FURYSACCOUNTSYNC_N_PARTS_DIFFER), tostring(e.parts)))
             local name = e.name
             if e.profile ~= "Default" then name = name .. " (" .. tostring(e.profile) .. ")" end
             add("  " .. C_TEXT .. name .. "|r  " .. C_MUTED .. detail .. "|r")
@@ -732,7 +744,9 @@ local function FinishApply(snap, plan, finished, secondTry, auto)
     rec.last = { time = GetTimeStamp(), char = GetUnitName("player"), settings = #plan.settings, keybinds = keys,
                  chat = plan.chat, addons = addons, layout = layout, left = left, finished = finished }
 
-    local summary = string.format(GetString(plan.chat and SI_FURYSACCOUNTSYNC_N_GAME_SETTINGS_N_KEYBINDS_CHAT_LOOK or SI_FURYSACCOUNTSYNC_N_GAME_SETTINGS_N_KEYBINDS), #plan.settings, keys)
+    local summary = string.format(GetString(plan.chat and SI_FURYSACCOUNTSYNC_N_GAME_SETTINGS_N_KEYBINDS_CHAT_LOOK
+            or SI_FURYSACCOUNTSYNC_N_GAME_SETTINGS_N_KEYBINDS),
+        #plan.settings, keys)
     if addons == 1 then
         summary = summary .. GetString(SI_FURYSACCOUNTSYNC_SETTINGS_OF_1_ADDON)
     elseif addons > 1 then
@@ -758,14 +772,18 @@ local function FinishApply(snap, plan, finished, secondTry, auto)
                 AS.Inbox(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_COPIED_FROM_ACCOUNT_SUMMARY), snap.by, summary), "good")
             end
         end
-        add(C_GOOD .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_COPIED_FROM_ACCOUNT_TO_CHARACTER), snap.by, GetUnitName("player"), summary) .. "|r")
+        add(C_GOOD .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_COPIED_FROM_ACCOUNT_TO_CHARACTER), snap.by, GetUnitName("player"), summary)
+            .. "|r")
     else
         AS.Msg(GetString(SI_FURYSACCOUNTSYNC_COMBAT_STARTED_SO_THE_KEYBINDS_STOPPED), nil, auto and "imp" or nil)
-        if auto then AS.Inbox(GetString(SI_FURYSACCOUNTSYNC_COMBAT_STARTED_SO_THE_KEYBINDS_STOPPED), "warn") end
+        if auto then
+            AS.Inbox(GetString(SI_FURYSACCOUNTSYNC_COMBAT_STARTED_SO_THE_KEYBINDS_STOPPED), "warn")
+        end
         add(C_WARN .. GetString(SI_FURYSACCOUNTSYNC_COMBAT_STARTED_SO_THE_KEYBINDS_STOPPED_2))
     end
     if plan.keysMissing > 0 then
-        AS.Msg(string.format(GetString(SI_FURYSACCOUNTSYNC_KEYBINDS_BELONG_TO_ADDONS_THAT_AREN), plan.keysMissing), nil, auto and "minor" or nil)
+        AS.Msg(string.format(GetString(SI_FURYSACCOUNTSYNC_KEYBINDS_BELONG_TO_ADDONS_THAT_AREN), plan.keysMissing), nil, auto and "minor"
+            or nil)
     end
     add("")
     PlanLines(plan, add)
@@ -876,7 +894,9 @@ function AS.CopyKeysNow(auto, whenDone)
     local from = AS.MainCharName() or GetString(SI_FURYSACCOUNTSYNC_THE_MAIN_CHARACTER)
     if keys == 0 then
         rec.chars[GetCurrentCharacterId()] = snap.time
-        if not auto then AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THIS_CHARACTER_ALREADY_HAS_THE_SAME_KEYBINDS), from)) end
+        if not auto then
+            AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THIS_CHARACTER_ALREADY_HAS_THE_SAME_KEYBINDS), from))
+        end
         whenDone()
         return true
     end
@@ -912,7 +932,8 @@ function AS.CopyKeysNow(auto, whenDone)
             end
         end
         if plan.keysMissing > 0 then
-            AS.Msg(string.format(GetString(SI_FURYSACCOUNTSYNC_KEYBINDS_BELONG_TO_ADDONS_THAT_AREN), plan.keysMissing), nil, auto and "minor" or nil)
+            AS.Msg(string.format(GetString(SI_FURYSACCOUNTSYNC_KEYBINDS_BELONG_TO_ADDONS_THAT_AREN), plan.keysMissing), nil, auto and "minor"
+                or nil)
         end
         AS.RefreshWindow()
         whenDone()
@@ -946,14 +967,21 @@ function AS.CopySettingsHere(auto)
     local from = AS.MainCharName() or GetString(SI_FURYSACCOUNTSYNC_THE_MAIN_CHARACTER)
     local count = #plan.settings
     if count == 0 and not plan.chat then
-        if not auto then AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THIS_CHARACTER_S_GAME_SETTINGS_ALREADY_MATCH), from)) end
+        if not auto then
+            AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THIS_CHARACTER_S_GAME_SETTINGS_ALREADY_MATCH), from))
+        end
         return true
     end
     SetSettingsAndChat(plan, function()
         local parts = {}
-        if count > 0 then parts[#parts + 1] = count == 1 and GetString(SI_FURYSACCOUNTSYNC_N1_GAME_SETTING) or string.format(GetString(SI_FURYSACCOUNTSYNC_N_GAME_SETTINGS), count) end
+        if count > 0 then
+            parts[#parts + 1] = count == 1 and GetString(SI_FURYSACCOUNTSYNC_N1_GAME_SETTING)
+                or string.format(GetString(SI_FURYSACCOUNTSYNC_N_GAME_SETTINGS), count)
+        end
         if plan.chat then parts[#parts + 1] = GetString(SI_FURYSACCOUNTSYNC_CHAT_LOOK_2) end
-        AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_COPIED_LIST_FROM_CHARACTER), table.concat(parts, GetString(SI_LIST_AND_SEPARATOR)), from), nil, auto and "minor" or nil)
+        AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_COPIED_LIST_FROM_CHARACTER), table.concat(parts, GetString(SI_LIST_AND_SEPARATOR)),
+                from),
+            nil, auto and "minor" or nil)
         AS.RefreshWindow()
     end)
     return true
@@ -982,7 +1010,9 @@ function AS.CopyLayoutHere(auto)
     end
     local list = AS.MainLayoutPlan()
     if #list == 0 then
-        if not auto then AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THIS_CHARACTER_S_CHAT_WINDOW_AND_METERS), from)) end
+        if not auto then
+            AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THIS_CHARACTER_S_CHAT_WINDOW_AND_METERS), from))
+        end
         return true
     end
     AS.CopyMainLayout(list)
@@ -1043,7 +1073,8 @@ function AS.UndoOne(typed)
         if #names == 0 then
             AS.Msg(GetString(SI_FURYSACCOUNTSYNC_THERE_IS_NOTHING_TO_UNDO_ON_2))
         else
-            AS.Msg(string.format(GetString(SI_FURYSACCOUNTSYNC_TYPED_ISN_T_ONE_OF_THE_ADDONS), zo_strtrim(typed or ""), table.concat(names, ", ")))
+            AS.Msg(string.format(GetString(SI_FURYSACCOUNTSYNC_TYPED_ISN_T_ONE_OF_THE_ADDONS), zo_strtrim(typed or ""),
+                table.concat(names, ", ")))
         end
         return false
     end
@@ -1144,7 +1175,8 @@ local function StepsText()
     add("")
     add(mark(done2) .. C_TEXT .. GetString(SI_FURYSACCOUNTSYNC_N2_TAKE_A_SNAPSHOT_ON_THE))
     if done2 then
-        add("            " .. C_SUB .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_TAKEN_TIME_ON_CHARACTER), AS.When(snap.time), snap.char or "?"))
+        add("            " .. C_SUB
+            .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_TAKEN_TIME_ON_CHARACTER), AS.When(snap.time), snap.char or "?"))
     elseif isMain then
         add("            " .. C_SUB .. GetString(SI_FURYSACCOUNTSYNC_PRESS_TAKE_SNAPSHOT_ABOVE_IT_SAVES))
     elseif done1 then
@@ -1180,7 +1212,8 @@ function AS.AccountLines(add)
     add(C_HEAD .. GetString(SI_FURYSACCOUNTSYNC_YOUR_OTHER_ACCOUNTS) .. C_MUTED .. "(" .. #names .. ")|r")
     for _, account in ipairs(names) do
         local rec = SV.accounts[account]
-        local mode = (rec.mode == "auto" and GetString(SI_FURYSACCOUNTSYNC_AUTOMATIC)) or (rec.mode == "ask" and GetString(SI_FURYSACCOUNTSYNC_ASK_ME)) or GetString(SI_FURYSACCOUNTSYNC_OFF)
+        local mode = (rec.mode == "auto" and GetString(SI_FURYSACCOUNTSYNC_AUTOMATIC))
+            or (rec.mode == "ask" and GetString(SI_FURYSACCOUNTSYNC_ASK_ME)) or GetString(SI_FURYSACCOUNTSYNC_OFF)
         local current = 0
         for _, copiedAt in pairs(rec.chars or {}) do
             if copiedAt >= snap.time then current = current + 1 end
@@ -1189,7 +1222,9 @@ function AS.AccountLines(add)
         if (rec.applied or 0) == 0 then
             state = C_MUTED .. GetString(SI_FURYSACCOUNTSYNC_HAS_NEVER_COPIED)
         elseif current > 0 then
-            state = C_GOOD .. (current == 1 and GetString(SI_FURYSACCOUNTSYNC_N1_CHARACTER_HAS_THIS_SNAPSHOT) or string.format(GetString(SI_FURYSACCOUNTSYNC_N_CHARACTERS_HAVE_THIS_SNAPSHOT), current))
+            state = C_GOOD
+                .. (current == 1 and GetString(SI_FURYSACCOUNTSYNC_N1_CHARACTER_HAS_THIS_SNAPSHOT)
+                    or string.format(GetString(SI_FURYSACCOUNTSYNC_N_CHARACTERS_HAVE_THIS_SNAPSHOT), current))
         else
             state = C_WARN .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_BEHIND_LAST_COPIED_THE_SNAPSHOT_OF_TIME), AS.When(rec.applied))
         end
@@ -1209,7 +1244,9 @@ local function MainChangeLines(add)
         add(C_GOOD .. GetString(SI_FURYSACCOUNTSYNC_THE_SNAPSHOT_IS_UP_TO_DATE))
         return
     end
-    add(C_WARN .. (count == 1 and GetString(SI_FURYSACCOUNTSYNC_N1_THING_HAS_CHANGED_SINCE_THE_SNAPSHOT) or string.format(GetString(SI_FURYSACCOUNTSYNC_N_THINGS_HAVE_CHANGED_SINCE_THE_SNAPSHOT), count)))
+    add(C_WARN
+        .. (count == 1 and GetString(SI_FURYSACCOUNTSYNC_N1_THING_HAS_CHANGED_SINCE_THE_SNAPSHOT)
+            or string.format(GetString(SI_FURYSACCOUNTSYNC_N_THINGS_HAVE_CHANGED_SINCE_THE_SNAPSHOT), count)))
     local shown = 0
     for _, e in ipairs(plan.settings) do
         if shown < 30 then
@@ -1221,15 +1258,21 @@ local function MainChangeLines(add)
     end
     for _, list in ipairs({ plan.bind, plan.unbind }) do
         for _, e in ipairs(list) do
-            if shown < 30 then add("  " .. C_TEXT .. GetString(SI_FURYSACCOUNTSYNC_KEYBIND_2) .. KeyLabel(e) .. "|r") end
+            if shown < 30 then
+                add("  " .. C_TEXT .. GetString(SI_FURYSACCOUNTSYNC_KEYBIND_2) .. KeyLabel(e) .. "|r")
+            end
             shown = shown + 1
         end
     end
     if plan.chat then
-        if shown < 30 then add("  " .. C_TEXT .. GetString(SI_FURYSACCOUNTSYNC_CHAT_COLORS_TEXT_SIZE_OR_FADE)) end
+        if shown < 30 then
+            add("  " .. C_TEXT .. GetString(SI_FURYSACCOUNTSYNC_CHAT_COLORS_TEXT_SIZE_OR_FADE))
+        end
         shown = shown + 1
     end
-    if shown > 30 then add("  " .. C_MUTED .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_AND_N_MORE), tostring(shown - 30))) end
+    if shown > 30 then
+        add("  " .. C_MUTED .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_AND_N_MORE), tostring(shown - 30)))
+    end
     add(C_MUTED .. GetString(SI_FURYSACCOUNTSYNC_THE_GAME_KEEPS_THESE_PER_CHARACTER_SO))
 end
 
@@ -1261,7 +1304,8 @@ function AS.PreviewText()
         add(C_MUTED .. GetString(SI_FURYSACCOUNTSYNC_ADDON_SETTINGS_AND_WINDOW_LAYOUT_AREN_T_PART))
         if steps then
             add("")
-            add(C_WARN .. GetString(SI_FURYSACCOUNTSYNC_NEXT_2) .. C_TEXT .. GetString(SI_FURYSACCOUNTSYNC_LOG_IN_ON_ANOTHER_ACCOUNT_IT_LISTS))
+            add(C_WARN .. GetString(SI_FURYSACCOUNTSYNC_NEXT_2) .. C_TEXT
+                .. GetString(SI_FURYSACCOUNTSYNC_LOG_IN_ON_ANOTHER_ACCOUNT_IT_LISTS))
         end
         return table.concat(lines, "\n")
     end
@@ -1281,7 +1325,9 @@ function AS.PreviewText()
         add(C_GOOD .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THIS_CHARACTER_ALREADY_MATCHES_ACCOUNT), snap.by) .. "|r")
     else
         local count = AS.PlanCount(plan)
-        add(C_HEAD .. (count == 1 and GetString(SI_FURYSACCOUNTSYNC_PRESSING_APPLY_CHANGES_1_THING) or string.format(GetString(SI_FURYSACCOUNTSYNC_PRESSING_APPLY_CHANGES_N_THINGS), count)))
+        add(C_HEAD
+            .. (count == 1 and GetString(SI_FURYSACCOUNTSYNC_PRESSING_APPLY_CHANGES_1_THING)
+                or string.format(GetString(SI_FURYSACCOUNTSYNC_PRESSING_APPLY_CHANGES_N_THINGS), count)))
     end
     add("")
     PlanLines(plan, add)
@@ -1293,7 +1339,8 @@ function AS.PreviewText()
         AS.When(AS.CopiedHere())))
     add(C_MUTED .. GetString(SI_FURYSACCOUNTSYNC_THE_GAME_KEEPS_SETTINGS_KEYBINDS_AND_2))
     if #plan.addons > 0 then
-        add(GetString(SI_FURYSACCOUNTSYNC_WARNING_COPYING_ADDON_SETTINGS_CAN_BREAK) .. C_WARN .. GetString(SI_FURYSACCOUNTSYNC_SOME_ADDONS_KEEP_THINGS_THAT_BELONG_TO))
+        add(GetString(SI_FURYSACCOUNTSYNC_WARNING_COPYING_ADDON_SETTINGS_CAN_BREAK) .. C_WARN
+            .. GetString(SI_FURYSACCOUNTSYNC_SOME_ADDONS_KEEP_THINGS_THAT_BELONG_TO))
     end
     if ReloadCount(plan) > 0 then
         add(C_WARN .. GetString(SI_FURYSACCOUNTSYNC_COPYING_ADDON_SETTINGS_OR_WINDOW_LAYOUT) .. C_MUTED ..
@@ -1308,7 +1355,9 @@ function AS.PreviewText()
             if not AS.IsPicked(name) and type(_G[name]) == "table" then unticked = unticked + 1 end
         end
         if unticked > 0 then
-            add(C_MUTED .. (unticked == 1 and GetString(SI_FURYSACCOUNTSYNC_N1_MORE_ADDON_IS_ON_THE_LIST) or string.format(GetString(SI_FURYSACCOUNTSYNC_N_MORE_ADDONS_ARE_ON_THE_LIST), unticked)))
+            add(C_MUTED
+                .. (unticked == 1 and GetString(SI_FURYSACCOUNTSYNC_N1_MORE_ADDON_IS_ON_THE_LIST)
+                    or string.format(GetString(SI_FURYSACCOUNTSYNC_N_MORE_ADDONS_ARE_ON_THE_LIST), unticked)))
         end
         local skipped = {}
         for _, name in ipairs(AS.UnlistedAddons()) do
@@ -1316,7 +1365,9 @@ function AS.PreviewText()
         end
         if #skipped > 0 then
             add("")
-            add(C_WARN .. (#skipped == 1 and GetString(SI_FURYSACCOUNTSYNC_NOT_COPIED_1_RUNNING_ADDON) or string.format(GetString(SI_FURYSACCOUNTSYNC_NOT_COPIED_N_RUNNING_ADDONS), #skipped)))
+            add(C_WARN
+                .. (#skipped == 1 and GetString(SI_FURYSACCOUNTSYNC_NOT_COPIED_1_RUNNING_ADDON)
+                    or string.format(GetString(SI_FURYSACCOUNTSYNC_NOT_COPIED_N_RUNNING_ADDONS), #skipped)))
             add("  " .. C_TEXT .. table.concat(skipped, ", ") .. "|r")
             add(C_MUTED .. GetString(SI_FURYSACCOUNTSYNC_THESE_ARE_SAVED_DATA_NAMES_THIS_ADDON))
         end
@@ -1357,7 +1408,10 @@ local function OnFirstActivation()
         return
     elseif reloaded then
         local last = rec.last
-        if last and last.summary then AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_COPIED_FROM_ACCOUNT_SUMMARY), tostring(SV.main), last.summary), nil, reloaded ~= "manual" and "minor" or nil) end
+        if last and last.summary then
+            AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_COPIED_FROM_ACCOUNT_SUMMARY), tostring(SV.main), last.summary), nil,
+                reloaded ~= "manual" and "minor" or nil)
+        end
         if reloaded == "manual" and rec.report then
             AS.OpenWindow()
         end
@@ -1430,7 +1484,9 @@ local function Slash(arg)
     elseif arg == "" then
         AS.ToggleWindow()
     else
-        if arg ~= "help" then AS.Msg(string.format(GetString(SI_FURYSACCOUNTSYNC_FAS_TYPED_ISN_T_A_COMMAND), arg)) end
+        if arg ~= "help" then
+            AS.Msg(string.format(GetString(SI_FURYSACCOUNTSYNC_FAS_TYPED_ISN_T_A_COMMAND), arg))
+        end
         AS.Msg(zo_strformat(GetString(SI_LIBFURY_W_N_VN_COMMANDS), AS.title, AS.version))
         AS.Msg(GetString(SI_FURYSACCOUNTSYNC_FAS_OPEN_THE_WINDOW_ALSO_ON))
         AS.Msg(GetString(SI_FURYSACCOUNTSYNC_FAS_START_THE_START_HERE_GUIDE))

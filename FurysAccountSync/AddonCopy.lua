@@ -481,7 +481,9 @@ function AS.SeedCopies()
     for _, part in ipairs(AS.LayoutPlan()) do
         local from, _, undoKey = LayoutNodes(part)
         local old = undo.layouts and undo.layouts[undoKey]
-        if from and type(old) == "table" and old[part.key] ~= nil then RememberCopy(LayoutKey(part), from[part.key]) end
+        if from and type(old) == "table" and old[part.key] ~= nil then
+            RememberCopy(LayoutKey(part), from[part.key])
+        end
     end
 end
 
@@ -496,7 +498,11 @@ local function RestoreItem(item, me)
     if item.harvest then
         local accounts = type(root) == "table" and root.account
         if type(accounts) ~= "table" then return false end
-        if type(item.old) == "table" then accounts[BareName(me)] = item.old else accounts[BareName(me)] = nil end
+        if type(item.old) == "table" then
+            accounts[BareName(me)] = item.old
+        else
+            accounts[BareName(me)] = nil
+        end
         return true
     end
     local profile = type(root) == "table" and root[item.profile]
