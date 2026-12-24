@@ -198,3 +198,7 @@
 ## 许可证
 
 许可证：根据 [PolyForm Noncommercial License 1.0.0](LICENSE)，可免费用于非商业目的的使用和分享。出售它或任何其他商业用途都需要我另行授权：请在 GitHub 上提交 issue，或在 ESOUI 上给我发私信。
+
+## Disclaimer
+
+This Add-on is not created by, affiliated with or sponsored by ZeniMax Media Inc. or its affiliates. The Elder Scrolls® and related logos are registered trademarks or trademarks of ZeniMax Media Inc. in the United States and/or other countries. All rights reserved.

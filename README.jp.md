@@ -198,3 +198,7 @@ Fury's Armory Toolset がない場合は、Account Sync の設定で **キャラ
 ## ライセンス
 
 ライセンス: [PolyForm Noncommercial License 1.0.0](LICENSE) のもと、非商用目的で自由に使用・共有できます。販売やその他の商用利用には、私からの別のライセンスが必要です: GitHub でここに issue を開くか、ESOUI で私にプライベートメッセージを送ってください。
+
+## Disclaimer
+
+This Add-on is not created by, affiliated with or sponsored by ZeniMax Media Inc. or its affiliates. The Elder Scrolls® and related logos are registered trademarks or trademarks of ZeniMax Media Inc. in the United States and/or other countries. All rights reserved.

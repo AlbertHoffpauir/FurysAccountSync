@@ -256,6 +256,7 @@ function AS.OpenWindow(message)
     local rec = AS.AccountRecord()
     local report = rec.report
     rec.report = nil
+    if type(report) == "table" then report = table.concat(report, "\n") end
     Refresh(report)
     AS.WalkthroughIfPending()   -- Start here, the first time on a new install
 end

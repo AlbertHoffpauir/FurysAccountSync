@@ -7,7 +7,7 @@
 FurysAccountSync = {
     name        = "FurysAccountSync",
     title       = "Fury's Account Sync",
-    version     = "2026.12.23.05",
+    version     = "2026.12.23.06",
     toolUrl     = "https://github.com/AlbertHoffpauir/FurysAccountSync",
     SCENE       = "FurysAccountSync_Scene",
 }
@@ -800,8 +800,9 @@ local function FinishApply(snap, plan, finished, secondTry, auto)
     add(C_MUTED .. GetString(SI_FURYSACCOUNTSYNC_THE_GAME_KEEPS_SETTINGS_KEYBINDS_AND_CHAT))
     local report = table.concat(lines, "\n")
     if addons + layout > 0 then
-        -- the reload clears the window, so the report is kept and shown again afterwards
-        rec.report = report
+        -- The reload clears the window, so the report is kept and shown again afterwards. Kept as
+        -- lines: one long saved string can pass the game's limit for a saved string.
+        rec.report = lines
         ReloadSoon(rec, auto)
     end
     AS.RefreshWindow(report)
