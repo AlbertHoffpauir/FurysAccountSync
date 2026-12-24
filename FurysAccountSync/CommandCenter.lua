@@ -9,6 +9,14 @@ local ADDON = AS.Theme.MENU_NAME
 
 -- D4a: accounts out of sync. On the main: the other accounts where no character has copied the
 -- latest snapshot. On another account: this character, when it hasn't copied it yet.
+local function CopiedSince(rec, time)
+    local current = false
+    for _, copiedAt in pairs(rec.chars or {}) do
+        if copiedAt >= time then current = true end
+    end
+    return current
+end
+
 local function Behind()
     local sv = AS.SV()
     local snap = sv.snapshot
@@ -17,13 +25,8 @@ local function Behind()
     if AS.IsMain() then
         for account, rec in pairs(sv.accounts) do
             -- Hidden accounts are left out in Stealth mode (LibFury)
-            if account ~= sv.main and type(rec) == "table" and not AS.Theme.HiddenAccount(account) then
-                local current = false
-                for _, copiedAt in pairs(rec.chars or {}) do
-                    if copiedAt >= snap.time then current = true end
-                end
-                if not current then list[#list + 1] = account end
-            end
+            local mine = account ~= sv.main and type(rec) == "table" and not AS.Theme.HiddenAccount(account)
+            if mine and not CopiedSince(rec, snap.time) then list[#list + 1] = account end
         end
         table.sort(list)
     elseif AS.CopiedHere() < snap.time then

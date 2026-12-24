@@ -167,30 +167,29 @@ function AS.Rule(name)
 end
 
 -- Returns whether the saved variable is copied, and the set of parts that stay as they are.
+-- The kept parts as a tree: { key = true } keeps that part, { key = { ... } } goes one step in.
+local function KeepTree(keep)
+    local tree = {}
+    for _, path in ipairs(keep) do
+        local node, steps = tree, {}
+        for step in string.gmatch(path, "[^%.]+") do steps[#steps + 1] = step end
+        for i = 1, #steps - 1 do
+            if type(node[steps[i]]) ~= "table" then node[steps[i]] = {} end
+            node = node[steps[i]]
+        end
+        if #steps > 0 then node[steps[#steps]] = true end
+    end
+    return tree
+end
+
 function AS.CopyRule(name)
     local rule = AS.Rule(name)
     -- addons the player added in the settings are copied whole
     if rule == nil and AS.SV().extra[name] then return true, {} end
     if rule == "settings" then return true, {} end
     if type(rule) == "table" then
-        -- The kept parts as a tree: { key = true } keeps that part, { key = { ... } } goes one step
-        -- in. Worked out once per rule.
-        if not rule.tree then
-            local tree = {}
-            for _, path in ipairs(rule.keep) do
-                local node, steps = tree, {}
-                for step in string.gmatch(path, "[^%.]+") do steps[#steps + 1] = step end
-                for i, step in ipairs(steps) do
-                    if i == #steps then
-                        node[step] = true
-                    else
-                        if type(node[step]) ~= "table" then node[step] = {} end
-                        node = node[step]
-                    end
-                end
-            end
-            rule.tree = tree
-        end
+        -- Worked out once per rule.
+        if not rule.tree then rule.tree = KeepTree(rule.keep) end
         return true, rule.tree
     end
     return false, {}

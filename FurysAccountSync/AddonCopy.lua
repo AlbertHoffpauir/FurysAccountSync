@@ -88,16 +88,13 @@ local function Merge(main, mine, keep, depth)
         return Copy(main, depth)
     end
     local out = {}
-    if type(main) == "table" then
-        for k, v in pairs(main) do
-            local sub = SubKeep(keep, k)
-            if sub ~= true then
-                if type(sub) == "table" and type(v) == "table" and depth < 60 then
-                    out[k] = Merge(v, type(mine) == "table" and mine[k] or nil, sub, depth + 1) or {}
-                else
-                    out[k] = Copy(v, depth + 1)
-                end
-            end
+    for k, v in pairs(type(main) == "table" and main or {}) do
+        local sub = SubKeep(keep, k)
+        local deeper = type(sub) == "table" and type(v) == "table" and depth < 60
+        if sub ~= true and deeper then
+            out[k] = Merge(v, type(mine) == "table" and mine[k] or nil, sub, depth + 1) or {}
+        elseif sub ~= true then
+            out[k] = Copy(v, depth + 1)
         end
     end
     if type(mine) == "table" then
@@ -242,6 +239,25 @@ end
 -- Addon settings
 -- Every listed addon that is running here and whose settings differ from the main's:
 -- { name = saved variable, profile = profile key, parts = how many parts differ, added = no settings here yet }
+local function HarvestPlan(list, name, keep, main, me)
+    local _, mainNode, myNode = HarvestNodes(name, main, me)
+    if not mainNode then return end
+    local parts = DiffParts(mainNode, myNode, keep)
+    if parts > 0 and not AlreadyCopied(AddonKey(name, "account"), mainNode, keep) then
+        list[#list + 1] = { name = name, profile = "account", parts = parts, added = (myNode == nil) }
+    end
+end
+
+local function ProfilePlan(list, name, profileKey, profile, keep, main, me)
+    local mainWide = type(profile) == "table" and WideOf(profile, main)
+    if not mainWide then return end
+    local myWide = WideOf(profile, me)
+    local parts = DiffParts(mainWide, myWide, keep)
+    if parts > 0 and not AlreadyCopied(AddonKey(name, profileKey), mainWide, keep) then
+        list[#list + 1] = { name = name, profile = profileKey, parts = parts, added = (myWide == nil) }
+    end
+end
+
 function AS.AddonPlan()
     local list = {}
     local main, me = AS.SV().main, GetDisplayName()
@@ -251,25 +267,10 @@ function AS.AddonPlan()
         copied = copied and AS.IsPicked(name)
         local root = copied and _G[name]
         if copied and IsHarvest(name) then
-            local _, mainNode, myNode = HarvestNodes(name, main, me)
-            if mainNode then
-                local parts = DiffParts(mainNode, myNode, keep)
-                if parts > 0 and not AlreadyCopied(AddonKey(name, "account"), mainNode, keep) then
-                    list[#list + 1] = { name = name, profile = "account", parts = parts, added = (myNode == nil) }
-                end
-            end
+            HarvestPlan(list, name, keep, main, me)
         elseif type(root) == "table" then
             for profileKey, profile in pairs(root) do
-                if type(profile) == "table" then
-                    local mainWide = WideOf(profile, main)
-                    if mainWide then
-                        local myWide = WideOf(profile, me)
-                        local parts = DiffParts(mainWide, myWide, keep)
-                        if parts > 0 and not AlreadyCopied(AddonKey(name, profileKey), mainWide, keep) then
-                            list[#list + 1] = { name = name, profile = profileKey, parts = parts, added = (myWide == nil) }
-                        end
-                    end
-                end
+                ProfilePlan(list, name, profileKey, profile, keep, main, me)
             end
         end
     end
@@ -299,6 +300,19 @@ end
 
 -- Copies the main's settings for everything in the list. What this account had goes into the undo
 -- record. Returns how many were copied.
+-- Returns 1 when the main's HarvestMap data was copied to this account, else 0.
+local function CopyHarvest(e, undo, known, main, me)
+    local accounts, mainNode, myNode = HarvestNodes(e.name, main, me)
+    if not mainNode then return 0 end
+    -- a new table: the running addon keeps writing to the old one until the reload
+    accounts[BareName(me)] = Copy(mainNode)
+    RememberCopy(AddonKey(e.name, e.profile), mainNode, {})
+    if not known then
+        undo.items[#undo.items + 1] = { name = e.name, profile = e.profile, old = myNode or false, harvest = true }
+    end
+    return 1
+end
+
 function AS.CopyAddons(list, undo)
     local sv = AS.SV()
     local main, me = sv.main, GetDisplayName()
@@ -310,16 +324,7 @@ function AS.CopyAddons(list, undo)
         local profile = type(root) == "table" and root[e.profile]
         local mainWide = not IsHarvest(e.name) and type(profile) == "table" and WideOf(profile, main)
         if IsHarvest(e.name) then
-            local accounts, mainNode, myNode = HarvestNodes(e.name, main, me)
-            if mainNode then
-                -- a new table, for the same reason as below
-                accounts[BareName(me)] = Copy(mainNode)
-                RememberCopy(AddonKey(e.name, e.profile), mainNode, {})
-                if not have[e.name .. "/" .. tostring(e.profile)] then
-                    undo.items[#undo.items + 1] = { name = e.name, profile = e.profile, old = myNode or false, harvest = true }
-                end
-                copied = copied + 1
-            end
+            copied = copied + CopyHarvest(e, undo, have[e.name .. "/" .. tostring(e.profile)], main, me)
         elseif mainWide then
             local _, keep = AS.CopyRule(e.name)
             local mine = profile[me]
@@ -462,17 +467,15 @@ function AS.SeedCopies()
     local main = sv.main
     for _, e in ipairs(AS.AddonPlan()) do
         local key = AddonKey(e.name, e.profile)
-        if had[key] then
+        if had[key] and IsHarvest(e.name) then
+            local _, mainNode = HarvestNodes(e.name, main, GetDisplayName())
+            if mainNode then RememberCopy(key, mainNode, {}) end
+        elseif had[key] then
             local _, keep = AS.CopyRule(e.name)
-            if IsHarvest(e.name) then
-                local _, mainNode = HarvestNodes(e.name, main, GetDisplayName())
-                if mainNode then RememberCopy(key, mainNode, {}) end
-            else
-                local root = _G[e.name]
-                local profile = type(root) == "table" and root[e.profile]
-                local mainWide = type(profile) == "table" and WideOf(profile, main)
-                if mainWide then RememberCopy(key, mainWide, keep) end
-            end
+            local root = _G[e.name]
+            local profile = type(root) == "table" and root[e.profile]
+            local mainWide = type(profile) == "table" and WideOf(profile, main)
+            if mainWide then RememberCopy(key, mainWide, keep) end
         end
     end
     for _, part in ipairs(AS.LayoutPlan()) do
@@ -574,7 +577,7 @@ function AS.UndoAddons()
         local to = CharacterNode(me, character)
         if to then
             for key, old in pairs(parts) do
-                if old == false then to[key] = nil else to[key] = old end
+                to[key] = old ~= false and old or nil
                 n = n + 1
             end
         end

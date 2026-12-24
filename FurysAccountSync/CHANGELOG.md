@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.23.04
+- Nothing changes in game. Fifteen functions that nested four to seven levels deep were untangled so the code is easier to read; loading a build and planning a key copy are now made of small named steps.
+
 ## 2026.12.23.03
 - Nothing changes in game. The comments in the code were shortened and tidied; the longer explanations moved to docs/CODE-NOTES.md on GitHub.
 

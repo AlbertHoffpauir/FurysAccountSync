@@ -122,13 +122,9 @@ end
 local function FindGear(link, taken)
     local close
     for slot = 0, GetBagSize(BAG_BACKPACK) - 1 do
-        if not taken[slot] then
-            local have = GetItemLink(BAG_BACKPACK, slot)
-            if have ~= "" then
-                if have == link then return slot end
-                if not close and SameKind(have, link) then close = slot end
-            end
-        end
+        local have = not taken[slot] and GetItemLink(BAG_BACKPACK, slot) or ""
+        if have ~= "" and have == link then return slot end
+        if have ~= "" and not close and SameKind(have, link) then close = slot end
     end
     return close
 end
@@ -216,6 +212,88 @@ local function RunSteps(steps, done)
     nextStep()
 end
 
+local function Skip(job, text)
+    job.skipped[#job.skipped + 1] = text
+end
+
+local function PlanBar(build, job, category)
+    local saved = build.bars and build.bars[category]
+    if not saved then return 0 end
+    local slotted = 0
+    local hotbar = ACTION_BAR_ASSIGNMENT_MANAGER:GetHotbar(category)
+    for slot = FIRST_SKILL, LAST_SKILL do
+        local abilityId = saved[slot] or 0
+        local useId, note
+        if abilityId > 0 then useId, note = ResolveSkill(abilityId) end
+        if useId then
+            slotted = slotted + 1
+            if note then Skip(job, zo_strformat(GetString(SI_FURYSACCOUNTSYNC_SKILL_SLOTTED_INSTEAD), AbilityName(abilityId), note, AbilityName(useId))) end
+            job.steps[#job.steps + 1] = function() hotbar:AssignSkillToSlotByAbilityId(slot, useId) end
+        elseif abilityId > 0 then
+            Skip(job, AbilityName(abilityId) .. ": " .. note)
+        end
+    end
+    return slotted
+end
+
+-- Returns 1 when the quickslot can be filled (the step is queued), else 0 with a skipped line.
+local function PlanQuickslot(job, slot, q)
+    if q.kind == "item" then
+        local bagSlot = FindItem(q.id)
+        if not bagSlot then
+            Skip(job, zo_strformat(GetString(SI_FURYSACCOUNTSYNC_ITEM_NOT_IN_THIS_CHARACTER_S_BAG), zo_strformat("<<t:1>>", q.link or "item")))
+            return 0
+        end
+        job.steps[#job.steps + 1] = function()
+            AS.Call("SelectSlotItem", BAG_BACKPACK, bagSlot, slot, HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
+        end
+        return 1
+    end
+    if q.kind ~= "collectible" then
+        Skip(job, zo_strformat(GetString(SI_FURYSACCOUNTSYNC_QUICKSLOT_ONLY_ITEMS_AND_COLLECTIBLES), tostring(slot)))
+        return 0
+    end
+    if not IsCollectibleUnlocked(q.id) then
+        Skip(job, zo_strformat(GetString(SI_FURYSACCOUNTSYNC_COLLECTIBLE_NOT_OWNED_ON_THIS_ACCOUNT), GetCollectibleName(q.id)))
+        return 0
+    end
+    job.steps[#job.steps + 1] = function()
+        AS.Call("SelectSlotSimpleAction", ACTION_TYPE_COLLECTIBLE, q.id, slot, HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
+    end
+    return 1
+end
+
+-- Returns 1 when the piece is worn already or can be put on from the bag (the step is queued), else 0.
+local function PlanGearSlot(job, g, link, taken)
+    local wearing = GetItemLink(BAG_WORN, g.slot)
+    if wearing == link or (wearing ~= "" and SameKind(wearing, link)) then return 1 end
+    local bagSlot = FindGear(link, taken)
+    if not bagSlot then
+        Skip(job, zo_strformat(GetString(SI_FURYSACCOUNTSYNC_GEAR_SLOT_ITEM_IS_NOT_IN_THIS_BAG), g.name, zo_strformat("<<t:1>>", link)))
+        return 0
+    end
+    taken[bagSlot] = true
+    job.steps[#job.steps + 1] = function() AS.Call("EquipItem", BAG_BACKPACK, bagSlot, g.slot) end
+    for _ = 1, GEAR_WAIT do job.steps[#job.steps + 1] = function() end end
+    return 1
+end
+
+-- The saved stars that can be slotted here, as { slot, starId } pairs.
+local function PlanStars(build, job)
+    local stars = {}
+    for slot = 1, CP_SLOTS do
+        local starId = build.cp[slot] or 0
+        local usable = starId > 0 and GetNumPointsSpentOnChampionSkill(starId) > 0
+            and CanChampionSkillTypeBeSlotted(GetChampionSkillType(starId))
+        if usable then
+            stars[#stars + 1] = { slot, starId }
+        elseif starId > 0 then
+            Skip(job, zo_strformat(GetString(SI_FURYSACCOUNTSYNC_STAR_NAME_NOT_UNLOCKED_HERE), zo_strformat("<<C:1>>", GetChampionSkillName(starId))))
+        end
+    end
+    return stars
+end
+
 function AS.LoadBuild(name)
     local build = AS.SV().builds[name]
     if not build then
@@ -232,59 +310,17 @@ function AS.LoadBuild(name)
         return false
     end
     local steps, report, skipped = {}, {}, {}
-    local function skip(text) skipped[#skipped + 1] = text end
+    local job = { steps = steps, skipped = skipped }
 
     if parts.skills then
         local slotted = 0
-        for _, bar in ipairs(BARS) do
-            local category = bar.category
-            local saved = build.bars and build.bars[category]
-            if saved then
-                local hotbar = ACTION_BAR_ASSIGNMENT_MANAGER:GetHotbar(category)
-                for slot = FIRST_SKILL, LAST_SKILL do
-                    local abilityId = saved[slot] or 0
-                    if abilityId > 0 then
-                        local useId, note = ResolveSkill(abilityId)
-                        if useId then
-                            slotted = slotted + 1
-                            if note then skip(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_SKILL_SLOTTED_INSTEAD), AbilityName(abilityId), note, AbilityName(useId))) end
-                            steps[#steps + 1] = function() hotbar:AssignSkillToSlotByAbilityId(slot, useId) end
-                        else
-                            skip(AbilityName(abilityId) .. ": " .. note)
-                        end
-                    end
-                end
-            end
-        end
+        for _, bar in ipairs(BARS) do slotted = slotted + PlanBar(build, job, bar.category) end
         report[#report + 1] = zo_strformat(GetString(SI_FURYSACCOUNTSYNC_N_SKILLS), tostring(slotted))
     end
 
     if parts.quick and build.quick then
         local placed = 0
-        for slot, q in pairs(build.quick) do
-            if q.kind == "item" then
-                local bagSlot = FindItem(q.id)
-                if bagSlot then
-                    placed = placed + 1
-                    steps[#steps + 1] = function()
-                        AS.Call("SelectSlotItem", BAG_BACKPACK, bagSlot, slot, HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
-                    end
-                else
-                    skip(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_ITEM_NOT_IN_THIS_CHARACTER_S_BAG), zo_strformat("<<t:1>>", q.link or "item")))
-                end
-            elseif q.kind == "collectible" then
-                if IsCollectibleUnlocked(q.id) then
-                    placed = placed + 1
-                    steps[#steps + 1] = function()
-                        AS.Call("SelectSlotSimpleAction", ACTION_TYPE_COLLECTIBLE, q.id, slot, HOTBAR_CATEGORY_QUICKSLOT_WHEEL)
-                    end
-                else
-                    skip(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_COLLECTIBLE_NOT_OWNED_ON_THIS_ACCOUNT), GetCollectibleName(q.id)))
-                end
-            else
-                skip(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_QUICKSLOT_ONLY_ITEMS_AND_COLLECTIBLES), tostring(slot)))
-            end
-        end
+        for slot, q in pairs(build.quick) do placed = placed + PlanQuickslot(job, slot, q) end
         report[#report + 1] = zo_strformat(GetString(SI_FURYSACCOUNTSYNC_N_QUICKSLOTS), tostring(placed))
     end
 
@@ -292,40 +328,14 @@ function AS.LoadBuild(name)
         local worn, taken = 0, {}
         for _, g in ipairs(GEAR_SLOTS) do
             local link = build.gear and build.gear[g.slot]
-            if link then
-                local wearing = GetItemLink(BAG_WORN, g.slot)
-                if wearing == link or (wearing ~= "" and SameKind(wearing, link)) then
-                    worn = worn + 1
-                else
-                    local bagSlot = FindGear(link, taken)
-                    if bagSlot then
-                        taken[bagSlot] = true
-                        worn = worn + 1
-                        steps[#steps + 1] = function() AS.Call("EquipItem", BAG_BACKPACK, bagSlot, g.slot) end
-                        for _ = 1, GEAR_WAIT do steps[#steps + 1] = function() end end
-                    else
-                        skip(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_GEAR_SLOT_ITEM_IS_NOT_IN_THIS_BAG), g.name, zo_strformat("<<t:1>>", link)))
-                    end
-                end
-            end
+            if link then worn = worn + PlanGearSlot(job, g, link, taken) end
         end
-        if not build.gear then skip(GetString(SI_FURYSACCOUNTSYNC_GEAR_THIS_BUILD_WAS_SAVED_BEFORE)) end
+        if not build.gear then Skip(job, GetString(SI_FURYSACCOUNTSYNC_GEAR_THIS_BUILD_WAS_SAVED_BEFORE)) end
         report[#report + 1] = zo_strformat(GetString(SI_FURYSACCOUNTSYNC_N_PIECES_OF_GEAR), tostring(worn))
     end
 
     if parts.cp and build.cp then
-        local stars = {}
-        for slot = 1, CP_SLOTS do
-            local starId = build.cp[slot] or 0
-            if starId > 0 then
-                if GetNumPointsSpentOnChampionSkill(starId) > 0
-                   and CanChampionSkillTypeBeSlotted(GetChampionSkillType(starId)) then
-                    stars[#stars + 1] = { slot, starId }
-                else
-                    skip(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_STAR_NAME_NOT_UNLOCKED_HERE), zo_strformat("<<C:1>>", GetChampionSkillName(starId))))
-                end
-            end
-        end
+        local stars = PlanStars(build, job)
         if #stars > 0 then
             steps[#steps + 1] = function()
                 PrepareChampionPurchaseRequest()
@@ -416,6 +426,24 @@ local function SplitNumbers(text, first)
 end
 
 -- Returns the build's name and the build, or nil and what is wrong with the text.
+local function QuickFromText(build, value)
+    for slot, kind, id in value:gmatch("(%d+):(%a):([%d_%-]+)") do
+        if kind == "i" then
+            local link = FieldsToLink(id)
+            build.quick[tonumber(slot)] = { kind = "item", id = GetItemLinkItemId(link), link = link }
+        elseif kind == "c" then
+            build.quick[tonumber(slot)] = { kind = "collectible", id = tonumber(id) }
+        end
+    end
+end
+
+local function GearFromText(build, value)
+    for index, link in value:gmatch("(%d+):([%d_%-]+)") do
+        local g = GEAR_SLOTS[tonumber(index)]
+        if g then build.gear[g.slot] = FieldsToLink(link) end
+    end
+end
+
 function AS.BuildFromText(text)
     text = zo_strtrim(text or "")
     local fields = {}
@@ -436,19 +464,9 @@ function AS.BuildFromText(text)
         elseif key == "C" then
             build.cp = SplitNumbers(value, 1)
         elseif key == "Q" then
-            for slot, kind, id in value:gmatch("(%d+):(%a):([%d_%-]+)") do
-                if kind == "i" then
-                    local link = FieldsToLink(id)
-                    build.quick[tonumber(slot)] = { kind = "item", id = GetItemLinkItemId(link), link = link }
-                elseif kind == "c" then
-                    build.quick[tonumber(slot)] = { kind = "collectible", id = tonumber(id) }
-                end
-            end
+            QuickFromText(build, value)
         elseif key == "G" then
-            for index, link in value:gmatch("(%d+):([%d_%-]+)") do
-                local g = GEAR_SLOTS[tonumber(index)]
-                if g then build.gear[g.slot] = FieldsToLink(link) end
-            end
+            GearFromText(build, value)
         end
     end
     return name, build

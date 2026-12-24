@@ -7,7 +7,7 @@
 FurysAccountSync = {
     name        = "FurysAccountSync",
     title       = "Fury's Account Sync",
-    version     = "2026.12.23.03",
+    version     = "2026.12.23.04",
     toolUrl     = "https://github.com/AlbertHoffpauir/FurysAccountSync",
     SCENE       = "FurysAccountSync_Scene",
 }
@@ -171,22 +171,23 @@ end
 
 -- Reading the game's Settings pages The game keeps every option shown in its Settings menu in
 -- ZO_SharedOptions_SettingsData, by page, then setting group, then setting.
+local function OneSetting(system, settingId, data, fn)
+    if type(data) ~= "table" then return end
+    local s = data.system or system
+    local i = data.settingId or settingId
+    local language = (s == SETTING_TYPE_UI and i == UI_SETTING_TEXT_LANGUAGE)
+                  or s == SETTING_TYPE_LANGUAGE
+    if type(s) == "number" and type(i) == "number" and not SKIP_SYSTEM[s] and not language then
+        fn(s, i, TextOf(data.text), data)
+    end
+end
+
 local function ForEachSetting(panel, fn)
     local page = ZO_SharedOptions_SettingsData[panel]
     if type(page) ~= "table" then return end
     for system, settings in pairs(page) do
-        if type(settings) == "table" then
-            for settingId, data in pairs(settings) do
-                if type(data) == "table" then
-                    local s = data.system or system
-                    local i = data.settingId or settingId
-                    local language = (s == SETTING_TYPE_UI and i == UI_SETTING_TEXT_LANGUAGE)
-                                  or s == SETTING_TYPE_LANGUAGE
-                    if type(s) == "number" and type(i) == "number" and not SKIP_SYSTEM[s] and not language then
-                        fn(s, i, TextOf(data.text), data)
-                    end
-                end
-            end
+        for settingId, data in pairs(type(settings) == "table" and settings or {}) do
+            OneSetting(system, settingId, data, fn)
         end
     end
 end
@@ -224,18 +225,18 @@ local function Combo(key, m1, m2, m3, m4)
 end
 
 -- Calls fn(layer, category, action, actionName) for every action the player can rebind.
+local function ForEachInCategory(layer, category, fn)
+    local _, numActions = GetActionLayerCategoryInfo(layer, category)
+    for action = 1, numActions do
+        local actionName, isRebindable, isHidden = GetActionInfo(layer, category, action)
+        if isRebindable and not isHidden then fn(layer, category, action, actionName) end
+    end
+end
+
 local function ForEachAction(fn)
     for layer = 1, GetNumActionLayers() do
         local _, numCategories = GetActionLayerInfo(layer)
-        for category = 1, numCategories do
-            local _, numActions = GetActionLayerCategoryInfo(layer, category)
-            for action = 1, numActions do
-                local actionName, isRebindable, isHidden = GetActionInfo(layer, category, action)
-                if isRebindable and not isHidden then
-                    fn(layer, category, action, actionName)
-                end
-            end
-        end
+        for category = 1, numCategories do ForEachInCategory(layer, category, fn) end
     end
 end
 
@@ -408,6 +409,62 @@ function AS.TakeSnapshot(quiet, auto)
 end
 
 -- What would change on this account, as a plan table. Its fields are listed in docs/CODE-NOTES.md.
+-- One saved key slot: noted in plan.bind or plan.unbind when this account has something else there.
+local function PlanSlot(plan, changing, k)
+    local layer, category, action = GetActionIndicesFromName(k[1])
+    if not (layer and category and action) then
+        plan.keysMissing = plan.keysMissing + 1
+        return
+    end
+    local key, m1, m2, m3, m4 = GetActionBindingInfo(layer, category, action, k[2])
+    local same = key == k[3] and m1 == (k[4] or 0) and m2 == (k[5] or 0) and m3 == (k[6] or 0) and m4 == (k[7] or 0)
+    if same then return end
+    local entry = { layer, category, action, k[2], k[3], k[4] or 0, k[5] or 0, k[6] or 0, k[7] or 0, k[1], had = key }
+    changing[layer .. ":" .. category .. ":" .. action .. ":" .. k[2]] = true
+    local list = (k[3] == 0 or k[3] == nil) and plan.unbind or plan.bind
+    list[#list + 1] = entry
+end
+
+-- Every key held on this account right now, by layer and key combination.
+local function HeldKeys()
+    local held = {}
+    ForEachAction(function(layer, category, action, actionName)
+        for binding = 1, GetMaxBindingsPerAction() do
+            local key, m1, m2, m3, m4 = GetActionBindingInfo(layer, category, action, binding)
+            if key ~= 0 then
+                held[layer .. "|" .. Combo(key, m1, m2, m3, m4)] = { layer, category, action, binding, 0, 0, 0, 0, 0, actionName, had = key }
+            end
+        end
+    end)
+    return held
+end
+
+local function PlanKeys(plan, snap)
+    local slots = SnapshotSlots(snap)
+    local wanted = {}        -- what the main has in each slot
+    for _, k in ipairs(slots) do wanted[k[1] .. "#" .. k[2]] = Combo(k[3], k[4], k[5], k[6], k[7]) end
+    local changing = {}      -- slots this plan already clears or rebinds
+    for _, k in ipairs(slots) do PlanSlot(plan, changing, k) end
+    -- A key the main uses can be held here by something the snapshot doesn't cover, for example
+    -- an addon the main doesn't run. That slot has to be cleared first or the key can't move.
+    if #plan.bind == 0 then return end
+    local held = HeldKeys()
+    for _, e in ipairs(plan.bind) do
+        local combo = Combo(e[5], e[6], e[7], e[8], e[9])
+        local holder = held[e[1] .. "|" .. combo]
+        if holder then
+            local slotKey = holder[1] .. ":" .. holder[2] .. ":" .. holder[3] .. ":" .. holder[4]
+            local sameSlot = (holder[2] == e[2] and holder[3] == e[3] and holder[4] == e[4])
+            -- left alone when the main really has this key on both actions
+            if not sameSlot and not changing[slotKey] and wanted[holder[10] .. "#" .. holder[4]] ~= combo then
+                changing[slotKey] = true
+                holder.takenBy = e[10]
+                plan.steal[#plan.steal + 1] = holder
+            end
+        end
+    end
+end
+
 function AS.Plan(gameOnly, skipAddons, keysOnly, settingsOnly)
     local snap = SV.snapshot
     local plan = { settings = {}, unbind = {}, bind = {}, steal = {}, keysMissing = 0, chat = false, addons = {}, layout = {} }
@@ -426,66 +483,15 @@ function AS.Plan(gameOnly, skipAddons, keysOnly, settingsOnly)
     end
 
     for _, p in ipairs(AS.PANELS) do
-        if what.panels[p.key] then
-            for _, e in ipairs(snap.settings[p.key] or {}) do
-                local cur = GetSetting(e.s, e.i)
-                if Captureable(cur) and tostring(cur) ~= tostring(e.v) then
-                    plan.settings[#plan.settings + 1] = { s = e.s, i = e.i, v = e.v, t = e.t, old = cur, page = p.name }
-                end
+        for _, e in ipairs(what.panels[p.key] and snap.settings[p.key] or {}) do
+            local cur = GetSetting(e.s, e.i)
+            if Captureable(cur) and tostring(cur) ~= tostring(e.v) then
+                plan.settings[#plan.settings + 1] = { s = e.s, i = e.i, v = e.v, t = e.t, old = cur, page = p.name }
             end
         end
     end
 
-    if what.keybinds then
-        local slots = SnapshotSlots(snap)
-        local wanted = {}        -- what the main has in each slot
-        for _, k in ipairs(slots) do wanted[k[1] .. "#" .. k[2]] = Combo(k[3], k[4], k[5], k[6], k[7]) end
-        local changing = {}      -- slots this plan already clears or rebinds
-        for _, k in ipairs(slots) do
-            local layer, category, action = GetActionIndicesFromName(k[1])
-            if layer and category and action then
-                local key, m1, m2, m3, m4 = GetActionBindingInfo(layer, category, action, k[2])
-                if key ~= k[3] or m1 ~= (k[4] or 0) or m2 ~= (k[5] or 0) or m3 ~= (k[6] or 0) or m4 ~= (k[7] or 0) then
-                    local entry = { layer, category, action, k[2], k[3], k[4] or 0, k[5] or 0, k[6] or 0, k[7] or 0, k[1], had = key }
-                    changing[layer .. ":" .. category .. ":" .. action .. ":" .. k[2]] = true
-                    if k[3] == 0 or k[3] == nil then
-                        plan.unbind[#plan.unbind + 1] = entry
-                    else
-                        plan.bind[#plan.bind + 1] = entry
-                    end
-                end
-            else
-                plan.keysMissing = plan.keysMissing + 1
-            end
-        end
-        -- A key the main uses can be held here by something the snapshot doesn't cover, for example
-        -- an addon the main doesn't run. That slot has to be cleared first or the key can't move.
-        if #plan.bind > 0 then
-            local held = {}
-            ForEachAction(function(layer, category, action, actionName)
-                for binding = 1, GetMaxBindingsPerAction() do
-                    local key, m1, m2, m3, m4 = GetActionBindingInfo(layer, category, action, binding)
-                    if key ~= 0 then
-                        held[layer .. "|" .. Combo(key, m1, m2, m3, m4)] = { layer, category, action, binding, 0, 0, 0, 0, 0, actionName, had = key }
-                    end
-                end
-            end)
-            for _, e in ipairs(plan.bind) do
-                local combo = Combo(e[5], e[6], e[7], e[8], e[9])
-                local holder = held[e[1] .. "|" .. combo]
-                if holder then
-                    local slotKey = holder[1] .. ":" .. holder[2] .. ":" .. holder[3] .. ":" .. holder[4]
-                    local sameSlot = (holder[2] == e[2] and holder[3] == e[3] and holder[4] == e[4])
-                    -- left alone when the main really has this key on both actions
-                    if not sameSlot and not changing[slotKey] and wanted[holder[10] .. "#" .. holder[4]] ~= combo then
-                        changing[slotKey] = true
-                        holder.takenBy = e[10]
-                        plan.steal[#plan.steal + 1] = holder
-                    end
-                end
-            end
-        end
-    end
+    if what.keybinds then PlanKeys(plan, snap) end
 
     if what.chat and snap.chat then
         local c = snap.chat
@@ -537,6 +543,23 @@ local function KeyLabel(e)
     return label
 end
 
+local function KeyLines(plan, add)
+    if KeyCount(plan) == 0 then return end
+    add(C_HEAD .. GetString(SI_FURYSACCOUNTSYNC_KEYBINDS) .. C_MUTED .. "(" .. KeyCount(plan) .. ")|r")
+    local shown = 0
+    for _, list in ipairs({ plan.bind, plan.steal, plan.unbind }) do
+        for _, e in ipairs(list) do
+            if shown < 60 then
+                local keyText = (e[5] and e[5] ~= 0) and ZO_Keybindings_GetBindingStringFromKeys(e[5], e[6], e[7], e[8], e[9]) or GetString(SI_FURYSACCOUNTSYNC_NOT_BOUND)
+                local why = e.takenBy and ("  " .. C_MUTED .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THE_MAIN_USES_ITS_KEY_FOR_ACTION), ActionLabel(e.takenBy))) or ""
+                add("  " .. C_TEXT .. KeyLabel(e) .. "|r  " .. C_MUTED .. "> |r" .. C_TEXT .. keyText .. "|r" .. why)
+            end
+            shown = shown + 1
+        end
+    end
+    if shown > 60 then add("  " .. C_MUTED .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_AND_N_MORE), tostring(shown - 60))) end
+end
+
 local function PlanLines(plan, add)
     local byPage, order = {}, {}
     for _, e in ipairs(plan.settings) do
@@ -551,22 +574,7 @@ local function PlanLines(plan, add)
                 C_TEXT .. ValueText(e.s, e.i, e.v) .. "|r")
         end
     end
-    if KeyCount(plan) > 0 then
-        add(C_HEAD .. GetString(SI_FURYSACCOUNTSYNC_KEYBINDS) .. C_MUTED .. "(" .. KeyCount(plan) .. ")|r")
-        local shown = 0
-        for _, list in ipairs({ plan.bind, plan.steal, plan.unbind }) do
-            for _, e in ipairs(list) do
-                if shown < 60 then
-                    local keyText = (e[5] and e[5] ~= 0) and ZO_Keybindings_GetBindingStringFromKeys(e[5], e[6], e[7], e[8], e[9]) or GetString(SI_FURYSACCOUNTSYNC_NOT_BOUND)
-                    local why = ""
-                    if e.takenBy then why = "  " .. C_MUTED .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_THE_MAIN_USES_ITS_KEY_FOR_ACTION), ActionLabel(e.takenBy)) end
-                    add("  " .. C_TEXT .. KeyLabel(e) .. "|r  " .. C_MUTED .. "> |r" .. C_TEXT .. keyText .. "|r" .. why)
-                end
-                shown = shown + 1
-            end
-        end
-        if shown > 60 then add("  " .. C_MUTED .. zo_strformat(GetString(SI_FURYSACCOUNTSYNC_AND_N_MORE), tostring(shown - 60))) end
-    end
+    KeyLines(plan, add)
     if plan.chat then
         add(C_HEAD .. GetString(SI_FURYSACCOUNTSYNC_CHAT) .. C_TEXT .. GetString(SI_FURYSACCOUNTSYNC_COLORS_TEXT_SIZE_AND_FADE))
     end
@@ -1460,10 +1468,8 @@ local function OnLoaded(_, addonName)
     -- keeps that: every listed addon starts ticked there. New installs start with the starter set.
     if not SV.pickSet then
         SV.pickSet = true
-        if SV.what.addons then
-            for name in pairs(AS.RULES) do
-                if AS.CopyRule(name) then SV.pick[name] = true end
-            end
+        for name in pairs(SV.what.addons and AS.RULES or {}) do
+            if AS.CopyRule(name) then SV.pick[name] = true end
         end
     end
     -- HarvestMap joined the list in 0.5.1. An install that already copies addon settings gets it ticked.
