@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.25.01
+- New **Start here** guide: 7 steps in plain words instead of 10, about 2 minutes. Each step has one idea, the real switches with a short line under each, and a button to try things. Dots show where you are, and Skip goes to the last step. The last step tells you what to do next on this account and what is ticked to copy. Nothing was removed: what left the guide is still in the settings.
+
 ## 2026.12.24.02
 - Tidier code, nothing you see changes: every finding of the addon checker is fixed (long lines, crammed lines, small helpers the game already has).
 - The part boxes on the main tab get their mouse handlers from a template, so the window opens with fewer slow game calls.

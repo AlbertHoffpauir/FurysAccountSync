@@ -36,26 +36,23 @@ Eso es todo. Para que los cambios posteriores lleguen solos, haz clic en **Al in
 
 ## La guía «Empieza aquí»
 
-Empieza aquí es un recorrido corto que te guía por el addon paso a paso. Cada paso tiene una idea y unas pocas líneas que leer. La mayoría de los pasos tienen interruptores y botones reales, así que puedes probar cosas sobre la marcha. Lo que ajustas en la guía queda ajustado de verdad.
+Empieza aquí es una guía corta con los interruptores reales del addon. Lo que ajustas en la guía queda ajustado de verdad. Tiene 7 pasos y lleva unos 2 minutos.
 
 - Se abre sola la primera vez que abres la ventana `/fas`.
-- Puedes ir **Atrás**, **Siguiente** o **Saltar** en cualquier momento.
+- **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** lleva al último paso. Haz clic en un punto para ir a cualquier paso.
 - No cambia nada en ninguna cuenta hasta que tú lo digas allí. La instantánea automática lleva la etiqueta **(sugerida)** como un buen primer intento; sigue desactivada hasta que hagas clic en ella. Para empezar, solo están marcadas las cosas seguras de copiar: las páginas de ajustes del juego, los atajos y el aspecto del chat.
-- El último paso te dice qué hacer a continuación en la cuenta en la que estás, y lista lo que está marcado para copiar y lo que no.
+- El último paso muestra qué está activado y qué no.
 - ¿Otra vez? Haz clic en **Empieza aquí** en la barra de título de la ventana, o escribe `/fas start`.
 
-Los 10 pasos:
+Los 7 pasos:
 
-1. **Te damos la bienvenida a Fury's Account Sync.** Toda la idea en tres líneas: una cuenta principal, una instantánea, tus otras cuentas la copian.
-2. **Elige tu cuenta principal.** Un botón: **Hacer principal esta cuenta**.
-3. **Toma una instantánea.** Un botón **Tomar instantánea** y la instantánea automática (sugerida).
-4. **Qué copiar: lo seguro.** Las páginas de ajustes del juego, los atajos y el aspecto del chat. Sin recargar, sin tocar ningún addon.
-5. **Qué copiar: con cuidado.** Los ajustes de addons y las posiciones de las ventanas. Los dos empiezan sin marcar y terminan con una recarga. El paso muestra cuántos addons están marcados y tiene un botón para el conjunto inicial.
-6. **Tus otras cuentas.** Qué pasa allí al iniciar sesión: nada, preguntar o automático.
-7. **Mira y luego copia.** Abre la ventana, lee lo que cambiaría y pulsa **Aplicar a este personaje**.
-8. **La misma configuración en todos tus personajes (opcional).** Los tres interruptores que hacen que los otros personajes de tu cuenta principal sigan a tu personaje principal.
-9. **Si algo va mal.** Deshacer copias de addons y crear una línea de informe, allí mismo como botones.
-10. **Todo listo.** Qué hacer a continuación, qué está marcado y qué no.
+1. **Te damos la bienvenida a Fury's Account Sync**: ¿Más de una cuenta en este PC? Configura una a tu gusto. Las demás la copian.
+2. **Elige tu principal y toma una instantánea**: La cuenta principal es a la que deben parecerse las demás.
+3. **Qué copiar**: Marca lo que tus otras cuentas copian de la principal. Estas son las seguras.
+4. **Las dos que piden cuidado**: Estas dos pueden hacer más, por eso empiezan sin marcar. Cada una termina con una recarga, y una ventana pregunta antes.
+5. **Cópialo en otra cuenta**: Inicia sesión en otra cuenta. Mira lo que cambiaría. Luego copia.
+6. **Si algo va mal**: Que no cunda el pánico. Puedes recuperar las cosas.
+7. **Todo listo**: Buen trabajo. Así están las cosas.
 
 ## Cómo funciona
 

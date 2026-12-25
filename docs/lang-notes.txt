@@ -325,34 +325,15 @@ SI_FURYSACCOUNTSYNC_MAKE_A_REPORT_LINE	LAM settings button, full width | ~30 cha
 SI_FURYSACCOUNTSYNC_OPENS_THE_WINDOW_WITH_ONE_LINE	LAM settings button tooltip | long, wraps | bug report
 SI_FURYSACCOUNTSYNC_COPY_ADDON_SETTINGS_WITH_THE_GAME	LAM settings header tooltip | wraps | Windows tools
 SI_FURYSACCOUNTSYNC_A_SEPARATE_WINDOWS_TOOL_COPIES_ADDON_SETTINGS	LAM settings description | wraps, no limit | Windows tools
-SI_FURYSACCOUNTSYNC_THIS_GUIDE_TAKES_ABOUT_THREE_MINUTES	guide note on first step | long, wraps | guide intro
-SI_FURYSACCOUNTSYNC_THAT_S_THE_WHOLE_TOUR_EVERYTHING	guide note on last step | long, wraps | guide outro
 SI_FURYSACCOUNTSYNC_WELCOME_TO_FURY_S_ACCOUNT_SYNC	guide step title | one line, ~40 chars | welcome
-SI_FURYSACCOUNTSYNC_GOT_MORE_THAN_ONE_ACCOUNT_ON	guide step intro | long, wraps | what the addon does
-SI_FURYSACCOUNTSYNC_N1_PICK_ONE_MAIN_ACCOUNT_THAT	guide step text line, numbered | long, wraps | choose main account
-SI_FURYSACCOUNTSYNC_N2_ON_THE_MAIN_ACCOUNT_TAKE	guide step text line, numbered | long, wraps | snapshot of main account
-SI_FURYSACCOUNTSYNC_N3_LOG_IN_ON_ANOTHER_ACCOUNT	guide step text line, numbered | long, wraps | apply on other account
-SI_FURYSACCOUNTSYNC_IT_CAN_COPY_GAME_SETTINGS_KEYBINDS	guide step text line | long, wraps | what can be copied
-SI_FURYSACCOUNTSYNC_NOTHING_CHANGES_ON_ANY_ACCOUNT_UNTIL	guide step text line | long, wraps | safety, nothing automatic
 SI_FURYSACCOUNTSYNC_NO_MAIN_ACCOUNT_CHOSEN_YET_2	guide status line | long, wraps | main account not chosen
 SI_FURYSACCOUNTSYNC_DONE_THIS_ACCOUNT_ACCOUNT_IS_THE_MAIN	guide status line, <<1>> @account | long, wraps | main account chosen
 SI_FURYSACCOUNTSYNC_THE_ACCOUNT_YOU_RE_ON_BECOMES_2	tooltip of Make this account the main button | long, wraps | choose main account
 SI_FURYSACCOUNTSYNC_ON_THE_MAIN_ACCOUNT_SAVES_A_2	settings tooltip for automatic snapshot checkbox | long, wraps | snapshot of main account
-SI_FURYSACCOUNTSYNC_THE_MAIN_CHARACTER_IS_THE_ONE	guide step text | long, wraps | main character definition
-SI_FURYSACCOUNTSYNC_YOUR_OTHER_ACCOUNTS_2	guide step title | one line, ~40 chars | behavior on other accounts
-SI_FURYSACCOUNTSYNC_ON_EACH_OF_YOUR_OTHER_ACCOUNTS	guide step intro | long, wraps | behavior on other accounts at login
-SI_FURYSACCOUNTSYNC_OFF_NOTHING_HAPPENS_BY_ITSELF_YOU	guide step text, explains dropdown choice Off | long, wraps | login behavior
-SI_FURYSACCOUNTSYNC_ASK_ME_AT_LOGIN_THE_WINDOW	guide step text, explains dropdown choice Ask me | long, wraps | login behavior
-SI_FURYSACCOUNTSYNC_AUTOMATICALLY_AT_LOGIN_IT_COPIES_BY	guide step text, explains dropdown choice Automatic | long, wraps | login behavior
 SI_FURYSACCOUNTSYNC_ON_THIS_ACCOUNT_WHEN_THE_MAIN_2	settings dropdown tooltip | long, wraps | login behavior on other accounts
-SI_FURYSACCOUNTSYNC_GREYED_OUT_YOU_RE_ON_THE	guide step text | long, wraps | why login dropdown is disabled
 SI_FURYSACCOUNTSYNC_EVERY_KEY_YOU_CAN_REBIND_INCLUDING_2	settings checkbox tooltip | long, wraps | copy keybinds
 SI_FURYSACCOUNTSYNC_WHERE_THE_BASE_GAME_S_CHAT_2	settings checkbox tooltip | long, wraps | copy UI window positions
-SI_FURYSACCOUNTSYNC_N3_HAPPY_WITH_THE_LIST_PRESS	guide step text line, numbered | long, wraps | apply on other account (names the Apply button)
-SI_FURYSACCOUNTSYNC_THE_GAME_KEEPS_SETTINGS_PER_CHARACTER	guide step text line | long, wraps | copy once per character
 SI_FURYSACCOUNTSYNC_OPENS_THE_FAS_WINDOW_NEXT_TO	settings button tooltip, \n line break | long, wraps | open main window
-SI_FURYSACCOUNTSYNC_DON_T_PANIC_HERE_IS_HOW	guide step intro | long, wraps | troubleshooting
-SI_FURYSACCOUNTSYNC_THIS_IS_THE_MAIN_ACCOUNT_NEXT	guide summary status line | long, wraps | next steps on main account
 SI_FURYSACCOUNTSYNC_THIS_ACCOUNT_COPIES_ACCOUNT_NEXT_OPEN	guide summary status line, <<1>> main @account | long, wraps | next steps on other account
 SI_FURYSACCOUNTSYNC_OF_GAME_SETTINGS_PAGES	list item joined with commas in summary line, %d of %d | long, wraps | what is ticked to copy
 SI_FURYSACCOUNTSYNC_CHAT_COLORS_TEXT_SIZE_AND_FADE_2	list item joined with commas in summary line, lowercase | long, wraps | what is ticked to copy
@@ -365,7 +346,6 @@ SI_FURYSACCOUNTSYNC_OPENS_THE_FAS_WINDOW_TAKE_SNAPSHOT	settings button tooltip |
 SI_FURYSACCOUNTSYNC_OPENS_ACCOUNT_SYNC_SETTINGS_WHERE_EVERY	settings button tooltip, \n line break | long, wraps | open Account Sync settings
 SI_FURYSACCOUNTSYNC_HOW_IT_WORKS	settings button half width, also title of How it works page | ~14 chars, cut off | help page
 SI_FURYSACCOUNTSYNC_ONE_PAGE_ON_HOW_IT_WORKS	settings button tooltip, \n line break | long, wraps | help page
-SI_FURYSACCOUNTSYNC_WANT_THIS_GUIDE_AGAIN_LATER_CLICK	guide step text | long, wraps | reopening the guide
 SI_FURYSACCOUNTSYNC_FURY_S_ACCOUNT_SYNC_START_HERE	guide window title | one line, ~40 chars | guide
 SI_FURYSACCOUNTSYNC_SKILL_BARS	checkbox label next to Load build, ~130 px wide | very tight, ~12 chars | builds: skill bars
 SI_FURYSACCOUNTSYNC_LOAD_THE_FIVE_SKILLS_AND_THE	hover tip on checkbox | long, wraps | builds: skill bars and ultimate
@@ -428,39 +408,55 @@ SI_FURYSACCOUNTSYNC_SHOW_AS_TEXT	button in builds box, 180 px, does not shrink |
 SI_FURYSACCOUNTSYNC_ADD_FROM_TEXT	button in builds box, 180 px, does not shrink | ~18 chars | import build from text
 SI_FURYSACCOUNTSYNC_NEVER	time value when never done | short, inside status lines | snapshot times
 SI_FURYSACCOUNTSYNC_GUILD_TOOLSET_COPY_TIP	LAM tooltip on an addon pick checkbox | long, wraps | Guild Toolset settings copy
-SI_FURYSACCOUNTSYNC_G_HALFWAY	Start here guide, note on top of step 5 | long, wraps | Apply and Automatically are button/choice names
-SI_FURYSACCOUNTSYNC_G_MAIN_TITLE	Start here guide, step 2 title | one line, ~40 chars | choosing the main account
-SI_FURYSACCOUNTSYNC_G_MAIN_INTRO	Start here guide, step 2 intro | long, wraps | Next is the guide's own button
-SI_FURYSACCOUNTSYNC_G_SNAP_TITLE	Start here guide, step 3 title | one line, ~40 chars | taking a snapshot
-SI_FURYSACCOUNTSYNC_G_SNAP_INTRO	Start here guide, step 3 intro | long, wraps | what a snapshot is
 SI_FURYSACCOUNTSYNC_G_SNAP_STATUS	Start here guide, step 3 status line, <<1>> = a time or "none yet" | ~60 chars | snapshot age
 SI_FURYSACCOUNTSYNC_G_SNAP_TIP	tooltip of the Take snapshot button in the guide | long, wraps | snapshot, main character
-SI_FURYSACCOUNTSYNC_G_SNAP_GREY	Start here guide, step 3 last line on an account that is not the main | long, wraps | why the button is greyed out
-SI_FURYSACCOUNTSYNC_G_SAFE_TITLE	Start here guide, step 4 title | one line, ~40 chars | what to copy, no reload
-SI_FURYSACCOUNTSYNC_G_SAFE_INTRO	Start here guide, step 4 intro | long, wraps | what to copy
-SI_FURYSACCOUNTSYNC_G_SAFE_SHARED	Start here guide, step 4 last line | long, wraps | graphics and sound are shared already
-SI_FURYSACCOUNTSYNC_G_CAREFUL_TITLE	Start here guide, step 5 title | one line, ~40 chars | what to copy, ends with a reload
-SI_FURYSACCOUNTSYNC_G_CAREFUL_INTRO	Start here guide, step 5 intro | long, wraps | addon settings and window layout
-SI_FURYSACCOUNTSYNC_G_CAREFUL_WARN	Start here guide, step 5 warning, keep the color codes | long, wraps | copying addon settings
 SI_FURYSACCOUNTSYNC_G_CAREFUL_TIP	tooltip of the Addon settings checkbox in the guide | long, wraps | addon settings
 SI_FURYSACCOUNTSYNC_G_CAREFUL_COUNT	Start here guide, step 5 line, <<1>> = number; use the settings box name N4_WHICH_ADDONS | long, wraps | how many addons are ticked
-SI_FURYSACCOUNTSYNC_G_LOOK_TITLE	Start here guide, step 7 title | one line, ~40 chars | preview, then apply
-SI_FURYSACCOUNTSYNC_G_LOOK_INTRO	Start here guide, step 7 intro | long, wraps | how to copy
-SI_FURYSACCOUNTSYNC_G_LOOK_1	Start here guide, step 7 numbered line | long, wraps | /fas window
-SI_FURYSACCOUNTSYNC_G_LOOK_2	Start here guide, step 7 numbered line; Show changes is the button SHOW_CHANGES | long, wraps | preview list
-SI_FURYSACCOUNTSYNC_G_LOOK_MAIN	Start here guide, step 7 line | long, wraps | what the main account sees in the window
-SI_FURYSACCOUNTSYNC_G_CHARS_TITLE	Start here guide, step 8 title | one line, ~50 chars | same setup on every character of the main account
-SI_FURYSACCOUNTSYNC_G_CHARS_INTRO	Start here guide, step 8 intro | long, wraps | per-character settings, keybinds, chat window place
-SI_FURYSACCOUNTSYNC_G_CHARS_ONE	Start here guide, step 8 line | long, wraps | works with a single account
-SI_FURYSACCOUNTSYNC_G_CHARS_MORE	Start here guide, step 8 pointer; use the settings box name N1_MAIN_ACCOUNT | long, wraps | Copy here buttons
-SI_FURYSACCOUNTSYNC_G_OOPS_UNDO	Start here guide, step 9 line; starts with the button name UNDO_ADDON_COPIES | long, wraps | undo
-SI_FURYSACCOUNTSYNC_G_OOPS_ONE	Start here guide, step 9 pointer; UNDO_ONE_ADDON and UNDO_ADDON_COPIES as in settings | long, wraps | undo one addon
 SI_FURYSACCOUNTSYNC_G_OOPS_OTHER	Start here guide, step 9 line; never name another author's addon | long, wraps | a second settings sync addon
-SI_FURYSACCOUNTSYNC_G_OOPS_REPORT	Start here guide, step 9 line; starts with the button name MAKE_A_REPORT_LINE | long, wraps | report line
-SI_FURYSACCOUNTSYNC_G_OOPS_TOOL	Start here guide, step 9 pointer; Windows tools as the settings box | long, wraps | the Windows tool
 SI_FURYSACCOUNTSYNC_G_DONE_NO_MAIN	Start here guide, last step; ends with the button name MAKE_THIS_ACCOUNT_THE_MAIN | long, wraps | no main account yet
 SI_FURYSACCOUNTSYNC_G_DONE_NOT_TICKED	Start here guide, last step, <<1>> = comma list of what is not ticked to copy | long, wraps | summary
-SI_FURYSACCOUNTSYNC_G_DONE_CHARS	Start here guide, last step on the main account, <<1>> <<2>> <<3>> = the game's On / Off | long, wraps | summary of the three character switches
 SI_FURYSACCOUNTSYNC_G_DONE_LOGIN	Start here guide, last step on another account, <<1>> = the At login choice | long, wraps | summary
 SI_FURYSACCOUNTSYNC_G_DONE_KEY	Start here guide, last step; Controls as the game menu names it | long, wraps | where the keybind is
-SI_FURYSACCOUNTSYNC_G_DONE_BUILDS	Start here guide, last step pointer; CHARACTER_BUILDS as the settings box | long, wraps | builds are moving to Armory Toolset
+SI_FURYSACCOUNTSYNC_SH1_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH1_2_1	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH1_2_2	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH1_2_3	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH1_2_4	Start here guide, numbered line after In this guide you will: starts with a verb | one line | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH1_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH1_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH2_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH2_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH2_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH2_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH2_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH2_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH3_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH3_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH3_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH3_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH3_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH4_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH4_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH4_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH4_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH4_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH4_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH5_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH5_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH5_1_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH5_1_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH5_1_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH5_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH5_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH5_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH6_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH6_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH6_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH7_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH7_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH7_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH7_4_1	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH7_4_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH7_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH7_6	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH7_7	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences

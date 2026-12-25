@@ -36,26 +36,23 @@ C'est tout. Pour que les changements suivants suivent tout seuls, cliquez sur **
 
 ## Le guide « Commencer ici »
 
-Commencer ici est une courte visite qui vous fait découvrir l'addon une étape à la fois. Chaque étape a une idée et quelques lignes à lire. La plupart des étapes ont de vrais interrupteurs et boutons, pour essayer au fur et à mesure. Ce que vous réglez dans le guide est vraiment réglé.
+Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que vous réglez dans le guide est vraiment réglé. Il a 7 étapes et prend environ 2 minutes.
 
 - Il s'ouvre tout seul la première fois que vous ouvrez la fenêtre `/fas`.
-- Vous pouvez faire **Retour**, **Suivant** ou **Passer** à tout moment.
+- **Retour**, **Suivant** et **Passer** sont en bas. **Passer** mène à la dernière étape. Cliquez sur un point pour aller à une étape.
 - Rien ne change sur aucun compte tant que vous ne l'avez pas décidé sur ce compte. L'instantané automatique est marqué **(suggéré)** comme bon premier essai ; il reste désactivé tant que vous ne cliquez pas dessus. Seuls les éléments sûrs à copier sont cochés au départ : les pages de réglages du jeu, les raccourcis et l'apparence du chat.
-- La dernière étape vous dit quoi faire ensuite sur le compte où vous êtes, et liste ce qui est coché pour la copie et ce qui ne l'est pas.
+- La dernière étape montre ce qui est activé et ce qui ne l'est pas.
 - Le revoir ? Cliquez sur **Commencer ici** dans la barre de titre de la fenêtre, ou tapez `/fas start`.
 
-Les 10 étapes :
+Les 7 étapes :
 
-1. **Bienvenue dans Fury's Account Sync.** Toute l'idée en trois lignes : un compte principal, un instantané, vos autres comptes le copient.
-2. **Choisissez votre compte principal.** Un bouton : **Faire de ce compte le principal**.
-3. **Prenez un instantané.** Un bouton **Prendre un instantané** et l'instantané automatique (suggéré).
-4. **Que copier : les sans risque.** Les pages de réglages du jeu, les raccourcis et l'apparence du chat. Pas de rechargement, aucun addon touché.
-5. **Que copier : avec prudence.** Les réglages d'addons et les positions des fenêtres. Les deux sont décochés au départ et se terminent par un rechargement. L'étape montre combien d'addons sont cochés et a un bouton pour la sélection de départ.
-6. **Vos autres comptes.** Ce qui se passe là-bas à la connexion : rien, demander ou automatique.
-7. **Regardez, puis copiez.** Ouvrez la fenêtre, lisez ce qui changerait, puis appuyez sur **Appliquer à ce personnage**.
-8. **La même configuration sur tous vos personnages (facultatif).** Les trois interrupteurs qui font suivre votre personnage principal aux autres personnages de votre compte principal.
-9. **En cas de problème.** Annuler les copies d'addons et créer une ligne de rapport, directement en boutons.
-10. **Tout est prêt.** Quoi faire ensuite, ce qui est coché et ce qui ne l'est pas.
+1. **Bienvenue dans Fury's Account Sync** : Plusieurs comptes sur ce PC ? Configurez-en un comme vous l'aimez. Les autres le copient.
+2. **Choisissez le principal et prenez un instantané** : Le compte principal est celui auquel les autres doivent ressembler.
+3. **Que copier** : Cochez ce que vos autres comptes copient du principal. Ceux-ci sont sans risque.
+4. **Les deux à manier avec soin** : Ces deux-là peuvent faire plus, elles sont donc décochées au départ. Chacune finit par un rechargement, et une fenêtre demande d'abord.
+5. **Copiez-le sur un autre compte** : Connectez-vous sur un autre compte. Regardez ce qui changerait. Puis copiez.
+6. **En cas de problème** : Pas de panique. Vous pouvez revenir en arrière.
+7. **C'est prêt** : Bon travail. Voici où vous en êtes.
 
 ## Comment ça marche
 

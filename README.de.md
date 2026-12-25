@@ -36,26 +36,23 @@ Das ist alles. Damit spätere Änderungen von selbst folgen, klicke auf diesem A
 
 ## Die Anleitung Hier starten
 
-Hier starten ist eine kurze Tour, die dich Schritt für Schritt durch das Addon führt. Jeder Schritt hat eine Idee und ein paar Zeilen zum Lesen. Die meisten Schritte haben echte Schalter und Knöpfe, sodass du unterwegs Dinge ausprobieren kannst. Was du in der Anleitung einstellst, ist wirklich eingestellt.
+Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was du in der Anleitung einstellst, ist wirklich eingestellt. Sie hat 7 Schritte und dauert etwa 2 Minuten.
 
 - Sie öffnet sich von selbst, wenn du das `/fas`-Fenster zum ersten Mal öffnest.
-- Du kannst jederzeit **Zurück**, **Weiter** oder **Überspringen** wählen.
+- **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
 - Auf keinem Account ändert sich etwas, bis du es dort sagst. Der automatische Schnappschuss ist als guter erster Versuch mit **(empfohlen)** markiert; er bleibt aus, bis du ihn anklickst. Zu Beginn sind nur die Dinge angekreuzt, die sich sicher kopieren lassen: die Seiten der Spieleinstellungen, die Tastenbelegung und das Chat-Aussehen.
-- Der letzte Schritt sagt dir, was du auf dem Account, auf dem du gerade bist, als Nächstes tun sollst, und listet auf, was zum Kopieren angekreuzt ist und was nicht.
+- Der letzte Schritt zeigt, was an und was aus ist.
 - Noch einmal? Klicke auf **Hier starten** in der Titelleiste des Fensters, oder gib `/fas start` ein.
 
-Die 10 Schritte:
+Die 7 Schritte:
 
-1. **Willkommen bei Fury's Account Sync.** Die ganze Idee in drei Zeilen: ein Hauptaccount, ein Schnappschuss, deine anderen Accounts kopieren ihn.
-2. **Wähle deinen Hauptaccount.** Ein Knopf: **Zum Hauptaccount machen**.
-3. **Erstelle einen Schnappschuss.** Ein Knopf **Schnappschuss erstellen** und der automatische Schnappschuss (empfohlen).
-4. **Was kopiert wird: das Sichere.** Die Einstellungsseiten des Spiels, die Tastenbelegung und das Chat-Aussehen. Kein Neuladen, kein Addon wird angefasst.
-5. **Was kopiert wird: mit Vorsicht.** Addon-Einstellungen und Fensterpositionen. Beide starten ohne Häkchen und enden mit einem Neuladen. Der Schritt zeigt, wie viele Addons angekreuzt sind, und hat einen Knopf für das Starter-Set.
-6. **Deine anderen Accounts.** Was dort beim Login passiert: aus, nachfragen oder automatisch.
-7. **Erst ansehen, dann kopieren.** Öffne das Fenster, lies, was sich ändern würde, und drücke **Auf Charakter anwenden**.
-8. **Dasselbe Setup auf allen deinen Charakteren (optional).** Die drei Schalter, mit denen die anderen Charaktere deines Hauptaccounts deinem Hauptcharakter folgen.
-9. **Wenn etwas schiefgeht.** Addon-Kopien rückgängig machen und eine Berichtszeile erstellen, gleich dort als Knöpfe.
-10. **Alles bereit.** Was als Nächstes zu tun ist, was angekreuzt ist und was nicht.
+1. **Willkommen bei Fury's Account Sync**: Mehr als ein Account auf diesem PC? Richte einen so ein, wie du ihn magst. Die anderen kopieren ihn.
+2. **Wähle deinen Hauptaccount und erstelle einen Schnappschuss**: Der Hauptaccount ist der, dem die anderen gleichen sollen.
+3. **Was kopiert wird**: Kreuze an, was deine anderen Accounts vom Hauptaccount kopieren. Das hier ist das Sichere.
+4. **Die zwei zum Aufpassen**: Diese zwei können mehr, darum sind sie am Anfang nicht angekreuzt. Jede endet mit einem Neuladen, und ein Fenster fragt vorher nach.
+5. **Auf einem anderen Account kopieren**: Logge dich auf einem anderen Account ein. Sieh dir an, was sich ändern würde. Dann kopiere.
+6. **Wenn etwas schiefgeht**: Keine Panik. Du kannst alles zurückholen.
+7. **Alles bereit**: Gut gemacht. So sieht es gerade aus.
 
 ## So funktioniert es
 

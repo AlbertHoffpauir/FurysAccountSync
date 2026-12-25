@@ -195,14 +195,11 @@ walk on demand (AS.UnlistedAddons).
 Above `local AS = FurysAccountSync`:
 
 ```text
-Fury's Account Sync - Start here: a first-time walkthrough with the real settings in it
-(LibFury). It opens with the /fas window the first time on a new install; the Start here
-button on the window, the settings page and /fas start bring it back. The one-page guide it
-replaced is still there, as "How it works" (last step, and /fas guide).
-Rewritten in plain words, one idea per step, every feature covered; the real
-switches and buttons stay in the steps so you try things while you read.
-10 steps in the order you do them: main, snapshot, what to copy (safe, then
-careful), the other accounts, look then copy, same setup on all characters, if something goes
-wrong, done. New in the steps: Take snapshot, the third "same on all characters" switch, Undo
-addon copies and Make a report line as real buttons. The long addon list stays in settings.
+Start here in LibFury's guide window (opts.dots, T.Guide): short steps, one big idea each, at most six real
+switches with a plain line under each (hint), and a recap with three things to remember on the last step. It opens
+with the /fas window the first time on a new install, with the Start here button, the settings page and /fas start.
+Every switch reads and writes the same saved setting as the settings page; nothing turns itself on, and (suggested)
+is only a word. T.Guide is made with the theme, so the file-level G is filled in when the guide is first shown.
+The last step has no recap list: it says what to do next on this account and what is ticked to copy.
+The long addon list and the three "same on all characters" switches stay in the settings.
 ```

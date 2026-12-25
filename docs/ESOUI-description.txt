@@ -39,28 +39,23 @@ Got more than one account on this PC? Set up one the way you like it, and your o
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Everything else[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/divider.png[/IMG]
 [B]The Start here guide[/B]
-[SPOILER]Start here is a short tour that walks you through the addon one step at a time, in the order you do things. Each step has one subject and a few lines to read. Most steps have real switches and buttons, so you can try things as you go. What you set in the guide is really set.
-
+[SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes about 2 minutes.
 [LIST]
 [*]It opens by itself the first time you open the [FONT="Courier New"][B]/fas[/B][/FONT] window.
-[*]You can go [B]Back[/B], [B]Next[/B] or [B]Skip[/B] at any time.
+[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] goes to the last step. Click a dot to jump to any step.
 [*]Nothing changes on any account until you say so there. The automatic snapshot is tagged [B](suggested)[/B] as a good first try; it stays off until you click it. Only the safe things to copy are ticked to begin with: the game settings pages, keybinds and chat look.
-[*]The last step tells you what to do next on the account you're on, and lists what is ticked to copy and what is not.
+[*]The last step shows what is on and what is off.
 [*]Want it again? Click [B]Start here[/B] in the window's title bar, or type [FONT="Courier New"][B]/fas start[/B][/FONT].
 [/LIST]
-The 10 steps:
-
+The 7 steps:
 [LIST=1]
-[*][B]Welcome.[/B] The whole idea in three lines: a main account, a snapshot, your other accounts copy it.
-[*][B]Pick your main account.[/B] One button: [B]Make this account the main[/B].
-[*][B]Take a snapshot.[/B] A [B]Take snapshot[/B] button, and [B]Take a snapshot automatically[/B] (suggested).
-[*][B]What to copy: the safe ones.[/B] The game's Settings pages, keybinds and chat look. No reload, no addon touched.
-[*][B]What to copy: the careful ones.[/B] Addon settings and window spots. Both start unticked and end with a reload. It shows how many addons are ticked and has [B]Tick starter set only[/B].
-[*][B]Your other accounts.[/B] What happens at login there: Off, Ask me or Automatically.
-[*][B]Look, then copy.[/B] Open the window, read what would change, press [B]Apply to this character[/B].
-[*][B]Same setup on all your characters (optional).[/B] The three switches that make your main account's other characters follow your main character.
-[*][B]If something goes wrong.[/B] [B]Undo addon copies[/B] and [B]Make a report line[/B], right there as buttons.
-[*][B]You're all set.[/B] What to do next, what is ticked and what is not.
+[*][B]Welcome to Fury's Account Sync[/B]: More than one account on this PC? Set up one the way you like it. The others copy it.
+[*][B]Pick your main and take a snapshot[/B]: The main account is the one the others should look like.
+[*][B]What to copy[/B]: Tick what your other accounts copy from the main. These are the safe ones.
+[*][B]The two careful ones[/B]: These two can do more, so they start unticked. Each one ends with a reload, and a pop-up asks first.
+[*][B]Copy it on another account[/B]: Log in on another account. Look at what would change. Then copy.
+[*][B]If something goes wrong[/B]: Don't panic. You can get things back.
+[*][B]You're set[/B]: Good work. Here is where you stand.
 [/LIST][/SPOILER]
 [B]Every feature[/B]
 [SPOILER][B]How it works[/B]
