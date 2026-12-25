@@ -47,16 +47,21 @@ Got more than one account on this PC? Set up one the way you like it, and your o
 [*]The last step shows what is on and what is off.
 [*]Want it again? Click [B]Start here[/B] in the window's title bar, or type [FONT="Courier New"][B]/fas start[/B][/FONT].
 [/LIST]
-The 7 steps:
-[LIST=1]
-[*][B]Welcome to Fury's Account Sync[/B]: More than one account on this PC? Set up one the way you like it. The others copy it.
-[*][B]Pick your main and take a snapshot[/B]: The main account is the one the others should look like.
-[*][B]What to copy[/B]: Tick what your other accounts copy from the main. These are the safe ones.
-[*][B]The two careful ones[/B]: These two can do more, so they start unticked. Each one ends with a reload, and a pop-up asks first.
-[*][B]Copy it on another account[/B]: Log in on another account. Look at what would change. Then copy.
-[*][B]If something goes wrong[/B]: Don't panic. You can get things back.
-[*][B]You're set[/B]: Good work. Here is where you stand.
-[/LIST][/SPOILER]
+The 7 steps. The pictures are examples, with the suggested switches clicked on.
+[B]1. Welcome to Fury's Account Sync[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/start-1.jpg[/IMG]
+[B]2. Pick your main and take a snapshot[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/start-2.jpg[/IMG]
+[B]3. What to copy[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/start-3.jpg[/IMG]
+[B]4. The two careful ones[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/start-4.jpg[/IMG]
+[B]5. Copy it on another account[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/start-5.jpg[/IMG]
+[B]6. If something goes wrong[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/start-6.jpg[/IMG]
+[B]7. You're set[/B]
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/start-7.jpg[/IMG][/SPOILER]
 [B]Every feature[/B]
 [SPOILER][B]How it works[/B]
 Every account on the same PC shares this addon's saved file. Your main account takes a snapshot of its setup. Your other accounts copy it when they log in.
