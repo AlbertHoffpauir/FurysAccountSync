@@ -460,5 +460,14 @@ SI_FURYSACCOUNTSYNC_SH7_4_2 = "/fas start と入力すると、このガイド�
 SI_FURYSACCOUNTSYNC_SH7_5 = "/fas ウィンドウを開きます: 「スナップショット作成」「変更を表示」「適用」。",
 SI_FURYSACCOUNTSYNC_SH7_6 = "Account Sync の設定を開きます。機能ごとにボックスがあります。",
 SI_FURYSACCOUNTSYNC_SH7_7 = "仕組みを1ページで説明します。",
+SI_FURYSACCOUNTSYNC_TIP_SETTINGS = "設定: メインアカウント、コピーする内容、このアカウントでコピーするかを選びます (/fas settings でも可)",
+SI_FURYSACCOUNTSYNC_TIP_SHOW_CHANGES = "下のリストを作り直します。「適用」でこのキャラクターに起こる変更がすべて表示されます。メインではスナップショット以降の変更点を表示します。まだ何も変わりません",
+SI_FURYSACCOUNTSYNC_NEW_BUILD_NAME = "新しいビルドの名前",
+SI_FURYSACCOUNTSYNC_TIP_SAVE_BUILD = "このキャラクターのスキルバー、チャンピオンスター、クイックスロット、装備中の装備を左の名前で保存します。このPCのすべてのアカウントで読み込めます。同じ名前がすでにある場合は、置き換える前に確認します",
+SI_FURYSACCOUNTSYNC_TIP_LOAD_BUILD = "選んだビルドのチェックした部分を、非戦闘時にこのキャラクターへ読み込みます。合わないものはスキップされ、上に表示されます",
+SI_FURYSACCOUNTSYNC_TIP_DELETE_BUILD = "選んだビルドをすべてのアカウントから削除します。2回クリックで確定します",
+SI_FURYSACCOUNTSYNC_PASTE_A_BUILD_HERE = "ビルドのテキスト: ここに貼り付け",
+SI_FURYSACCOUNTSYNC_TIP_BUILD_AS_TEXT = "選んだビルドを1行のテキストとして左の欄に入れ、選択した状態にします。Ctrl+C でコピーして、メモ、Discord、別のPCなど好きな場所に貼り付けられます",
+SI_FURYSACCOUNTSYNC_TIP_ADD_BUILD_TEXT = "左の欄に貼り付けた (Ctrl+V) テキストのビルドを追加します。既存のビルドは置き換えません。同じ名前がある場合は番号が付きます",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

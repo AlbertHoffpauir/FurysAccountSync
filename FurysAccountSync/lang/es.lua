@@ -460,5 +460,14 @@ SI_FURYSACCOUNTSYNC_SH7_4_2 = "Escribe /fas start para abrir esta guía otra vez
 SI_FURYSACCOUNTSYNC_SH7_5 = "Abre la ventana /fas: Tomar instantánea, Ver cambios y Aplicar.",
 SI_FURYSACCOUNTSYNC_SH7_6 = "Abre los ajustes de Account Sync. Cada función tiene allí su propio cuadro.",
 SI_FURYSACCOUNTSYNC_SH7_7 = "Una página sobre cómo funciona.",
+SI_FURYSACCOUNTSYNC_TIP_SETTINGS = "Ajustes: elige la cuenta principal, qué copiar y si esta cuenta lo copia (también /fas settings)",
+SI_FURYSACCOUNTSYNC_TIP_SHOW_CHANGES = "Vuelve a calcular la lista de abajo: todo lo que Aplicar cambiaría en este personaje. En la principal muestra lo que ha cambiado desde la instantánea. Todavía no cambia nada",
+SI_FURYSACCOUNTSYNC_NEW_BUILD_NAME = "Nombre del nuevo arquetipo",
+SI_FURYSACCOUNTSYNC_TIP_SAVE_BUILD = "Guarda las barras de habilidades, las estrellas de campeón, los accesos rápidos y el equipo puesto de este personaje con el nombre de la izquierda. Todas las cuentas de este PC pueden cargarlo. Si el nombre ya existe, pregunta antes de reemplazar ese arquetipo",
+SI_FURYSACCOUNTSYNC_TIP_LOAD_BUILD = "Carga en este personaje las partes marcadas del arquetipo elegido, fuera de combate. Lo que no encaja se omite y se lista arriba",
+SI_FURYSACCOUNTSYNC_TIP_DELETE_BUILD = "Elimina el arquetipo elegido para todas las cuentas. Haz clic dos veces para confirmar",
+SI_FURYSACCOUNTSYNC_PASTE_A_BUILD_HERE = "Arquetipo como texto: pega uno aquí",
+SI_FURYSACCOUNTSYNC_TIP_BUILD_AS_TEXT = "Pone el arquetipo elegido en el cuadro de la izquierda como una línea de texto, ya seleccionada. Pulsa Ctrl+C para copiarla y pégala donde quieras: una nota, Discord, otro PC",
+SI_FURYSACCOUNTSYNC_TIP_ADD_BUILD_TEXT = "Añade el arquetipo cuyo texto has pegado en el cuadro de la izquierda (Ctrl+V). Nunca reemplaza otro: si el nombre ya existe, recibe un número",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

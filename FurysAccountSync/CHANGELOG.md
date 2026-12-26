@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.25.02
+- The tips of the window's buttons and the hints in its two text boxes are now in your game's language. They were always in English.
+
 ## 2026.12.25.01
 - New **Start here** guide: 7 steps in plain words instead of 10, about 2 minutes. Each step has one idea, the real switches with a short line under each, and a button to try things. Dots show where you are, and Skip goes to the last step. The last step tells you what to do next on this account and what is ticked to copy. Nothing was removed: what left the guide is still in the settings.
 

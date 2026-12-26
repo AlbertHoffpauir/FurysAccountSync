@@ -460,5 +460,14 @@ SI_FURYSACCOUNTSYNC_SH7_4_2 = "Tippe /fas start, um diese Anleitung wieder zu ö
 SI_FURYSACCOUNTSYNC_SH7_5 = "Öffnet das /fas-Fenster: Schnappschuss erstellen, Änderungen zeigen und Anwenden.",
 SI_FURYSACCOUNTSYNC_SH7_6 = "Öffnet die Einstellungen von Account Sync. Jede Funktion hat dort ein eigenes Feld.",
 SI_FURYSACCOUNTSYNC_SH7_7 = "Eine Seite darüber, wie es funktioniert.",
+SI_FURYSACCOUNTSYNC_TIP_SETTINGS = "Einstellungen: Hauptaccount wählen, was kopiert wird und ob dieser Account es kopiert (auch /fas settings)",
+SI_FURYSACCOUNTSYNC_TIP_SHOW_CHANGES = "Stellt die Liste unten neu zusammen: alles, was Anwenden auf diesem Charakter ändern würde. Auf dem Hauptaccount zeigt sie, was sich seit dem Schnappschuss geändert hat. Noch wird nichts geändert",
+SI_FURYSACCOUNTSYNC_NEW_BUILD_NAME = "Name des neuen Builds",
+SI_FURYSACCOUNTSYNC_TIP_SAVE_BUILD = "Speichert Fertigkeitenleisten, Championsterne, Schnellzugriffe und angelegte Ausrüstung dieses Charakters unter dem Namen links. Jeder Account auf diesem PC kann den Build laden. Ist der Name schon vergeben, wird vor dem Ersetzen gefragt",
+SI_FURYSACCOUNTSYNC_TIP_LOAD_BUILD = "Lädt die angekreuzten Teile des gewählten Builds auf diesen Charakter, außerhalb des Kampfes. Was nicht passt, wird übersprungen und oben aufgeführt",
+SI_FURYSACCOUNTSYNC_TIP_DELETE_BUILD = "Löscht den gewählten Build für alle Accounts. Zum Bestätigen zweimal klicken",
+SI_FURYSACCOUNTSYNC_PASTE_A_BUILD_HERE = "Build als Text: hier einfügen",
+SI_FURYSACCOUNTSYNC_TIP_BUILD_AS_TEXT = "Schreibt den gewählten Build als eine markierte Textzeile in das Feld links. Drücke Strg+C, um ihn zu kopieren, und füge ihn dann irgendwo ein: in eine Notiz, in Discord, auf einem anderen PC",
+SI_FURYSACCOUNTSYNC_TIP_ADD_BUILD_TEXT = "Fügt den Build hinzu, dessen Text du in das Feld links eingefügt hast (Strg+V). Er ersetzt nie einen Build: Ein vergebener Name bekommt eine Nummer",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

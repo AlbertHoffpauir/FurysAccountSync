@@ -460,5 +460,14 @@ SI_FURYSACCOUNTSYNC_SH7_4_2 = "输入 /fas start 再次打开本指南。标题�
 SI_FURYSACCOUNTSYNC_SH7_5 = "打开 /fas 窗口：创建快照、显示更改和应用。",
 SI_FURYSACCOUNTSYNC_SH7_6 = "打开 Account Sync 设置。每个功能在那里都有自己的框。",
 SI_FURYSACCOUNTSYNC_SH7_7 = "用一页说明它的工作方式。",
+SI_FURYSACCOUNTSYNC_TIP_SETTINGS = "设置：选择主账号、要复制的内容，以及此账号是否复制（也可用 /fas settings）",
+SI_FURYSACCOUNTSYNC_TIP_SHOW_CHANGES = "重新计算下方列表：“应用”会在此角色上更改的所有内容。在主账号上则显示自快照以来的变化。目前还不会更改任何内容",
+SI_FURYSACCOUNTSYNC_NEW_BUILD_NAME = "新方案名称",
+SI_FURYSACCOUNTSYNC_TIP_SAVE_BUILD = "以左侧的名称保存此角色的技能栏、勇士星、快捷栏和已穿戴的装备。这台电脑上的每个账号都能载入。如果名称已被使用，替换前会先询问",
+SI_FURYSACCOUNTSYNC_TIP_LOAD_BUILD = "在非战斗状态下，把所选方案中勾选的部分载入此角色。不适合的内容会跳过并列在上方",
+SI_FURYSACCOUNTSYNC_TIP_DELETE_BUILD = "为所有账号删除所选方案。点击两次以确认",
+SI_FURYSACCOUNTSYNC_PASTE_A_BUILD_HERE = "方案文本：粘贴到这里",
+SI_FURYSACCOUNTSYNC_TIP_BUILD_AS_TEXT = "把所选方案以一行文本放入左侧的框中并选中。按 Ctrl+C 复制，然后粘贴到任何地方：笔记、Discord 或另一台电脑",
+SI_FURYSACCOUNTSYNC_TIP_ADD_BUILD_TEXT = "添加你粘贴到左侧框中（Ctrl+V）的文本所对应的方案。它绝不会替换已有方案：名称已被使用时会加上编号",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

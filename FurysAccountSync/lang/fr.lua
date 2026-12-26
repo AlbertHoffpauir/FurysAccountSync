@@ -460,5 +460,14 @@ SI_FURYSACCOUNTSYNC_SH7_4_2 = "Tapez /fas start pour rouvrir ce guide. Commencer
 SI_FURYSACCOUNTSYNC_SH7_5 = "Ouvre la fenêtre /fas : Prendre un instantané, Voir les changements et Appliquer.",
 SI_FURYSACCOUNTSYNC_SH7_6 = "Ouvre les réglages d'Account Sync. Chaque fonction y a son propre cadre.",
 SI_FURYSACCOUNTSYNC_SH7_7 = "Une page sur le fonctionnement.",
+SI_FURYSACCOUNTSYNC_TIP_SETTINGS = "Réglages : choisissez le compte principal, ce qu'il faut copier et si ce compte le copie (aussi /fas settings)",
+SI_FURYSACCOUNTSYNC_TIP_SHOW_CHANGES = "Recalcule la liste ci-dessous : tout ce qu'Appliquer changerait sur ce personnage. Sur le compte principal, elle montre ce qui a changé depuis l'instantané. Rien ne change encore",
+SI_FURYSACCOUNTSYNC_NEW_BUILD_NAME = "Nom du nouvel archétype",
+SI_FURYSACCOUNTSYNC_TIP_SAVE_BUILD = "Enregistre les barres de compétences, les étoiles de champion, les raccourcis et l'équipement porté de ce personnage sous le nom à gauche. Tous les comptes de ce PC peuvent le charger. Si le nom est déjà pris, une confirmation est demandée avant de remplacer l'archétype",
+SI_FURYSACCOUNTSYNC_TIP_LOAD_BUILD = "Charge les parties cochées de l'archétype choisi sur ce personnage, hors combat. Ce qui ne convient pas est ignoré et listé au-dessus",
+SI_FURYSACCOUNTSYNC_TIP_DELETE_BUILD = "Supprime l'archétype choisi pour tous les comptes. Cliquez deux fois pour confirmer",
+SI_FURYSACCOUNTSYNC_PASTE_A_BUILD_HERE = "Archétype en texte : collez-en un ici",
+SI_FURYSACCOUNTSYNC_TIP_BUILD_AS_TEXT = "Met l'archétype choisi dans la case de gauche en une ligne de texte, déjà sélectionnée. Appuyez sur Ctrl+C pour la copier, puis collez-la où vous voulez : une note, Discord, un autre PC",
+SI_FURYSACCOUNTSYNC_TIP_ADD_BUILD_TEXT = "Ajoute l'archétype dont vous avez collé le texte dans la case de gauche (Ctrl+V). Il n'en remplace jamais un autre : un nom déjà pris reçoit un numéro",
 }
 for id, text in pairs(strings) do SafeAddString(_G[id], text, 1) end

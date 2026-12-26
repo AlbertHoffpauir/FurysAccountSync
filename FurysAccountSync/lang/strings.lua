@@ -467,5 +467,14 @@ SI_FURYSACCOUNTSYNC_SH7_4_2 = "Type /fas start to open this guide again. Start h
 SI_FURYSACCOUNTSYNC_SH7_5 = "Opens the /fas window: Take snapshot, Show changes and Apply.",
 SI_FURYSACCOUNTSYNC_SH7_6 = "Opens Account Sync settings. Every feature has its own box there.",
 SI_FURYSACCOUNTSYNC_SH7_7 = "One page on how it works.",
+SI_FURYSACCOUNTSYNC_TIP_SETTINGS = "Settings: pick the main account, what to copy, and whether this account copies it (also /fas settings)",
+SI_FURYSACCOUNTSYNC_TIP_SHOW_CHANGES = "Works out the list below again: everything Apply would change on this character. On the main it shows what changed since the snapshot. Nothing changes yet",
+SI_FURYSACCOUNTSYNC_NEW_BUILD_NAME = "New build name",
+SI_FURYSACCOUNTSYNC_TIP_SAVE_BUILD = "Saves this character's skill bars, champion stars, quickslots and worn gear under the name on the left. Every account on this PC can load it. A name that is already taken asks before it replaces that build",
+SI_FURYSACCOUNTSYNC_TIP_LOAD_BUILD = "Loads the ticked parts of the chosen build onto this character, out of combat. What doesn't fit is skipped and listed above",
+SI_FURYSACCOUNTSYNC_TIP_DELETE_BUILD = "Deletes the chosen build for every account. Click twice to confirm",
+SI_FURYSACCOUNTSYNC_PASTE_A_BUILD_HERE = "Build as text: paste one here",
+SI_FURYSACCOUNTSYNC_TIP_BUILD_AS_TEXT = "Puts the chosen build into the box on the left as one line of text, selected. Press Ctrl+C to copy it, then paste it anywhere: a note, Discord, another PC",
+SI_FURYSACCOUNTSYNC_TIP_ADD_BUILD_TEXT = "Adds the build whose text you pasted into the box on the left (Ctrl+V). It never replaces a build: a name that is taken gets a number",
 }
 for id, text in pairs(strings) do ZO_CreateStringId(id, text) end
