@@ -14,6 +14,8 @@
 
 Du hast mehr als einen Account auf diesem PC? Jeden davon gleich einzurichten dauert ewig. Account Sync erledigt das für dich. Du richtest einen Account so ein, wie du ihn magst. Deine anderen Accounts kopieren ihn: Spieleinstellungen, Tastenbelegung, Chat-Aussehen, Addon-Einstellungen und wo deine Fenster sitzen. Du wählst aus, was. Auf keinem Account ändert sich etwas, bis du es dort sagst.
 
+**Video-Anleitung:** Sieh in meinem Video, wie alles funktioniert. [Auf YouTube ansehen](https://youtube.com/live/HGjhkhiogR4) (Englisch).
+
 ## Was du brauchst
 
 Du brauchst zwei kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Suche in Minion nach jeder einzelnen und installiere sie.
@@ -42,6 +44,7 @@ Hier starten ist eine kurze Anleitung mit den echten Schaltern des Addons. Was d
 - **Zurück**, **Weiter** und **Überspringen** sind unten. **Überspringen** führt zum letzten Schritt. Klicke einen Punkt an, um zu einem Schritt zu springen.
 - Auf keinem Account ändert sich etwas, bis du es dort sagst. Der automatische Schnappschuss ist als guter erster Versuch mit **(empfohlen)** markiert; er bleibt aus, bis du ihn anklickst. Zu Beginn sind nur die Dinge angekreuzt, die sich sicher kopieren lassen: die Seiten der Spieleinstellungen, die Tastenbelegung und das Chat-Aussehen.
 - Der letzte Schritt zeigt, was an und was aus ist.
+- Der erste und der letzte Schritt haben einen Knopf für das Einführungsvideo.
 - Noch einmal? Klicke auf **Hier starten** in der Titelleiste des Fensters, oder gib `/fas start` ein.
 
 Die 7 Schritte:

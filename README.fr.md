@@ -14,6 +14,8 @@
 
 Vous avez plus d'un compte sur ce PC ? Les configurer tous de la même façon prend une éternité. Account Sync le fait pour vous. Vous configurez un compte comme vous l'aimez. Vos autres comptes le copient : réglages du jeu, raccourcis, apparence du chat, réglages des addons et emplacement de vos fenêtres. Vous choisissez quoi. Rien ne change sur aucun compte tant que vous ne l'avez pas décidé sur ce compte.
 
+**Vidéo tutoriel :** voyez comment tout fonctionne dans ma vidéo. [La regarder sur YouTube](https://youtube.com/live/HGjhkhiogR4) (en anglais).
+
 ## Ce qu'il vous faut
 
 Il vous faut deux petites bibliothèques. Elles sont gratuites, et l'addon ne se charge pas sans elles. Cherchez chacune dans Minion et installez-la.
@@ -42,6 +44,7 @@ Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que
 - **Retour**, **Suivant** et **Passer** sont en bas. **Passer** mène à la dernière étape. Cliquez sur un point pour aller à une étape.
 - Rien ne change sur aucun compte tant que vous ne l'avez pas décidé sur ce compte. L'instantané automatique est marqué **(suggéré)** comme bon premier essai ; il reste désactivé tant que vous ne cliquez pas dessus. Seuls les éléments sûrs à copier sont cochés au départ : les pages de réglages du jeu, les raccourcis et l'apparence du chat.
 - La dernière étape montre ce qui est activé et ce qui ne l'est pas.
+- La première et la dernière étape ont un bouton pour la vidéo d'introduction.
 - Le revoir ? Cliquez sur **Commencer ici** dans la barre de titre de la fenêtre, ou tapez `/fas start`.
 
 Les 7 étapes :

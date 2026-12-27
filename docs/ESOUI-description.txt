@@ -11,6 +11,9 @@
 
 Got more than one account on this PC? Set up one the way you like it, and your other accounts copy it: game settings, keybinds, chat look, addon settings and where your windows sit. You pick what. Nothing changes on any account until you say so there.
 
+[CENTER][YOUTUBE]HGjhkhiogR4[/YOUTUBE]
+[SIZE="1"][URL="https://youtube.com/live/HGjhkhiogR4"]Watch it on YouTube[/URL][/SIZE][/CENTER]
+
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]Why players use it[/B][/COLOR][/FONT][/SIZE]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/divider.png[/IMG]
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/icon-sync.png[/IMG] [COLOR="#A08CFF"][B]Set up one account, the others copy it.[/B][/COLOR] Game settings, keybinds, chat look, addon settings and window spots.
@@ -45,6 +48,7 @@ Got more than one account on this PC? Set up one the way you like it, and your o
 [*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] goes to the last step. Click a dot to jump to any step.
 [*]Nothing changes on any account until you say so there. The automatic snapshot is tagged [B](suggested)[/B] as a good first try; it stays off until you click it. Only the safe things to copy are ticked to begin with: the game settings pages, keybinds and chat look.
 [*]The last step shows what is on and what is off.
+[*]The first and the last step have a button for the intro video.
 [*]Want it again? Click [B]Start here[/B] in the window's title bar, or type [FONT="Courier New"][B]/fas start[/B][/FONT].
 [/LIST]
 The 7 steps. The pictures are examples, with the suggested switches clicked on.
