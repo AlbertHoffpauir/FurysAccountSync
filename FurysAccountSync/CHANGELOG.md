@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.27.02
+- Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
+
 ## 2026.12.27.01
 - Builds page: in French, Spanish and Russian the words beside a tick box ran over the next tick box. A box now starts after the words of the one before it.
 

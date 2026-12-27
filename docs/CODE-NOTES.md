@@ -100,6 +100,8 @@ at logout, so a character without your addon keys could wipe them from the snaps
 Snapshots older than 0.5.7 only kept the character's name.
 ```
 
+## Snapshot.lua
+
 Above `local function ForEachSetting(panel, fn)`:
 
 ```text
@@ -122,6 +124,8 @@ Before 1.0.4 an automatic snapshot got a new time at every loading screen even w
 changed, so every other account always looked behind.
 ```
 
+## Plan.lua
+
 Above `function AS.Plan(gameOnly, skipAddons, keysOnly, settingsOnly)`:
 
 ```text
@@ -134,6 +138,8 @@ addons and layout: see AddonCopy.lua. gameOnly leaves those two out.
 keysOnly: just the keybinds (the main account's other characters).
 settingsOnly: just the ticked Settings pages and chat look (the main account's other characters).
 ```
+
+## CopyHere.lua
 
 Above `function AS.CopyKeysHere(auto, after)`:
 
