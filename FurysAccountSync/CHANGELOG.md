@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.27.01
+- Builds page: in French, Spanish and Russian the words beside a tick box ran over the next tick box. A box now starts after the words of the one before it.
+
 ## 2026.12.26.01
 - **Watch the intro video** is on the first and the last step of Start here. It opens the video in your browser, and the game asks first.
 
