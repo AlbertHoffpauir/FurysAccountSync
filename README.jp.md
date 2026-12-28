@@ -4,6 +4,8 @@
 
 [English](README.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | **日本語** | [简体中文](README.zh.md)
 
+**ウェブサイト:** ガイド、動画、更新情報。[toolset.furyous.me](https://toolset.furyous.me/addons/accountsync.html) (英語)
+
 *英語版READMEの機械翻訳です。内容が食い違う場合は英語の原文が優先されます。アドオンの表示はゲームクライアントの言語に従います。*
 
 **AIについて:** このアドオンのコードは、私の設計と指示に基づき、AIコーディングアシスタント（Anthropic の Claude）の支援を受けて書かれています。公開前にすべてのリリースを自分のアカウントでゲーム内テストし、保守も私が行っています。問題があればコメントで報告してください。

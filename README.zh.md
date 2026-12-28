@@ -4,6 +4,8 @@
 
 [English](README.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Español](README.es.md) | [Русский](README.ru.md) | [日本語](README.jp.md) | **简体中文**
 
+**网站：** 指南、视频和更新内容。[toolset.furyous.me](https://toolset.furyous.me/addons/accountsync.html)（英文）
+
 *本文是英文 README 的机器翻译。如有出入，以英文原文为准。插件会按你的游戏客户端语言显示文字。*
 
 **关于 AI：** 本插件的代码是在 AI 编程助手（Anthropic 的 Claude）的帮助下，按照我的设计和指示编写的。每个版本发布前，我都会用自己的账号进行游戏内测试，并由我维护。如有任何问题，请在评论中报告。
