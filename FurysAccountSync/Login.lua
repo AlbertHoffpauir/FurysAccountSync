@@ -59,15 +59,18 @@ local function OnFirstActivation()
     local snap = AS.SV().snapshot
     if AS.IsMain() and AS.OtherSyncActive() then AS.Msg(OTHER_SYNC_MAIN_TEXT, nil, "imp") end
 
-    -- One line, the first time an account logs in with this addon: how to open it.
+    -- The first time an account logs in with this addon: LibFury's small welcome pop-up with a button that opens
+    -- the window. A LibFury from before the pop-up writes the text as one chat line.
     if firstTime then
+        local text
         if not AS.SV().main then
-            AS.Msg(GetString(SI_FURYSACCOUNTSYNC_WELCOME_TYPE_FAS_TO_SET_IT), nil, "minor")
+            text = GetString(SI_FURYSACCOUNTSYNC_WELCOME_TYPE_FAS_TO_SET_IT)
         elseif not AS.IsMain() and snap then
-            AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_MAIN_HAS_A_SETUP_THIS_ACCOUNT_CAN_COPY), AS.SV().main), nil, "minor")
+            text = zo_strformat(GetString(SI_FURYSACCOUNTSYNC_MAIN_HAS_A_SETUP_THIS_ACCOUNT_CAN_COPY), AS.SV().main)
         elseif not AS.IsMain() then
-            AS.Msg(GetString(SI_FURYSACCOUNTSYNC_TYPE_FAS_TO_SEE_THE_SETUP), nil, "minor")
+            text = GetString(SI_FURYSACCOUNTSYNC_TYPE_FAS_TO_SEE_THE_SETUP)
         end
+        if text then LibFury:QueueWelcome(AS.Theme, AS.Theme.MENU_NAME, text) end
     end
 
     -- Accounts that copied before remember what they copied (once).
