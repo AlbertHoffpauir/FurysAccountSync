@@ -177,6 +177,7 @@ So does everything that acts or sends mail by itself: auto-demote, raffle confir
 sent without a click, welcome mails sent without a click. Each account turns those on itself.
 The list of guilds with alerts and the two "open the report at login" switches stay too: accounts
 are in different guilds, and on older installs a guild that is not on the list counts as on.
+The Guild rules of a guild the main is not in stay as well ("+" in the keep list).
 ```
 
 Above `if key ~= nil and rawget(_G, key) == nil then key = nil end`:

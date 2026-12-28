@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.27.04
+- Guild Toolset: the Guild rules (bank alert limits, bank space, inactivity, milestones) of a guild your main account isn't in now stay as you set them on each account. Before, every copy put them back to the main account's general ones.
+
 ## 2026.12.27.03
 - Guild Toolset: each account now keeps its own list of guilds to get alerts from, and its own choice of whether a report opens at login. Before, they were copied from the main account, and guilds you had turned off on another account came back on.
 
