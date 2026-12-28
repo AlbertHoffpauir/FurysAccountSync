@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.27.03
+- Guild Toolset: each account now keeps its own list of guilds to get alerts from, and its own choice of whether a report opens at login. Before, they were copied from the main account, and guilds you had turned off on another account came back on.
+
 ## 2026.12.27.02
 - Tidied up the code: long files and functions are split by job. Nothing you see or do changes.
 

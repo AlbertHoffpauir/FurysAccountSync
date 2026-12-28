@@ -414,7 +414,7 @@ SI_FURYSACCOUNTSYNC_ADD_FROM_TEXT = "Add from text",
 
 -- Small words used inside other lines
 SI_FURYSACCOUNTSYNC_NEVER = "never",
-SI_FURYSACCOUNTSYNC_GUILD_TOOLSET_COPY_TIP = "Fury's Guild Toolset: its settings are copied. Each account keeps its own guild records (history, raffles, applications, bank alerts) and its own choice for what acts by itself: auto-demote, raffle confirmation mails sent automatically, welcome mails sent without a click.",
+SI_FURYSACCOUNTSYNC_GUILD_TOOLSET_COPY_TIP = "Fury's Guild Toolset: its settings are copied. Each account keeps its own guild records (history, raffles, applications, bank alerts), its own list of guilds to get alerts from, its own choice of whether a report opens at login, and its own choice for what acts by itself: auto-demote, raffle confirmation mails sent automatically, welcome mails sent without a click.",
 SI_FURYSACCOUNTSYNC_G_SNAP_STATUS = "Snapshot: <<1>>.",
 SI_FURYSACCOUNTSYNC_G_SNAP_TIP = "Saves the main account's setup as it is right now, from the character you're on. That character becomes the main character. Greyed out unless you're on the main account.",
 SI_FURYSACCOUNTSYNC_G_CAREFUL_TIP = "The settings of the ticked addons that are turned on for this account. Their stats, logs and collected data stay as this account has them. Ends with a UI reload.",

@@ -175,6 +175,8 @@ Guild Toolset keeps its settings per account, in one table with the
 account's guild records. Its settings are copied; the records stay as each account has them.
 So does everything that acts or sends mail by itself: auto-demote, raffle confirmation mails
 sent without a click, welcome mails sent without a click. Each account turns those on itself.
+The list of guilds with alerts and the two "open the report at login" switches stay too: accounts
+are in different guilds, and on older installs a guild that is not on the list counts as on.
 ```
 
 Above `if key ~= nil and rawget(_G, key) == nil then key = nil end`:
