@@ -430,6 +430,7 @@ SI_FURYSACCOUNTSYNC_SH2_2	Start here guide, plain line, or the small line under 
 SI_FURYSACCOUNTSYNC_SH2_3	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSACCOUNTSYNC_SH2_4	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSACCOUNTSYNC_SH2_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_SH2_6	Start here guide step 2, plain line above the three "Same ... on all this account's characters" tick boxes | wraps | plain words a child can read; "these three" = the three tick boxes below
 SI_FURYSACCOUNTSYNC_SH3_TITLE	Start here guide, step title | ~40 chars | plain words a child can read, short sentences
 SI_FURYSACCOUNTSYNC_SH3_IDEA	Start here guide, big line under the step's title | wraps | plain words a child can read, short sentences
 SI_FURYSACCOUNTSYNC_SH3_2	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences

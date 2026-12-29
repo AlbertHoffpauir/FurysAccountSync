@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.29.03
+- **Start here now covers one account with several characters.** Step 2 has the three switches that give every character on the main account the same game settings, keybinds, and chat and meter spots. They were only in settings, so new players missed them and had to log in again. Step 1 says the addon works for one account as well as several. Thanks to the guild member who reported it. A reload of the UI is enough.
+
 ## 2026.12.29.02
 - **New players notice Start here.** On a new install the Start here button is bright until the guide is finished, says "Continue: step 2 of 7" when you stopped on the way, and the settings window asks "New here?" on top. Skip closes the guide. Nothing changes if you already had the addon.
 - Needs LibFury 2026.12.29.08. A reload of the UI is enough.
