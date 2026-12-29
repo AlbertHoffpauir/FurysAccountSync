@@ -195,6 +195,12 @@ With [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) inst
 
 All free on ESOUI and in Minion.
 
+<!-- md-only -->
+## Downloads
+
+- The addon: [ESOUI](https://www.esoui.com/downloads/info5106.html) or Minion.
+- The Windows tool: [FurysAccountSync-WindowsTool-0.2.12.zip](https://github.com/AlbertHoffpauir/FurysAccountSync/raw/main/downloads/FurysAccountSync-WindowsTool-0.2.12.zip). Unzip it anywhere outside the game's AddOns folder and double-click **Fury's Account Sync.cmd**.
+
 ## License
 
 License: free to use and share for noncommercial purposes under the [PolyForm Noncommercial License 1.0.0](LICENSE). Selling it, or any other commercial use, needs a separate license from me: open an issue here on GitHub or send me a private message on ESOUI.
