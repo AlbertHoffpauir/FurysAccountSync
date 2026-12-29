@@ -194,6 +194,7 @@ local function OnLoaded(_, addonName)
     I.SV, newInstall = AS.Theme.SavedVars("FurysAccountSync_SV")
     -- The Start here walkthrough opens with the /fas window the first time, on a new install only.
     if newInstall then AS.SV().walkthroughPending = true end
+    AS.Theme.KeepGuide(newInstall)
     Merge(I.SV, Defaults())
     -- 0.1.4 to 0.2.0 had the front and back bar as two choices; they are one again
     if AS.SV().buildParts.front ~= nil or AS.SV().buildParts.back ~= nil then

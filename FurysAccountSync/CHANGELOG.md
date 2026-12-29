@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.29.02
+- **New players notice Start here.** On a new install the Start here button is bright until the guide is finished, says "Continue: step 2 of 7" when you stopped on the way, and the settings window asks "New here?" on top. Skip closes the guide. Nothing changes if you already had the addon.
+- Needs LibFury 2026.12.29.08. A reload of the UI is enough.
+
 ## 2026.12.29.01
 - **New settings window.** Settings > Addons > Fury's Account Sync now starts with a big button, "Open the settings window". The window holds the same settings as short rows: the small buttons at the end of a row turn it on or off, a click on a row shows the rest of its settings on the right, and there is a search box and "Only what is on". "What to copy" and "Which addons" are pages of their own there, one row per tick box, so the long addon list can be searched and cut down to what is ticked. The gear on the addon's window opens it, and the gear on the settings window opens the page under Settings > Addons. No setting changed. Needs LibFury 2026.12.29.02. A reload of the UI is enough.
 
