@@ -3,6 +3,7 @@
 local AS = FurysAccountSync
 
 local panel
+local window   -- the settings window (LibFury, T.BoxDoor)
 
 local function ModeChoices()
     return { GetString(SI_FURYSACCOUNTSYNC_OFF), GetString(SI_FURYSACCOUNTSYNC_ASK_ME_WHEN_I_LOG_IN),
@@ -135,7 +136,7 @@ end
 
 local function AddWhatToCopy(controls, sv)
     AddAll(controls, {
-        { type = "header", name = GetString(SI_FURYSACCOUNTSYNC_N3_WHAT_TO_COPY),
+        { type = "header", name = GetString(SI_FURYSACCOUNTSYNC_N3_WHAT_TO_COPY), furyRows = true,
             tip = GetString(SI_FURYSACCOUNTSYNC_GAME_SETTINGS_PAGES_KEYBINDS_CHAT_LOOK) },
         { type = "description",
           text = GetString(SI_FURYSACCOUNTSYNC_GRAPHICS_AND_SOUND_ARE_ALREADY_THE) },
@@ -202,7 +203,7 @@ local function AddWhichAddons(controls, sv)
         }
     end
     controls[#controls + 1] = {
-        type = "submenu", name = GetString(SI_FURYSACCOUNTSYNC_N4_WHICH_ADDONS),
+        type = "submenu", name = GetString(SI_FURYSACCOUNTSYNC_N4_WHICH_ADDONS), furyRows = true,
         tooltip = GetString(SI_FURYSACCOUNTSYNC_CLICK_TO_SHOW_OR_HIDE_THE),
         controls = pickBoxes,
     }
@@ -388,10 +389,13 @@ function AS.InitSettings()
     for _, o in ipairs(AS.Theme.ThemeOptions()) do controls[#controls + 1] = o end   -- Theme (Fury's theme / ESO theme)
     controls = Boxes(controls)   -- each part in its own box
     AS.Theme.MoreOptions(controls)   -- the other Fury addons, at the very end (open)
+    -- The settings window: the same boxes as short rows (LibFury). The big button that opens it comes first.
+    window = AS.Theme.BoxDoor(controls, { panel = panel, title = AS.title, version = AS.version,
+        start = function() AS.ShowWalkthrough() end })
     LAM:RegisterOptionControls("FurysAccountSync_Settings", controls)
     AS.Theme.StylePanel(panel)   -- glyph and Prose Antique title
 end
 
 function AS.OpenSettings()
-    LibAddonMenu2:OpenToPanel(panel)
+    window:Show()
 end
