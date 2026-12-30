@@ -129,7 +129,7 @@ El personaje principal es el último con el que pulsaste **Tomar instantánea**.
 - Un cambio actúa sobre el personaje en el que estás. **Actualizar** guarda cómo está el juego ahora en el perfil elegido. Antes pregunta, con el nombre del perfil.
 - **La sincronización espera** en todas las cuentas de este PC mientras un personaje usa un perfil. Así, una configuración para grabar nunca acaba en tus otras cuentas. Sigue después de **Volver a lo normal**. Tus otros personajes reciben un aviso en el chat al conectarse, si habrían copiado o guardado algo.
 - **Una sola ventana del juego mientras un perfil está activo.** El juego guarda en memoria los datos de los addons y los vuelve a escribir enteros. Una segunda ventana abierta antes del cambio puede sobrescribir tu ajuste normal guardado.
-- Si la posición de ventanas es distinta, un cambio termina con una recarga de la interfaz. Antes pregunta una ventana emergente.
+- Si la posición de ventanas es distinta, un cambio termina con una recarga de la interfaz. Antes pregunta una ventana emergente. Las ventanas de chat y el historial de botín de **Fury's Quality of Life** se mueven al momento, para todas las cuentas de este PC.
 
 ## Si algo va mal
 

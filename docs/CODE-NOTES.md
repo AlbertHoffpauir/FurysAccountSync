@@ -164,6 +164,8 @@ recording value would be saved as normal.
 While any character is on a profile all syncing waits (I.SyncWaits), on every account: snapshot, Apply and the
 copies at login would otherwise carry the profile to the other accounts or put normal back over it.
 Characters that would have saved or copied something by themselves say so at login (SyncsByItself in Login.lua).
+setup.windows = the spots of Quality of Life's chat windows and Loot History (QOL.WindowSpots, QOL.MoveWindows), held with
+"layout". They are PC-wide there, so another character's normal comes from TakeSharedNormal, and no UI reload is needed.
 Two game windows: each keeps its own copy of the saved data from when its UI loaded and writes all of it at zone
 changes, reloads and logout. A window loaded before the switch can write profilesOn (and "normal") away; an addon can't
 read the file again, so the texts say to use one window.

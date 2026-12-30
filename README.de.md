@@ -129,7 +129,7 @@ Willst du ein Setup zum Spielen und ein anderes zum Aufnehmen? Speichere die Ein
 - Ein Wechsel gilt für den Charakter, auf dem du gerade bist. **Aktualisieren** speichert die jetzige Einstellung des Spiels im gewählten Profil. Vorher wird mit dem Namen des Profils nachgefragt.
 - **Der Abgleich wartet** auf allen Accounts dieses PCs, solange ein Charakter ein Profil nutzt. So landet ein Aufnahme-Setup nie auf deinen anderen Accounts. Nach **Zurück zu normal** geht es weiter. Deine anderen Charaktere bekommen beim Einloggen eine Chatzeile dazu, wenn sie sonst etwas kopiert oder gespeichert hätten.
 - **Nur ein Spielfenster, solange ein Profil aktiv ist.** Das Spiel hält die gespeicherten Addon-Daten im Speicher und schreibt sie komplett zurück. Ein zweites Fenster, das vor dem Wechsel offen war, kann so deine gespeicherte normale Einstellung überschreiben.
-- Unterscheiden sich die Fensterpositionen, endet ein Wechsel mit einem Neuladen der UI. Ein Pop-up fragt vorher.
+- Unterscheiden sich die Fensterpositionen, endet ein Wechsel mit einem Neuladen der UI. Ein Pop-up fragt vorher. Die Chatfenster und der Beuteverlauf von **Fury's Quality of Life** wechseln sofort, für alle Accounts dieses PCs.
 
 ## Wenn etwas schiefgeht
 

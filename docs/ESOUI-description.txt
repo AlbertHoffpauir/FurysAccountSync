@@ -137,7 +137,7 @@ Want one setup for playing and another for recording? Type [FONT="Courier New"][
 [*][B]What a profile can hold:[/B] game settings, keybinds, chat look, window spots and sound. Window spots and sound start unticked. Video settings are not part of it. Other addons' settings are not touched.
 [*][B]What is different[/B] lists what differs between two profiles, or between a profile and your normal setup, and whether each setting changes for this character, the account or the whole PC.
 [*][B]Syncing waits[/B] on every account on this PC while a character is on a profile, so a recording setup never ends up on your other accounts. Your other characters say so in chat at login. Play in one game window while a profile is on: a second one that was open before the switch can overwrite your saved normal setup.
-[*]If the window spots differ, a switch ends with a UI reload. A pop-up asks first.
+[*]If the window spots differ, a switch ends with a UI reload. A pop-up asks first. The chat windows and Loot History of Fury's Quality of Life move at once, for every account on this PC.
 [/LIST]
 
 [B]It only changes what you tell it to[/B]

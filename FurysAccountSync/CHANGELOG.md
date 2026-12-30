@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026.12.30.01
+- **Window spots in a profile now include the chat windows and Loot History of Fury's Quality of Life.** They move at once, without a reload. That addon keeps one spot for the whole PC, so they move for every account until you go back to normal. Needs Fury's Quality of Life 2026.12.30.02.
+- A reload of the UI is enough.
+
 ## 2026.12.29.07
 - While a character is on a profile, your other characters say so in chat at login, if they would have saved or copied something. So a forgotten profile no longer pauses syncing without a word.
 - How it works and the README now say to play in one game window while a profile is on. A second window that was open before the switch can overwrite your saved normal setup.

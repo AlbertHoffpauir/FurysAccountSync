@@ -62,6 +62,22 @@ local function WriteLayout(layout, list)
     end
 end
 
+-- The chat windows and Loot History of Fury's Quality of Life. It keeps one spot each for the whole PC and
+-- moves them without a UI reload.
+local function ReadWindows()
+    local QOL = rawget(_G, "FurysQualityOfLife")
+    return QOL and QOL.WindowSpots and QOL.WindowSpots() or {}
+end
+
+function I.SameSpot(a, b)
+    return a.x == b.x and a.y == b.y and a.w == b.w and a.h == b.h
+end
+
+local function PutWindows(windows)
+    local QOL = rawget(_G, "FurysQualityOfLife")
+    if QOL and QOL.MoveWindows then QOL.MoveWindows(windows) end
+end
+
 -- How the game is set up on this character now.
 local function Capture(parts)
     local setup = { time = GetTimeStamp(), parts = {} }
@@ -69,7 +85,7 @@ local function Capture(parts)
     if parts.settings then setup.settings = I.ReadPages() end
     if parts.keybinds then setup.actions, setup.binds = I.ReadKeybinds() end
     if parts.chat then setup.chat = I.ReadChat() end
-    if parts.layout then setup.layout = ReadLayout() end
+    if parts.layout then setup.layout, setup.windows = ReadLayout(), ReadWindows() end
     if parts.sound then setup.sound = I.ReadPage(SETTING_PANEL_AUDIO, SETTING_TYPE_AUDIO) end
     return setup
 end
@@ -98,7 +114,9 @@ local function TakeSharedNormal(normal, other)
         for _, list in pairs(normal.settings) do TakeSharedSettings(list, was) end
     end
     if other.touched.sound then normal.sound = I.CopyCapped(other.normal.sound) end
-    if not other.touched.layout or other.account ~= GetDisplayName() then return end
+    if not other.touched.layout then return end
+    normal.windows = I.CopyCapped(other.normal.windows)
+    if other.account ~= GetDisplayName() then return end
     for _, part in ipairs(I.LAYOUT_PARTS) do
         if part.wide then normal.layout[part.key] = I.CopyCapped(other.normal.layout[part.key]) end
     end
@@ -127,6 +145,7 @@ end
 -- Puts everything but the window spots in place, then calls done(finished, plan of what is left).
 local function Carry(sources, plan, done)
     AS.busy = true
+    if sources.layout then PutWindows(sources.windows) end
     local function finish(finished, secondTry)
         local after = PlanFrom(sources)
         if finished and not secondTry and I.KeyCount(after) > 0 then
@@ -184,6 +203,13 @@ local function Finish(name, sources, finished, after)
     AS.RefreshWindow()
 end
 
+-- A window the profile doesn't know goes back to its normal spot.
+local function WindowsFrom(setup, on)
+    local windows = {}
+    if on and on.touched.layout then ZO_ShallowTableCopy(on.normal.windows, windows) end
+    return ZO_ShallowTableCopy(setup.windows, windows)
+end
+
 -- Where each part comes from: the profile when it holds that part, else the normal setup when a profile changed it.
 local function Sources(target, on)
     local sources = {}
@@ -194,6 +220,7 @@ local function Sources(target, on)
             sources[part] = on.normal
         end
     end
+    if sources.layout then sources.windows = WindowsFrom(sources.layout, on) end
     return sources
 end
 
@@ -335,6 +362,16 @@ function AS.DeleteProfile(name)
         AS.SV().profiles[name] = nil
         AS.RefreshWindow()
     end, nil, "danger")
+end
+
+-- Setups saved before they held these windows.
+function AS.AddWindowSpots()
+    for _, setup in pairs(AS.SV().profiles) do
+        if setup.layout and not setup.windows then setup.windows = {} end
+    end
+    for _, on in pairs(AS.SV().profilesOn) do
+        if not on.normal.windows then on.normal.windows = ReadWindows() end
+    end
 end
 
 -- A deleted character can't go back to normal, and syncing would wait for good. The game lists only the characters

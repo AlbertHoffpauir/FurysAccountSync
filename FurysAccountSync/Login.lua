@@ -70,6 +70,7 @@ local function OnFirstActivation()
     rec.seen = GetTimeStamp()
     local snap = AS.SV().snapshot
     AS.DropGoneProfiles()
+    AS.AddWindowSpots()
     if AS.IsMain() and AS.OtherSyncActive() then AS.Msg(OTHER_SYNC_MAIN_TEXT, nil, "imp") end
 
     -- The first time an account logs in with this addon: LibFury's small welcome pop-up with a button that opens

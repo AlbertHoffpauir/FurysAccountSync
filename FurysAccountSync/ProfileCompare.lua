@@ -137,6 +137,15 @@ local function AddLayout(rows, a, b, spotA, spotB)
     end
 end
 
+local function AddWindows(rows, a, b, spotA, spotB)
+    for id, spot in pairs(b) do
+        if a[id] and not I.SameSpot(a[id], spot) then
+            rows[#rows + 1] = { name = spot.name, section = GetString(SI_FURYSACCOUNTSYNC_P_LAYOUT), a = spotA, b = spotB,
+                shared = true }
+        end
+    end
+end
+
 -- Every difference between two setups, for the parts both of them hold. "" is the normal setup.
 function I.ProfileRows(nameA, nameB)
     local a, b = I.ProfileSetup(nameA), I.ProfileSetup(nameB)
@@ -149,7 +158,9 @@ function I.ProfileRows(nameA, nameB)
     if both("keybinds") then AddKeys(rows, a, b) end
     if both("chat") then AddChat(rows, a.chat, b.chat) end
     if both("layout") then
-        AddLayout(rows, a.layout, b.layout, SpotText(nameA, nameB), SpotText(nameB, nameA))
+        local spotA, spotB = SpotText(nameA, nameB), SpotText(nameB, nameA)
+        AddLayout(rows, a.layout, b.layout, spotA, spotB)
+        AddWindows(rows, a.windows, b.windows, spotA, spotB)
     end
     return rows
 end

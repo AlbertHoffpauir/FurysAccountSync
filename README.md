@@ -127,7 +127,7 @@ Want one setup for playing and another for recording? Save the game's own settin
 - A switch works on the character you're on. **Update** saves how the game is set up now into the chosen profile. It asks first, with the profile's name.
 - **Syncing waits** on every account on this PC while a character is on a profile, so a recording setup never ends up on your other accounts. It goes on after **Back to normal**. Your other characters get a chat line about it at login, if they would have copied or saved something.
 - **One game window while a profile is on.** The game keeps an addon's saved data in memory and writes all of it back. So a second window that was open before the switch can overwrite your saved normal setup.
-- If the window spots differ, a switch ends with a UI reload. A pop-up asks first.
+- If the window spots differ, a switch ends with a UI reload. A pop-up asks first. The chat windows and Loot History of **Fury's Quality of Life** move at once, for every account on this PC.
 
 ## If something goes wrong
 
