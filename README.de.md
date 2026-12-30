@@ -127,7 +127,8 @@ Willst du ein Setup zum Spielen und ein anderes zum Aufnehmen? Speichere die Ein
 - **Was ein Profil speichern kann:** Spieleinstellungen, Tastenbelegung, Chat-Aussehen, Fensterpositionen und Ton. Fensterpositionen und Ton sind am Anfang nicht angekreuzt. Grafikeinstellungen gehören nicht dazu. Die Einstellungen anderer Addons bleiben unberührt.
 - **Was sich unterscheidet** zeigt Einstellung für Einstellung, worin sich zwei Profile oder ein Profil und deine normale Einstellung unterscheiden. Die Spalte **Gilt für** sagt, ob sich etwas für diesen Charakter, für alle Charaktere des Accounts oder für den ganzen PC ändert. Maus-, Kamera- und Toneinstellungen teilen sich zum Beispiel alle Accounts auf dem PC.
 - Ein Wechsel gilt für den Charakter, auf dem du gerade bist. **Aktualisieren** speichert die jetzige Einstellung des Spiels im gewählten Profil. Vorher wird mit dem Namen des Profils nachgefragt.
-- **Der Abgleich wartet** auf allen Accounts dieses PCs, solange ein Charakter ein Profil nutzt. So landet ein Aufnahme-Setup nie auf deinen anderen Accounts. Nach **Zurück zu normal** geht es weiter.
+- **Der Abgleich wartet** auf allen Accounts dieses PCs, solange ein Charakter ein Profil nutzt. So landet ein Aufnahme-Setup nie auf deinen anderen Accounts. Nach **Zurück zu normal** geht es weiter. Deine anderen Charaktere bekommen beim Einloggen eine Chatzeile dazu, wenn sie sonst etwas kopiert oder gespeichert hätten.
+- **Nur ein Spielfenster, solange ein Profil aktiv ist.** Das Spiel hält die gespeicherten Addon-Daten im Speicher und schreibt sie komplett zurück. Ein zweites Fenster, das vor dem Wechsel offen war, kann so deine gespeicherte normale Einstellung überschreiben.
 - Unterscheiden sich die Fensterpositionen, endet ein Wechsel mit einem Neuladen der UI. Ein Pop-up fragt vorher.
 
 ## Wenn etwas schiefgeht

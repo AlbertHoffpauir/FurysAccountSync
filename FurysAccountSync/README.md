@@ -119,7 +119,8 @@ Want one setup for playing and another for recording? Save the game's own settin
 - **What a profile can hold:** game settings, keybinds, chat look, window spots and sound. Window spots and sound start unticked. Video settings are not part of it. Other addons' settings are not touched.
 - **What is different** lists what differs between two profiles, or between a profile and your normal setup, setting by setting. The column **Changes for** says whether a setting changes for this character, for every character on the account or for the whole PC. Mouse, camera and sound settings are shared by every account on the PC, for example.
 - A switch works on the character you're on. **Update** saves how the game is set up now into the chosen profile. It asks first, with the profile's name.
-- **Syncing waits** on every account on this PC while a character is on a profile, so a recording setup never ends up on your other accounts. It goes on after **Back to normal**.
+- **Syncing waits** on every account on this PC while a character is on a profile, so a recording setup never ends up on your other accounts. It goes on after **Back to normal**. Your other characters get a chat line about it at login, if they would have copied or saved something.
+- **One game window while a profile is on.** The game keeps an addon's saved data in memory and writes all of it back. So a second window that was open before the switch can overwrite your saved normal setup.
 - If the window spots differ, a switch ends with a UI reload. A pop-up asks first.
 
 ## If something goes wrong

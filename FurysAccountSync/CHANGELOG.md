@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026.12.29.07
+- While a character is on a profile, your other characters say so in chat at login, if they would have saved or copied something. So a forgotten profile no longer pauses syncing without a word.
+- How it works and the README now say to play in one game window while a profile is on. A second window that was open before the switch can overwrite your saved normal setup.
+- A reload of the UI is enough.
+
 ## 2026.12.29.06
 - **Saving a profile now switches you to it.** Type a name and press "Save and switch to it". How things were at that moment stays your normal setup. Then change what you like and press Update.
 - Update names the profile in its question, so it is clear what you save over. Saving under a name that exists already asks the same.

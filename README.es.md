@@ -127,7 +127,8 @@ El personaje principal es el último con el que pulsaste **Tomar instantánea**.
 - **Lo que puede guardar un perfil:** ajustes del juego, atajos, aspecto del chat, posición de ventanas y sonido. La posición de ventanas y el sonido empiezan sin marcar. Los ajustes de vídeo no forman parte. Los ajustes de otros addons no se tocan.
 - **Qué es distinto** muestra, ajuste por ajuste, en qué se diferencian dos perfiles, o un perfil y tu ajuste normal. La columna **Cambia para** dice si un ajuste cambia para este personaje, para todos los personajes de la cuenta o para todo el PC. Los ajustes de ratón, cámara y sonido, por ejemplo, los comparten todas las cuentas del PC.
 - Un cambio actúa sobre el personaje en el que estás. **Actualizar** guarda cómo está el juego ahora en el perfil elegido. Antes pregunta, con el nombre del perfil.
-- **La sincronización espera** en todas las cuentas de este PC mientras un personaje usa un perfil. Así, una configuración para grabar nunca acaba en tus otras cuentas. Sigue después de **Volver a lo normal**.
+- **La sincronización espera** en todas las cuentas de este PC mientras un personaje usa un perfil. Así, una configuración para grabar nunca acaba en tus otras cuentas. Sigue después de **Volver a lo normal**. Tus otros personajes reciben un aviso en el chat al conectarse, si habrían copiado o guardado algo.
+- **Una sola ventana del juego mientras un perfil está activo.** El juego guarda en memoria los datos de los addons y los vuelve a escribir enteros. Una segunda ventana abierta antes del cambio puede sobrescribir tu ajuste normal guardado.
 - Si la posición de ventanas es distinta, un cambio termina con una recarga de la interfaz. Antes pregunta una ventana emergente.
 
 ## Si algo va mal

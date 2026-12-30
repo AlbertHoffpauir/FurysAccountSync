@@ -163,6 +163,10 @@ while another one is on a profile takes those shared values from the other one's
 recording value would be saved as normal.
 While any character is on a profile all syncing waits (I.SyncWaits), on every account: snapshot, Apply and the
 copies at login would otherwise carry the profile to the other accounts or put normal back over it.
+Characters that would have saved or copied something by themselves say so at login (SyncsByItself in Login.lua).
+Two game windows: each keeps its own copy of the saved data from when its UI loaded and writes all of it at zone
+changes, reloads and logout. A window loaded before the switch can write profilesOn (and "normal") away; an addon can't
+read the file again, so the texts say to use one window.
 A character that no longer exists is dropped at login (DropGoneProfiles), else syncing would wait for ever.
 Window spots only load with a UI reload: the pop-up comes first, and Cancel changes nothing at all.
 Video is left out: which video settings hold without a restart has to be measured in the game first.

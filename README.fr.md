@@ -127,7 +127,8 @@ Vous voulez une config pour jouer et une autre pour enregistrer des vidéos ? En
 - **Ce qu'un profil peut contenir :** réglages du jeu, raccourcis, apparence du chat, position des fenêtres et son. La position des fenêtres et le son ne sont pas cochés au départ. Les réglages vidéo n'en font pas partie. Les réglages des autres addons ne sont pas touchés.
 - **Ce qui est différent** montre, réglage par réglage, ce qui change entre deux profils ou entre un profil et votre config normale. La colonne **Change pour** dit si un réglage change pour ce personnage, pour tous les personnages du compte ou pour tout le PC. Les réglages de la souris, de la caméra et du son, par exemple, sont partagés par tous les comptes du PC.
 - Un changement agit sur le personnage actuel. **Mettre à jour** enregistre la configuration actuelle du jeu dans le profil choisi. Une question avec le nom du profil s'affiche d'abord.
-- **La synchronisation attend** sur tous les comptes de ce PC tant qu'un personnage utilise un profil. Une config d'enregistrement n'arrive donc jamais sur vos autres comptes. Elle reprend après **Retour à la normale**.
+- **La synchronisation attend** sur tous les comptes de ce PC tant qu'un personnage utilise un profil. Une config d'enregistrement n'arrive donc jamais sur vos autres comptes. Elle reprend après **Retour à la normale**. Vos autres personnages reçoivent une ligne de chat à la connexion, s'ils auraient copié ou enregistré quelque chose.
+- **Une seule fenêtre de jeu tant qu'un profil est actif.** Le jeu garde en mémoire les données des addons et les réécrit en entier. Une deuxième fenêtre ouverte avant le changement peut donc écraser votre config normale enregistrée.
 - Si la position des fenêtres est différente, un changement se termine par un rechargement de l'interface. Une fenêtre demande d'abord.
 
 ## En cas de problème

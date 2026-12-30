@@ -54,6 +54,15 @@ local function SetTextColors()
     I.C_MUTED, I.C_GOOD, I.C_WARN = "|c" .. H.MUTED, "|c" .. H.GOOD, "|c" .. H.WARN
 end
 
+-- Whether this character would save or copy something by itself at login.
+local function SyncsByItself()
+    local sv = AS.SV()
+    if AS.IsMain() and AS.IsMainChar() then return sv.autoSnapshot end
+    if not sv.main or not sv.snapshot then return false end
+    if AS.IsMain() then return sv.mainKeys or sv.mainLayout or sv.mainSettings end
+    return AS.AccountRecord().mode ~= "off"
+end
+
 -- Login: offer or apply a newer snapshot
 local function OnFirstActivation()
     local rec = AS.AccountRecord()
@@ -106,7 +115,7 @@ local function OnFirstActivation()
 
     -- While a profile is on, nothing is copied. A character that is behind catches up at its next login.
     if I.SyncWaits(true) then
-        if AS.ProfileHere() then AS.Msg(I.WaitText(), nil, "minor") end
+        if AS.ProfileHere() or SyncsByItself() then AS.Msg(I.WaitText(), nil, "minor") end
         return
     end
 
