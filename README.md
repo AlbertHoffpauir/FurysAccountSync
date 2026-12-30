@@ -119,12 +119,12 @@ The main character is the one you last pressed **Take snapshot** on. Automatic s
 Want one setup for playing and another for recording? Save the game's own settings under a name and switch between them. It works with one account too, and no main account is needed.
 
 1. Type `/fas` and click the **Profiles** tab.
-2. Set the game up the way you want it. Type a name, tick what the profile holds and press **Save this setup as a profile**.
-3. Later, choose the profile and press **Switch**. **Back to normal** puts this character back exactly as it was before the first switch.
+2. Type a name, tick what the profile holds and press **Save and switch to it**. How things are at that moment stays your normal setup. Then set the game up the way you want it and press **Update** to keep it in the profile.
+3. Later, choose the profile and press **Switch**. **Back to normal** puts this character back exactly as it was before you left your normal setup.
 
 - **What a profile can hold:** game settings, keybinds, chat look, window spots and sound. Window spots and sound start unticked. Video settings are not part of it. Other addons' settings are not touched.
 - **What is different** lists what differs between two profiles, or between a profile and your normal setup, setting by setting. The column **Changes for** says whether a setting changes for this character, for every character on the account or for the whole PC. Mouse, camera and sound settings are shared by every account on the PC, for example.
-- A switch works on the character you're on. **Update** saves how the game is set up now into the chosen profile.
+- A switch works on the character you're on. **Update** saves how the game is set up now into the chosen profile. It asks first, with the profile's name.
 - **Syncing waits** on every account on this PC while a character is on a profile, so a recording setup never ends up on your other accounts. It goes on after **Back to normal**.
 - If the window spots differ, a switch ends with a UI reload. A pop-up asks first.
 

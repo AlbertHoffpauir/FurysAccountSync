@@ -504,7 +504,6 @@ SI_FURYSACCOUNTSYNC_P_WHOLE_PC_TIP	hover tip | no limit | settings profiles: the
 SI_FURYSACCOUNTSYNC_P_NONE_YET	Profiles tab | no limit | settings profiles: the game's own settings under a name
 SI_FURYSACCOUNTSYNC_P_NOTHING_DIFFERENT	Profiles tab | short | settings profiles: the game's own settings under a name
 SI_FURYSACCOUNTSYNC_P_CHAT_FADE	Profiles tab | short | settings profiles: the game's own settings under a name
-SI_FURYSACCOUNTSYNC_P_OTHER_PLACE	Profiles tab | short | settings profiles: the game's own settings under a name
 SI_FURYSACCOUNTSYNC_P_SWITCHED	Profiles tab | no limit | settings profiles: the game's own settings under a name
 SI_FURYSACCOUNTSYNC_P_NORMAL_AGAIN	Profiles tab | short | settings profiles: the game's own settings under a name
 SI_FURYSACCOUNTSYNC_P_COMBAT_STARTED	Profiles tab | no limit | settings profiles: the game's own settings under a name
@@ -520,3 +519,7 @@ SI_FURYSACCOUNTSYNC_P_ASK_UPDATE	Profiles tab | no limit | settings profiles: th
 SI_FURYSACCOUNTSYNC_P_ASK_DELETE	Profiles tab | no limit | settings profiles: the game's own settings under a name
 SI_FURYSACCOUNTSYNC_FAS_PROFILE_NAME	chat help line | no limit | settings profiles: the game's own settings under a name
 SI_FURYSACCOUNTSYNC_FAS_NORMAL	chat help line | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SPOT_NORMAL	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SPOT_MOVED	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SPOT_OWN	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_NOTHING_YET	Profiles tab | no limit | settings profiles: the game's own settings under a name

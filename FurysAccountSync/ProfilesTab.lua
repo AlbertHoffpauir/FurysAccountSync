@@ -104,6 +104,17 @@ local function FillHeads()
     end
 end
 
+-- What the empty list says. Right after a save the profile is on and still the same as the normal setup.
+local function EmptyText()
+    local here = AS.ProfileHere()
+    if next(AS.SV().profiles) == nil then
+        return SI_FURYSACCOUNTSYNC_P_NONE_YET
+    elseif here and #allRows == 0 and compareA == here and compareB == NORMAL then
+        return SI_FURYSACCOUNTSYNC_P_NOTHING_YET
+    end
+    return SI_FURYSACCOUNTSYNC_P_NOTHING_DIFFERENT
+end
+
 local function FillList()
     local T = AS.Theme
     local rows = T.SearchRows(allRows, search:GetSearch(), function(row)
@@ -115,8 +126,7 @@ local function FillList()
     for i, row in ipairs(rows) do data[i] = ZO_ScrollList_CreateDataEntry(1, { row = row, index = i }) end
     ZO_ScrollList_Commit(list)
     FillHeads()
-    local none = next(AS.SV().profiles) == nil and SI_FURYSACCOUNTSYNC_P_NONE_YET or SI_FURYSACCOUNTSYNC_P_NOTHING_DIFFERENT
-    T.ShowEmpty(empty, rows[1] == nil and GetString(none))
+    T.ShowEmpty(empty, rows[1] == nil and GetString(EmptyText()))
 end
 
 function AS.ProfileHeadEnter(head)
@@ -133,7 +143,7 @@ function AS.ProfileHeadClick(head)
 end
 
 local function CompareAgain()
-    allRows = I.ProfileRows(I.ProfileSetup(compareA), I.ProfileSetup(compareB))
+    allRows = I.ProfileRows(compareA, compareB)
     -- by page first: the sort keeps this order for rows that tie
     table.sort(allRows, function(a, b)
         if a.section ~= b.section then return a.section < b.section end
@@ -171,12 +181,11 @@ local function FillBars()
 end
 
 function AS.SaveProfileFromWindow()
-    local name = AS.SaveProfile(nameEdit:GetText())
-    if not name then return end
-    nameEdit:SetText("")
-    nameEdit:LoseFocus()
-    chosen, compareA, compareB = name, name, NORMAL
-    AS.RefreshWindow()
+    AS.SaveProfile(nameEdit:GetText(), function(name)
+        nameEdit:SetText("")
+        nameEdit:LoseFocus()
+        chosen, compareA, compareB = name, name, NORMAL
+    end)
 end
 
 -- Building

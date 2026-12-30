@@ -122,17 +122,24 @@ local function AddChat(rows, a, b)
     end
 end
 
-local function AddLayout(rows, a, b)
+-- What a column says about a window that sits elsewhere in the other setup. "" is the normal setup.
+local function SpotText(name, other)
+    if name == "" then return GetString(SI_FURYSACCOUNTSYNC_P_SPOT_NORMAL) end
+    return GetString(other == "" and SI_FURYSACCOUNTSYNC_P_SPOT_MOVED or SI_FURYSACCOUNTSYNC_P_SPOT_OWN)
+end
+
+local function AddLayout(rows, a, b, spotA, spotB)
     for _, part in ipairs(I.LAYOUT_PARTS) do
         if not I.SameData(a[part.key], b[part.key]) then
             rows[#rows + 1] = { name = zo_strformat("<<C:1>>", part.name), section = GetString(SI_FURYSACCOUNTSYNC_P_LAYOUT),
-                a = NOTHING, b = GetString(SI_FURYSACCOUNTSYNC_P_OTHER_PLACE) }
+                a = spotA, b = spotB }
         end
     end
 end
 
--- Every difference between two setups, for the parts both of them hold.
-function I.ProfileRows(a, b)
+-- Every difference between two setups, for the parts both of them hold. "" is the normal setup.
+function I.ProfileRows(nameA, nameB)
+    local a, b = I.ProfileSetup(nameA), I.ProfileSetup(nameB)
     local rows = {}
     local function both(part) return a.parts[part] and b.parts[part] end
     if both("settings") then
@@ -141,6 +148,8 @@ function I.ProfileRows(a, b)
     if both("sound") then AddSettings(rows, a.sound, b.sound, GetString(SI_FURYSACCOUNTSYNC_P_SOUND)) end
     if both("keybinds") then AddKeys(rows, a, b) end
     if both("chat") then AddChat(rows, a.chat, b.chat) end
-    if both("layout") then AddLayout(rows, a.layout, b.layout) end
+    if both("layout") then
+        AddLayout(rows, a.layout, b.layout, SpotText(nameA, nameB), SpotText(nameB, nameA))
+    end
     return rows
 end

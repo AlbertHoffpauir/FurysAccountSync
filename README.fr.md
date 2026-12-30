@@ -121,12 +121,12 @@ Le personnage principal est celui sur lequel vous avez appuyé en dernier sur **
 Vous voulez une config pour jouer et une autre pour enregistrer des vidéos ? Enregistrez les réglages du jeu sous un nom et passez de l'un à l'autre. Cela marche aussi avec un seul compte, et aucun compte principal n'est nécessaire.
 
 1. Tapez `/fas` et cliquez sur l'onglet **Profils**.
-2. Réglez le jeu comme vous le voulez. Tapez un nom, cochez ce que le profil enregistre et appuyez sur **Enregistrer comme profil**.
+2. Tapez un nom, cochez ce que le profil enregistre et appuyez sur **Enregistrer et activer**. La configuration à ce moment-là reste votre config normale. Réglez ensuite le jeu comme vous le voulez et appuyez sur **Mettre à jour** pour le garder dans le profil.
 3. Plus tard, choisissez le profil et appuyez sur **Changer**. **Retour à la normale** remet ce personnage exactement comme avant le premier changement.
 
 - **Ce qu'un profil peut contenir :** réglages du jeu, raccourcis, apparence du chat, position des fenêtres et son. La position des fenêtres et le son ne sont pas cochés au départ. Les réglages vidéo n'en font pas partie. Les réglages des autres addons ne sont pas touchés.
 - **Ce qui est différent** montre, réglage par réglage, ce qui change entre deux profils ou entre un profil et votre config normale. La colonne **Change pour** dit si un réglage change pour ce personnage, pour tous les personnages du compte ou pour tout le PC. Les réglages de la souris, de la caméra et du son, par exemple, sont partagés par tous les comptes du PC.
-- Un changement agit sur le personnage actuel. **Mettre à jour** enregistre la configuration actuelle du jeu dans le profil choisi.
+- Un changement agit sur le personnage actuel. **Mettre à jour** enregistre la configuration actuelle du jeu dans le profil choisi. Une question avec le nom du profil s'affiche d'abord.
 - **La synchronisation attend** sur tous les comptes de ce PC tant qu'un personnage utilise un profil. Une config d'enregistrement n'arrive donc jamais sur vos autres comptes. Elle reprend après **Retour à la normale**.
 - Si la position des fenêtres est différente, un changement se termine par un rechargement de l'interface. Une fenêtre demande d'abord.
 

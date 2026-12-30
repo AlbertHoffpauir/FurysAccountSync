@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026.12.29.06
+- **Saving a profile now switches you to it.** Type a name and press "Save and switch to it". How things were at that moment stays your normal setup. Then change what you like and press Update.
+- Update names the profile in its question, so it is clear what you save over. Saving under a name that exists already asks the same.
+- The compare list says "Normal spot" and "Moved" for a window that sits elsewhere.
+- A reload of the UI is enough.
+
 ## 2026.12.29.05
 - Fixed: with a chat addon that remembers the chat window's place, the chat window went back to its old spot after a profile switch or a copy of the window spots. A reload of the UI is enough.
 

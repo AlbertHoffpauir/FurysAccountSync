@@ -121,12 +121,12 @@ El personaje principal es el último con el que pulsaste **Tomar instantánea**.
 ¿Quieres una configuración para jugar y otra para grabar? Guarda los ajustes del juego con un nombre y cambia entre ellos. También funciona con una sola cuenta, y no hace falta una cuenta principal.
 
 1. Escribe `/fas` y haz clic en la pestaña **Perfiles**.
-2. Ajusta el juego como lo quieras. Escribe un nombre, marca lo que guarda el perfil y pulsa **Guardar como perfil**.
+2. Escribe un nombre, marca lo que guarda el perfil y pulsa **Guardar y activar**. Lo que hay en ese momento sigue siendo tu ajuste normal. Después ajusta el juego como quieras y pulsa **Actualizar** para guardarlo en el perfil.
 3. Más tarde, elige el perfil y pulsa **Cambiar**. **Volver a lo normal** deja a este personaje exactamente como estaba antes del primer cambio.
 
 - **Lo que puede guardar un perfil:** ajustes del juego, atajos, aspecto del chat, posición de ventanas y sonido. La posición de ventanas y el sonido empiezan sin marcar. Los ajustes de vídeo no forman parte. Los ajustes de otros addons no se tocan.
 - **Qué es distinto** muestra, ajuste por ajuste, en qué se diferencian dos perfiles, o un perfil y tu ajuste normal. La columna **Cambia para** dice si un ajuste cambia para este personaje, para todos los personajes de la cuenta o para todo el PC. Los ajustes de ratón, cámara y sonido, por ejemplo, los comparten todas las cuentas del PC.
-- Un cambio actúa sobre el personaje en el que estás. **Actualizar** guarda cómo está el juego ahora en el perfil elegido.
+- Un cambio actúa sobre el personaje en el que estás. **Actualizar** guarda cómo está el juego ahora en el perfil elegido. Antes pregunta, con el nombre del perfil.
 - **La sincronización espera** en todas las cuentas de este PC mientras un personaje usa un perfil. Así, una configuración para grabar nunca acaba en tus otras cuentas. Sigue después de **Volver a lo normal**.
 - Si la posición de ventanas es distinta, un cambio termina con una recarga de la interfaz. Antes pregunta una ventana emergente.
 

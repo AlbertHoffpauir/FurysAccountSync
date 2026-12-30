@@ -286,25 +286,35 @@ local function AnyPart()
     return false
 end
 
--- Saves how the game is now under a new name. Returns the name, nil when it wasn't saved.
-function AS.SaveProfile(typed)
+local function AskOver(name, yes)
+    AS.Theme.Confirm(name, zo_strformat(GetString(SI_FURYSACCOUNTSYNC_P_ASK_UPDATE), name),
+        GetString(SI_FURYSACCOUNTSYNC_P_UPDATE), yes)
+end
+
+-- Saves how the game is now under a name and switches to it: a name that exists already asks first.
+-- saved(name) is called in between, so the window can choose the new profile.
+function AS.SaveProfile(typed, saved)
     local name = zo_strtrim((typed:gsub("|", "")))
-    local why
-    if AS.busy then
-        why = SI_FURYSACCOUNTSYNC_STILL_COPYING_GIVE_IT_A_MOMENT
-    elseif name == "" then
+    local why = CantStart()
+    if name == "" then
         why = SI_FURYSACCOUNTSYNC_P_TYPE_A_NAME
-    elseif AS.FindProfile(name) or zo_strlower(name) == zo_strlower(GetString(SI_FURYSACCOUNTSYNC_P_MY_NORMAL)) then
+    elseif zo_strlower(name) == zo_strlower(GetString(SI_FURYSACCOUNTSYNC_P_MY_NORMAL)) then
         why = SI_FURYSACCOUNTSYNC_P_NAME_TAKEN
     end
     if why then
         AS.Msg(GetString(why))
-        return nil
+        return
     end
-    if not AnyPart() then return nil end
-    Keep(name)
-    AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_P_SAVED), name))
-    return name
+    if not AnyPart() then return end
+    local old = AS.FindProfile(name)
+    local function save()
+        Keep(old or name)
+        saved(old or name)
+        AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_P_SAVED), old or name))
+        AS.SwitchProfile(old or name)
+        AS.RefreshWindow()
+    end
+    if old then AskOver(old, save) else save() end
 end
 
 function AS.UpdateProfile(name)
@@ -313,7 +323,7 @@ function AS.UpdateProfile(name)
         return
     end
     if not AnyPart() then return end
-    AS.Theme.Confirm(name, GetString(SI_FURYSACCOUNTSYNC_P_ASK_UPDATE), GetString(SI_FURYSACCOUNTSYNC_P_UPDATE), function()
+    AskOver(name, function()
         Keep(name)
         AS.Msg(zo_strformat(GetString(SI_FURYSACCOUNTSYNC_P_SAVED), name))
         AS.RefreshWindow()

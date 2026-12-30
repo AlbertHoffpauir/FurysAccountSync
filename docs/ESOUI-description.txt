@@ -131,7 +131,7 @@ The game keeps keybinds, game settings and where the chat window sits separately
 The main character is the one you last pressed [B]Take snapshot[/B] on. Automatic snapshots only come from it.
 
 [B]Settings profiles[/B]
-Want one setup for playing and another for recording? Type [FONT="Courier New"][B]/fas[/B][/FONT] and click the [B]Profiles[/B] tab. Set the game up the way you want it, type a name, tick what the profile holds and press [B]Save this setup as a profile[/B]. Later, choose it and press [B]Switch[/B]. [B]Back to normal[/B] puts this character back as it was before the first switch. No main account is needed.
+Want one setup for playing and another for recording? Type [FONT="Courier New"][B]/fas[/B][/FONT] and click the [B]Profiles[/B] tab. Type a name, tick what the profile holds and press [B]Save and switch to it[/B]. Then set the game up the way you want it and press [B]Update[/B]. Later, choose it and press [B]Switch[/B]. [B]Back to normal[/B] puts this character back as it was before you saved or switched. No main account is needed.
 
 [LIST]
 [*][B]What a profile can hold:[/B] game settings, keybinds, chat look, window spots and sound. Window spots and sound start unticked. Video settings are not part of it. Other addons' settings are not touched.
