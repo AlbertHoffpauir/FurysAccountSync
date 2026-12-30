@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026.12.29.05
+- Fixed: with a chat addon that remembers the chat window's place, the chat window went back to its old spot after a profile switch or a copy of the window spots. A reload of the UI is enough.
+
 ## 2026.12.29.04
 - **New: settings profiles.** The /fas window has a second tab, Profiles. Save the game's own settings under a name, such as Recording, and switch the character you are on between them. You tick what a profile holds: game settings, keybinds, chat look, window spots and sound. "Back to normal" puts back exactly what the character had before the first switch.
 - While a profile is on, no snapshot is taken and nothing is copied on any account on this PC, so a profile never ends up on your other characters.

@@ -396,6 +396,22 @@ function AS.LayoutPlan()
     return list
 end
 
+-- A chat addon may save the running window's spot at the reload and put it back after it. So the running game
+-- gets the new spot too: these are the numbers it would save.
+local function NoteChatSpot(key, value)
+    if key ~= "Chat" then return end
+    local spots = value.containers
+    local live = KEYBOARD_CHAT_SYSTEM.primaryContainer.settings
+    if not spots or not spots[1] or not live then return end
+    for k, v in pairs(spots[1]) do live[k] = v end
+end
+
+-- Puts a part in place. A new table: the running game keeps writing to the old one until the reload.
+local function PutLayout(node, part, value)
+    node[part.key] = CopyCapped(value)
+    NoteChatSpot(part.key, value)
+end
+
 -- Returns how many parts were copied. The old ones go into the undo record.
 function AS.CopyLayout(list, undo)
     local n = 0
@@ -408,7 +424,7 @@ function AS.CopyLayout(list, undo)
                 undo.layouts[undoKey] = old
             end
             if old[part.key] == nil then old[part.key] = to[part.key] or false end
-            to[part.key] = CopyCapped(from[part.key])
+            PutLayout(to, part, from[part.key])
             RememberCopy(LayoutKey(part), from[part.key])
             n = n + 1
         end
@@ -444,7 +460,7 @@ function AS.CopyMainLayout(list)
     local n = 0
     for _, part in ipairs(list) do
         if type(from[part.key]) == "table" then
-            to[part.key] = CopyCapped(from[part.key])
+            PutLayout(to, part, from[part.key])
             RememberCopy(LayoutKey(part), from[part.key])
             n = n + 1
         end
@@ -569,6 +585,18 @@ function AS.UndoOneAddon(name)
     return n
 end
 
+local function UndoLayout(me, character, parts)
+    local to = CharacterNode(me, character)
+    if not to then return 0 end
+    local n = 0
+    for key, old in pairs(parts) do
+        to[key] = old or nil
+        if old and character == GetUnitName("player") then NoteChatSpot(key, old) end
+        n = n + 1
+    end
+    return n
+end
+
 -- Puts back the addon settings and window layout this account had before copying replaced them.
 -- Returns how many things were put back. The caller reloads the UI.
 function AS.UndoAddons()
@@ -582,13 +610,7 @@ function AS.UndoAddons()
         if RestoreItem(item, me) then n = n + 1 AS.ForgetCopies(item.name) else left[#left + 1] = item end
     end
     for character, parts in pairs(undo.layouts or {}) do
-        local to = CharacterNode(me, character)
-        if to then
-            for key, old in pairs(parts) do
-                to[key] = old ~= false and old or nil
-                n = n + 1
-            end
-        end
+        n = n + UndoLayout(me, character, parts)
     end
     if #left > 0 then
         undo.items, undo.layouts = left, {}
@@ -631,3 +653,4 @@ end
 
 local I = AS.inner
 I.LAYOUT_PARTS, I.CharacterNode, I.CopyCapped, I.WIDE = LAYOUT_PARTS, CharacterNode, CopyCapped, WIDE
+I.PutLayout = PutLayout

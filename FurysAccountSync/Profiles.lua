@@ -56,10 +56,9 @@ local function LayoutChanges(layout)
     return list
 end
 
--- A new table for each part: the running game keeps writing to the old one until the reload.
 local function WriteLayout(layout, list)
     for _, part in ipairs(list) do
-        LayoutNode(part)[part.key] = I.CopyCapped(layout[part.key])
+        I.PutLayout(LayoutNode(part), part, layout[part.key])
     end
 end
 
