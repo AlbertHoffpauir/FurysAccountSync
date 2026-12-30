@@ -23,7 +23,7 @@ Vous avez plus d'un compte sur ce PC ? Les configurer tous de la même façon pr
 Il vous faut deux petites bibliothèques. Elles sont gratuites, et l'addon ne se charge pas sans elles. Cherchez chacune dans Minion et installez-la.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 ou plus récente). Elle crée la page de paramètres.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.29.08 ou plus récente). Elle contient l'apparence, les fenêtres et les fenêtres de paramètres que partagent tous les addons de Fury.
 
 L'addon est conçu pour le clavier et la souris. Il n'est ni conçu ni testé pour le mode manette.
 
@@ -116,6 +116,20 @@ Le jeu garde les raccourcis, les réglages du jeu et l'emplacement de la fenêtr
 
 Le personnage principal est celui sur lequel vous avez appuyé en dernier sur **Prendre un instantané**. Les instantanés automatiques ne viennent que de lui.
 
+## Profils de réglages
+
+Vous voulez une config pour jouer et une autre pour enregistrer des vidéos ? Enregistrez les réglages du jeu sous un nom et passez de l'un à l'autre. Cela marche aussi avec un seul compte, et aucun compte principal n'est nécessaire.
+
+1. Tapez `/fas` et cliquez sur l'onglet **Profils**.
+2. Réglez le jeu comme vous le voulez. Tapez un nom, cochez ce que le profil enregistre et appuyez sur **Enregistrer comme profil**.
+3. Plus tard, choisissez le profil et appuyez sur **Changer**. **Retour à la normale** remet ce personnage exactement comme avant le premier changement.
+
+- **Ce qu'un profil peut contenir :** réglages du jeu, raccourcis, apparence du chat, position des fenêtres et son. La position des fenêtres et le son ne sont pas cochés au départ. Les réglages vidéo n'en font pas partie. Les réglages des autres addons ne sont pas touchés.
+- **Ce qui est différent** montre, réglage par réglage, ce qui change entre deux profils ou entre un profil et votre config normale. La colonne **Change pour** dit si un réglage change pour ce personnage, pour tous les personnages du compte ou pour tout le PC. Les réglages de la souris, de la caméra et du son, par exemple, sont partagés par tous les comptes du PC.
+- Un changement agit sur le personnage actuel. **Mettre à jour** enregistre la configuration actuelle du jeu dans le profil choisi.
+- **La synchronisation attend** sur tous les comptes de ce PC tant qu'un personnage utilise un profil. Une config d'enregistrement n'arrive donc jamais sur vos autres comptes. Elle reprend après **Retour à la normale**.
+- Si la position des fenêtres est différente, un changement se termine par un rechargement de l'interface. Une fenêtre demande d'abord.
+
 ## En cas de problème
 
 - **Annuler les copies d'addons** (réglages d'Account Sync, ou `/fas undo`) remet les réglages des addons et l'emplacement des fenêtres que ce compte avait avant sa première copie. Cela fonctionne pendant une semaine après cette première copie.
@@ -169,6 +183,8 @@ Ouvrez-les avec l'engrenage dans la fenêtre, ou Réglages > Extensions > Fury's
 - `/fas keys` sur le compte principal : donner à ce personnage les raccourcis du personnage principal
 - `/fas windows` sur le compte principal : donner à ce personnage l'emplacement de la fenêtre de chat et des compteurs du personnage principal
 - `/fas game` sur le compte principal : donner à ce personnage les réglages du jeu et l'apparence du chat du personnage principal
+- `/fas profile NOM` passer ce personnage à un profil de réglages
+- `/fas normal` quitter le profil et revenir à votre config normale
 - `/fas undo` remettre les réglages des addons et l'emplacement des fenêtres que le compte avait avant de copier
 - `/fas undo NAME` remettre les réglages d'un seul addon et le décocher
 - `/fas report` une ligne à coller dans un commentaire en cas de problème

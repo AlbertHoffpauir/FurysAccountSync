@@ -15,7 +15,7 @@ Got more than one account on this PC? Setting up each one the same way takes for
 You need two small libraries. They are free, and the addon won't load without them. In Minion, search for each one and install it.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (version 43 or newer). It makes the settings page.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.29.08 or newer). It holds the look, pop-ups and settings windows that all Fury addons share.
 
 The addon is made for keyboard and mouse. It is not built or tested for gamepad mode.
 
@@ -108,6 +108,20 @@ The game keeps keybinds, game settings and where the chat window sits separately
 
 The main character is the one you last pressed **Take snapshot** on. Automatic snapshots only come from it.
 
+## Settings profiles
+
+Want one setup for playing and another for recording? Save the game's own settings under a name and switch between them. It works with one account too, and no main account is needed.
+
+1. Type `/fas` and click the **Profiles** tab.
+2. Set the game up the way you want it. Type a name, tick what the profile holds and press **Save this setup as a profile**.
+3. Later, choose the profile and press **Switch**. **Back to normal** puts this character back exactly as it was before the first switch.
+
+- **What a profile can hold:** game settings, keybinds, chat look, window spots and sound. Window spots and sound start unticked. Video settings are not part of it. Other addons' settings are not touched.
+- **What is different** lists what differs between two profiles, or between a profile and your normal setup, setting by setting. The column **Changes for** says whether a setting changes for this character, for every character on the account or for the whole PC. Mouse, camera and sound settings are shared by every account on the PC, for example.
+- A switch works on the character you're on. **Update** saves how the game is set up now into the chosen profile.
+- **Syncing waits** on every account on this PC while a character is on a profile, so a recording setup never ends up on your other accounts. It goes on after **Back to normal**.
+- If the window spots differ, a switch ends with a UI reload. A pop-up asks first.
+
 ## If something goes wrong
 
 - **Undo addon copies** (Account Sync settings, or `/fas undo`) puts back the addon settings and window spots this account had before it first copied. It works for a week after that first copy.
@@ -161,6 +175,8 @@ Open them with the gear in the window, or Settings > Addons > Fury's Account Syn
 - `/fas keys` on the main account: give this character the main character's keybinds
 - `/fas windows` on the main account: give this character the main character's chat window and meter spots
 - `/fas game` on the main account: give this character the main character's game settings and chat look
+- `/fas profile NAME` switch this character to a settings profile
+- `/fas normal` go back from the profile to your normal setup
 - `/fas undo` put back the addon settings and window spots the account had before it copied
 - `/fas undo NAME` put back one addon's settings and untick it
 - `/fas report` one line to paste into a comment when something goes wrong

@@ -628,3 +628,6 @@ function AS.PruneUndo()
         if type(undo) ~= "table" or (undo.time or 0) < cutoff then sv.undo[account] = nil end
     end
 end
+
+local I = AS.inner
+I.LAYOUT_PARTS, I.CharacterNode, I.CopyCapped, I.WIDE = LAYOUT_PARTS, CharacterNode, CopyCapped, WIDE

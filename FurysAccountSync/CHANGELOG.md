@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026.12.29.04
+- **New: settings profiles.** The /fas window has a second tab, Profiles. Save the game's own settings under a name, such as Recording, and switch the character you are on between them. You tick what a profile holds: game settings, keybinds, chat look, window spots and sound. "Back to normal" puts back exactly what the character had before the first switch.
+- While a profile is on, no snapshot is taken and nothing is copied on any account on this PC, so a profile never ends up on your other characters.
+- The tab lists what is different between two profiles, and marks the settings the game keeps once for the whole PC.
+- New commands: /fas profile NAME and /fas normal.
+- Not in it yet: the Video page.
+- New files, so the game has to be restarted once. A reload of the UI is not enough.
+- Size: the Profiles tab and its texts are new.
+
 ## 2026.12.29.03
 - **Start here now covers one account with several characters.** Step 2 has the three switches that give every character on the main account the same game settings, keybinds, and chat and meter spots. They were only in settings, so new players missed them and had to log in again. Step 1 says the addon works for one account as well as several. Thanks to the guild member who reported it. A reload of the UI is enough.
 

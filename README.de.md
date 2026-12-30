@@ -23,7 +23,7 @@ Du hast mehr als einen Account auf diesem PC? Jeden davon gleich einzurichten da
 Du brauchst zwei kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.21.07 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.29.08 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
 
 Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet.
 
@@ -116,6 +116,20 @@ Das Spiel speichert Tastenbelegung, Spieleinstellungen und die Position des Chat
 
 Der Hauptcharakter ist der, auf dem du zuletzt **Schnappschuss erstellen** gedrückt hast. Automatische Schnappschüsse kommen nur von ihm.
 
+## Einstellungsprofile
+
+Willst du ein Setup zum Spielen und ein anderes zum Aufnehmen? Speichere die Einstellungen des Spiels unter einem Namen und wechsle zwischen ihnen. Das geht auch mit nur einem Account, und ein Hauptaccount ist nicht nötig.
+
+1. Gib `/fas` ein und klicke auf den Reiter **Profile**.
+2. Stelle das Spiel so ein, wie du es willst. Gib einen Namen ein, kreuze an, was das Profil speichert, und drücke **Als Profil speichern**.
+3. Wähle später das Profil und drücke **Wechseln**. **Zurück zu normal** stellt diesen Charakter genau so wieder her, wie er vor dem ersten Wechsel war.
+
+- **Was ein Profil speichern kann:** Spieleinstellungen, Tastenbelegung, Chat-Aussehen, Fensterpositionen und Ton. Fensterpositionen und Ton sind am Anfang nicht angekreuzt. Grafikeinstellungen gehören nicht dazu. Die Einstellungen anderer Addons bleiben unberührt.
+- **Was sich unterscheidet** zeigt Einstellung für Einstellung, worin sich zwei Profile oder ein Profil und deine normale Einstellung unterscheiden. Die Spalte **Gilt für** sagt, ob sich etwas für diesen Charakter, für alle Charaktere des Accounts oder für den ganzen PC ändert. Maus-, Kamera- und Toneinstellungen teilen sich zum Beispiel alle Accounts auf dem PC.
+- Ein Wechsel gilt für den Charakter, auf dem du gerade bist. **Aktualisieren** speichert die jetzige Einstellung des Spiels im gewählten Profil.
+- **Der Abgleich wartet** auf allen Accounts dieses PCs, solange ein Charakter ein Profil nutzt. So landet ein Aufnahme-Setup nie auf deinen anderen Accounts. Nach **Zurück zu normal** geht es weiter.
+- Unterscheiden sich die Fensterpositionen, endet ein Wechsel mit einem Neuladen der UI. Ein Pop-up fragt vorher.
+
 ## Wenn etwas schiefgeht
 
 - **Addon-Kopien rückgängig machen** (Account Sync-Einstellungen, oder `/fas undo`) stellt die Addon-Einstellungen und Fensterpositionen wieder her, die dieser Account vor seinem ersten Kopieren hatte. Das funktioniert eine Woche lang nach diesem ersten Kopieren.
@@ -169,6 +183,8 @@ Das Kopieren von Addon-Einstellungen startet aus. Sobald du es einschaltest, kop
 - `/fas keys` auf dem Hauptaccount: diesem Charakter die Tastenbelegung des Hauptcharakters geben
 - `/fas windows` auf dem Hauptaccount: diesem Charakter die Positionen von Chatfenster und Anzeigen des Hauptcharakters geben
 - `/fas game` auf dem Hauptaccount: diesem Charakter die Spieleinstellungen und das Chat-Aussehen des Hauptcharakters geben
+- `/fas profile NAME` diesen Charakter auf ein Einstellungsprofil umstellen
+- `/fas normal` vom Profil zur normalen Einstellung zurückkehren
 - `/fas undo` die Addon-Einstellungen und Fensterpositionen wiederherstellen, die der Account vor dem Kopieren hatte
 - `/fas undo NAME` die Einstellungen eines Addons wiederherstellen und es abwählen
 - `/fas report` eine Zeile zum Einfügen in einen Kommentar, wenn etwas schiefgeht

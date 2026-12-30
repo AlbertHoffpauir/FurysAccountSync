@@ -357,6 +357,16 @@ local function AddHelp(controls)
     }
 end
 
+local function AddProfiles(controls)
+    AddAll(controls, {
+        { type = "header", name = GetString(SI_FURYSACCOUNTSYNC_P_TITLE), tip = GetString(SI_FURYSACCOUNTSYNC_P_WHAT_IT_DOES),
+            state = function() return AS.ProfileHere() ~= nil end },
+        { type = "description", text = GetString(SI_FURYSACCOUNTSYNC_P_SYNC_WAITS) },
+        { type = "button", name = GetString(SI_FURYSACCOUNTSYNC_P_OPEN), tooltip = GetString(SI_FURYSACCOUNTSYNC_P_WHAT_IT_DOES),
+          func = function() AS.ShowTab("profiles") end },
+    })
+end
+
 function AS.InitSettings()
     local LAM = LibAddonMenu2
     local sv = AS.SV()
@@ -383,6 +393,7 @@ function AS.InitSettings()
     AddUndo(controls)
     AddOtherAddons(controls, sv)
     AddBuilds(controls, sv)
+    AddProfiles(controls)
     AddHelp(controls)
 
     for _, o in ipairs(AS.Theme.ChatOptions()) do controls[#controls + 1] = o end   -- Chat messages

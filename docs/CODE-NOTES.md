@@ -150,6 +150,24 @@ character's keybinds, game and addon keys alike. Only keybinds: nothing else is 
 auto: called at login. Quiet when nothing differs.
 ```
 
+## Profiles.lua, ProfileCompare.lua, ProfilesTab.lua
+
+```text
+Settings profiles
+A profile is a snapshot of the game's own settings under a name (sv.profiles), with only the ticked parts.
+sv.profilesOn[character id] = { name, normal, touched, ... }: which character is on a profile, and "normal", its setup
+from before the first switch. A second switch keeps that first "normal", so Back to normal always goes to the start.
+"touched" collects every part (keybinds, sound ...) a switch changed; Back to normal puts exactly those parts back.
+Settings the game keeps once per PC or per account are changed for the other characters too. A character that switches
+while another one is on a profile takes those shared values from the other one's "normal" (TakeSharedNormal), else a
+recording value would be saved as normal.
+While any character is on a profile all syncing waits (I.SyncWaits), on every account: snapshot, Apply and the
+copies at login would otherwise carry the profile to the other accounts or put normal back over it.
+A character that no longer exists is dropped at login (DropGoneProfiles), else syncing would wait for ever.
+Window spots only load with a UI reload: the pop-up comes first, and Cancel changes nothing at all.
+Video is left out: which video settings hold without a restart has to be measured in the game first.
+```
+
 ## Rules.lua
 
 Above `local AS = FurysAccountSync`:

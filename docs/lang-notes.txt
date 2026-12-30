@@ -461,3 +461,62 @@ SI_FURYSACCOUNTSYNC_SH7_4_2	Start here guide, plain line, or the small line unde
 SI_FURYSACCOUNTSYNC_SH7_5	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSACCOUNTSYNC_SH7_6	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
 SI_FURYSACCOUNTSYNC_SH7_7	Start here guide, plain line, or the small line under a control | wraps | plain words a child can read, short sentences
+SI_FURYSACCOUNTSYNC_P_TITLE	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_WHAT_IT_DOES	Profiles tab | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SYNC_WAITS	Profiles tab | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_OPEN	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_TAB_SYNC	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_TAB_PROFILES	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_MY_NORMAL	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_ON_NORMAL	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_ON_HERE	line under the tabs | 2 lines | <<1>> profile name
+SI_FURYSACCOUNTSYNC_P_ON_ELSEWHERE	line under the tabs, 2 lines of ~540 px | <<1>> profile, <<2>> character, <<3>> account
+SI_FURYSACCOUNTSYNC_P_BACK	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_BACK_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SWITCH	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SWITCH_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_UPDATE	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_UPDATE_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_DELETE_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_NEW_NAME	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SAVE	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SAVE_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_WHAT_IT_HOLDS	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SETTINGS	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SETTINGS_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_KEYBINDS	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_KEYBINDS_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_CHAT	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_CHAT_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_LAYOUT	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_LAYOUT_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SOUND	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SOUND_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_WHAT_IS_DIFFERENT	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_PICK_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_COMPARE_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SEARCH_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_COL_SETTING	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_COL_CHANGES_FOR	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_WHOLE_PC	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_THIS_CHARACTER	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_WHOLE_PC_TIP	hover tip | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_NONE_YET	Profiles tab | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_NOTHING_DIFFERENT	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_CHAT_FADE	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_OTHER_PLACE	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SWITCHED	Profiles tab | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_NORMAL_AGAIN	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_COMBAT_STARTED	Profiles tab | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_DIDN_T_TAKE	Profiles tab | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_NOT_IN_COMBAT	Profiles tab | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_ASK_RELOAD	Profiles tab | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_NO_SUCH	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_TICK_ONE	Profiles tab | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_TYPE_A_NAME	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_NAME_TAKEN	Profiles tab | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_SAVED	Profiles tab | short | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_ASK_UPDATE	Profiles tab | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_P_ASK_DELETE	Profiles tab | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_FAS_PROFILE_NAME	chat help line | no limit | settings profiles: the game's own settings under a name
+SI_FURYSACCOUNTSYNC_FAS_NORMAL	chat help line | no limit | settings profiles: the game's own settings under a name

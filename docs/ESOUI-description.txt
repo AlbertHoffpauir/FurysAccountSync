@@ -6,10 +6,10 @@
 
 [CENTER][IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/banner2.png[/IMG][/CENTER]
 
-[CENTER][B]Needs:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (43 or newer) &#183; [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.25.05 or newer). In Minion, search for each one.
+[CENTER][B]Needs:[/B] [URL="https://www.esoui.com/downloads/info7-LibAddonMenu.html"]LibAddonMenu-2.0[/URL] (43 or newer) &#183; [URL="https://www.esoui.com/downloads/info5161-LibFury.html"]LibFury[/URL] (2026.12.29.08 or newer). In Minion, search for each one.
 [SIZE="1"][COLOR="#B4B0D8"]Languages (follows your game client). README in each language: [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md"]English[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.de.md"]Deutsch[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.fr.md"]Fran&#231;ais[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.es.md"]Espa&#241;ol[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.ru.md"]&#1056;&#1091;&#1089;&#1089;&#1082;&#1080;&#1081;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.jp.md"]&#26085;&#26412;&#35486;[/URL] | [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.zh.md"]&#31616;&#20307;&#20013;&#25991;[/URL][/COLOR][/SIZE][/CENTER]
 
-[CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#the-start-here-guide"]Start here guide[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#what-it-can-copy"]What it can copy[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#careful-with-addon-settings"]Addon settings[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#your-main-accounts-characters"]Same on every character[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#if-something-goes-wrong"]Undo[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#the-windows-tool-optional"]Windows tool[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#commands"]Commands[/URL] [/CENTER]
+[CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#the-start-here-guide"]Start here guide[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#what-it-can-copy"]What it can copy[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#careful-with-addon-settings"]Addon settings[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#your-main-accounts-characters"]Same on every character[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#settings-profiles"]Settings profiles[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#if-something-goes-wrong"]Undo[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#the-windows-tool-optional"]Windows tool[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#commands"]Commands[/URL] [/CENTER]
 
 Got more than one account on this PC? Set up one the way you like it, and your other accounts copy it: game settings, keybinds, chat look, addon settings and where your windows sit. You pick what. Nothing changes on any account until you say so there.
 
@@ -23,6 +23,8 @@ Got more than one account on this PC? Set up one the way you like it, and your o
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/icon-eye.png[/IMG] [COLOR="#A08CFF"][B]See before you copy.[/B][/COLOR] The window lists exactly what would change. Nothing changes until you press Apply.
 
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/icon-people.png[/IMG] [COLOR="#A08CFF"][B]Same keys and settings on every character.[/B][/COLOR] The game keeps them per character. Three switches fix that, even if you have only one account.
+
+[IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/icon-eye.png[/IMG] [COLOR="#A08CFF"][B]Settings profiles.[/B][/COLOR] Save the game's own settings under a name, such as Recording, switch between them, and go back to normal with one click. Works with one account too.
 
 [IMG]https://raw.githubusercontent.com/AlbertHoffpauir/FurysAccountSync/main/docs/images/icon-shield.png[/IMG] [COLOR="#A08CFF"][B]Safe with addon settings.[/B][/COLOR] A small starter set, one addon at a time, undo for a week, undo for one addon.
 
@@ -128,6 +130,16 @@ The game keeps keybinds, game settings and where the chat window sits separately
 [/LIST]
 The main character is the one you last pressed [B]Take snapshot[/B] on. Automatic snapshots only come from it.
 
+[B]Settings profiles[/B]
+Want one setup for playing and another for recording? Type [FONT="Courier New"][B]/fas[/B][/FONT] and click the [B]Profiles[/B] tab. Set the game up the way you want it, type a name, tick what the profile holds and press [B]Save this setup as a profile[/B]. Later, choose it and press [B]Switch[/B]. [B]Back to normal[/B] puts this character back as it was before the first switch. No main account is needed.
+
+[LIST]
+[*][B]What a profile can hold:[/B] game settings, keybinds, chat look, window spots and sound. Window spots and sound start unticked. Video settings are not part of it. Other addons' settings are not touched.
+[*][B]What is different[/B] lists what differs between two profiles, or between a profile and your normal setup, and whether each setting changes for this character, the account or the whole PC.
+[*][B]Syncing waits[/B] on every account on this PC while a character is on a profile, so a recording setup never ends up on your other accounts.
+[*]If the window spots differ, a switch ends with a UI reload. A pop-up asks first.
+[/LIST]
+
 [B]It only changes what you tell it to[/B]
 Copying addon settings starts off. Once you turn it on, it copies when you press [B]Apply[/B], or by itself at login only on an account where you set [B]At login[/B] to [B]Automatic[/B] yourself. It only ever changes other addons' saved settings, never their code. The Windows tool does nothing unless you run it.
 
@@ -186,6 +198,8 @@ Without Fury's Armory Toolset, turn on [B]Character builds[/B] in Account Sync s
 [*][FONT="Courier New"][B]/fas keys[/B][/FONT] on the main account: give this character the main character's keybinds
 [*][FONT="Courier New"][B]/fas windows[/B][/FONT] on the main account: give this character the main character's chat window and meter spots
 [*][FONT="Courier New"][B]/fas game[/B][/FONT] on the main account: give this character the main character's game settings and chat look
+[*][FONT="Courier New"][B]/fas profile NAME[/B][/FONT] switch this character to a settings profile
+[*][FONT="Courier New"][B]/fas normal[/B][/FONT] go back from the profile to your normal setup
 [*][FONT="Courier New"][B]/fas undo[/B][/FONT] put back the addon settings and window spots the account had before it copied
 [*][FONT="Courier New"][B]/fas undo NAME[/B][/FONT] put back one addon's settings and untick it
 [*][FONT="Courier New"][B]/fas report[/B][/FONT] one line to paste into a comment when something goes wrong
@@ -196,13 +210,13 @@ Without Fury's Armory Toolset, turn on [B]Character builds[/B] in Account Sync s
 [B]Questions[/B]
 [SPOILER][B]Do I need more than one account?[/B] No. The three "same on all this account's characters" switches give every character on one account the same keybinds, game settings and chat window place.
 
-[B]Nothing was copied.[/B] Check that the main account has a snapshot, and that something is ticked under 3. What to copy. If another addon that syncs settings between accounts is on, turn it off: this addon copies nothing while it is on, and says so.
+[B]Nothing was copied.[/B] Check that no character is on a settings profile (the window says so), that the main account has a snapshot, and that something is ticked under 3. What to copy. If another addon that syncs settings between accounts is on, turn it off: this addon copies nothing while it is on, and says so.
 
 [B]An addon looks wrong after a copy.[/B] Use [B]Undo addon copies[/B], or undo only that addon by name. Then untick it in 4. Which addons.
 
 [B]Why did my screen reload?[/B] Addon settings and window spots only load with a UI reload. A pop-up asks first.
 
-[B]Are graphics and sound copied?[/B] No need: every account on the same PC already shares them.
+[B]Are graphics and sound copied?[/B] No need: every account on the same PC already shares them. A settings profile can hold the sound settings.
 
 [B]Does it work on gamepad?[/B] It is made for keyboard and mouse. It is not built or tested for gamepad mode.[/SPOILER]
 [B]Saved data and Fury's Command Center[/B]
