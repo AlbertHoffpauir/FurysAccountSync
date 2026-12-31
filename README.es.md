@@ -43,7 +43,7 @@ Eso es todo. Para que los cambios posteriores lleguen solos, haz clic en **Al in
 Empieza aquí es una guía corta con los interruptores reales del addon. Lo que ajustas en la guía queda ajustado de verdad. Tiene 7 pasos y lleva unos 2 minutos.
 
 - Se abre sola la primera vez que abres la ventana `/fas`.
-- **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** lleva al último paso. Haz clic en un punto para ir a cualquier paso.
+- **Atrás**, **Siguiente** y **Saltar** están abajo. **Saltar** cierra la guía para siempre, la X solo por ahora. Haz clic en un punto para ir a cualquier paso.
 - No cambia nada en ninguna cuenta hasta que tú lo digas allí. La instantánea automática lleva la etiqueta **(sugerida)** como un buen primer intento; sigue desactivada hasta que hagas clic en ella. Para empezar, solo están marcadas las cosas seguras de copiar: las páginas de ajustes del juego, los atajos y el aspecto del chat.
 - El último paso muestra qué está activado y qué no.
 - El primer paso y el último tienen un botón para el vídeo de introducción.

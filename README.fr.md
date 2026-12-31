@@ -43,7 +43,7 @@ C'est tout. Pour que les changements suivants suivent tout seuls, cliquez sur **
 Commencer ici est un petit guide avec les vrais interrupteurs de l'addon. Ce que vous réglez dans le guide est vraiment réglé. Il a 7 étapes et prend environ 2 minutes.
 
 - Il s'ouvre tout seul la première fois que vous ouvrez la fenêtre `/fas`.
-- **Retour**, **Suivant** et **Passer** sont en bas. **Passer** mène à la dernière étape. Cliquez sur un point pour aller à une étape.
+- **Retour**, **Suivant** et **Passer** sont en bas. **Passer** ferme le guide pour de bon, le X seulement pour l'instant. Cliquez sur un point pour aller à une étape.
 - Rien ne change sur aucun compte tant que vous ne l'avez pas décidé sur ce compte. L'instantané automatique est marqué **(suggéré)** comme bon premier essai ; il reste désactivé tant que vous ne cliquez pas dessus. Seuls les éléments sûrs à copier sont cochés au départ : les pages de réglages du jeu, les raccourcis et l'apparence du chat.
 - La dernière étape montre ce qui est activé et ce qui ne l'est pas.
 - La première et la dernière étape ont un bouton pour la vidéo d'introduction.

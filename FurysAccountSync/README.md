@@ -35,7 +35,7 @@ That's it. To have later changes follow by themselves, click **At login** on tha
 Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes about 2 minutes.
 
 - It opens by itself the first time you open the `/fas` window.
-- **Back**, **Next** and **Skip** are at the bottom. **Skip** goes to the last step. Click a dot to jump to any step.
+- **Back**, **Next** and **Skip** are at the bottom. **Skip** closes the guide for good, the X closes it for now. Click a dot to jump to any step.
 - Nothing changes on any account until you say so there. The automatic snapshot is tagged **(suggested)** as a good first try; it stays off until you click it. Only the safe things to copy are ticked to begin with: the game settings pages, keybinds and chat look.
 - The last step shows what is on and what is off.
 - The first and the last step have a button for the intro video.

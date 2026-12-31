@@ -49,7 +49,7 @@ Got more than one account on this PC? Set up one the way you like it, and your o
 [SPOILER]Start here is a short guide with the addon's real switches in it. What you set in the guide is really set. It has 7 steps and takes about 2 minutes.
 [LIST]
 [*]It opens by itself the first time you open the [FONT="Courier New"][B]/fas[/B][/FONT] window.
-[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] goes to the last step. Click a dot to jump to any step.
+[*][B]Back[/B], [B]Next[/B] and [B]Skip[/B] are at the bottom. [B]Skip[/B] closes the guide for good, the X closes it for now. Click a dot to jump to any step.
 [*]Nothing changes on any account until you say so there. The automatic snapshot is tagged [B](suggested)[/B] as a good first try; it stays off until you click it. Only the safe things to copy are ticked to begin with: the game settings pages, keybinds and chat look.
 [*]The last step shows what is on and what is off.
 [*]The first and the last step have a button for the intro video.
