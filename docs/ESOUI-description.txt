@@ -11,7 +11,13 @@
 
 [CENTER][COLOR="#A08CFF"][B]Full guide:[/B][/COLOR] [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#the-start-here-guide"]Start here guide[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#what-it-can-copy"]What it can copy[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#careful-with-addon-settings"]Addon settings[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#your-main-accounts-characters"]Same on every character[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#settings-profiles"]Settings profiles[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#if-something-goes-wrong"]Undo[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#the-windows-tool-optional"]Windows tool[/URL] &#183; [URL="https://github.com/AlbertHoffpauir/FurysAccountSync/blob/main/README.md#commands"]Commands[/URL] [/CENTER]
 
-Got more than one account on this PC? Set up one the way you like it, and your other accounts copy it: game settings, keybinds, chat look, addon settings and where your windows sit. You pick what. Nothing changes on any account until you say so there.
+Setting the game up the same way again and again takes forever. Account Sync does it for you. It has three jobs, and you use the ones you need:
+[LIST]
+[*][B]Several accounts on this PC.[/B] Set up one the way you like it, and your other accounts copy it: game settings, keybinds, chat look, addon settings and where your windows sit. You pick what.
+[*][B]Several characters on one account.[/B] Three switches give all your characters the same keys, settings and chat window place. This works with one account too.
+[*][B]Settings profiles.[/B] Save the game's own settings under a name, such as Recording, switch to it, and go back to normal with one click.
+[/LIST]
+Nothing changes on any account until you say so there.
 
 [CENTER][YOUTUBE]HGjhkhiogR4[/YOUTUBE]
 [SIZE="1"][URL="https://youtube.com/live/HGjhkhiogR4"]Watch it on YouTube[/URL][/SIZE][/CENTER]
@@ -228,15 +234,16 @@ With [URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[
 
 [SIZE="4"][FONT="Georgia"][COLOR="#5CC2FF"][B]More from Fury[/B][/COLOR][/FONT][/SIZE]
 [LIST]
+[*][URL="https://www.esoui.com/downloads/info5329-FurysAddonTestBench.html"]Fury's Addon Test Bench[/URL] (alpha): for addon authors and the curious: which addon throws errors, and which one costs time.
 [*][URL="https://www.esoui.com/downloads/info5236-FurysArmory.html"]Fury's Armory Toolset[/URL]: more builds than the armory has slots: unlimited variations of skills, bars, attributes, gear and champion points, loaded with a step-by-step checklist.
 [*][URL="https://www.esoui.com/downloads/info5078.html"]Fury's Character Toolset[/URL]: every character on one board: skill lines, crafting, research, daily writs, wallet and gear.
 [*][URL="https://www.esoui.com/downloads/info5131.html"]Fury's Command Center[/URL]: a small strip of live counts from all your Fury addons (applications, bank alerts, writs, bag space and more), and one window with a card for each.
-[*][URL="https://www.esoui.com/downloads/info5271-FurysDPSToolset.html"]Fury's DPS Toolset[/URL]: your light attacks, your pauses, what dropped, and what to fix, with the two sheets explained and a DPS Qualification Card.
+[*][URL="https://www.esoui.com/downloads/info5271-FurysDPSToolset.html"]Fury's DPS Toolset[/URL] (beta): for damage dealers: a rotation bar that shows your next skill, a replay of your rotation after each fight, and two sheets that say what to fix first.
 [*][URL="https://www.esoui.com/downloads/info5063.html"]Fury's Guild Toolset[/URL]: an officer's toolkit: bank alerts, member and inactivity reports, trader week totals, raffles, event sign-ups and recruiting.
-[*][URL="https://www.esoui.com/downloads/info5265.html"]Fury's Healer Toolset[/URL]: what a healer watches in a few small boxes, a death review, and a Healer Qualification Card.
+[*][URL="https://www.esoui.com/downloads/info5265.html"]Fury's Healer Toolset[/URL] (beta): for healers: group buffs at a glance, alerts for what the group needs, and a breakdown of every fight and death.
 [*][URL="https://www.esoui.com/downloads/info5099.html"]Fury's Inventory Toolset[/URL]: every item you own in one list, across all your characters, the bank and your houses, with export to Excel.
-[*][URL="https://www.esoui.com/downloads/info5115.html"]Fury's Quality of Life[/URL]: small comforts for everyday play: Select all when you deconstruct, a fishing bite alert with the right bait, a queue alert and a lock for everything you wear.
-[*][URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Fury's Tank Toolset[/URL]: for tanks: a warning when your target isn't taunted, a taunt list with timers, a meter, a page with your mitigation against the caps, and a full breakdown of every fight you can save.
+[*][URL="https://www.esoui.com/downloads/info5115.html"]Fury's Quality of Life[/URL]: one addon full of small helpers: chores done for you, alerts in time, fewer pop-ups, bars and windows of your own, and a chat with a memory.
+[*][URL="https://www.esoui.com/downloads/info5134-FurysTankTools.html"]Fury's Tank Toolset[/URL]: for tanks: a warning when your target isn't taunted, a taunt list with timers, a meter, your mitigation against the caps, and a full breakdown of every fight you save.
 [/LIST]
 All free on ESOUI and in Minion.
 
