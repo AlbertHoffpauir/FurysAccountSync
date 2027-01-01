@@ -14,7 +14,13 @@
 **设置好一个账号。其他账号照着复制。**
 <!-- /md-only -->
 
-这台电脑上有不止一个账号？把每个账号都设置成一样要花很多时间。Account Sync 替你完成。你把一个账号设置成自己喜欢的样子，其他账号就复制它：游戏设置、按键绑定、聊天外观、插件设置以及窗口的位置。复制什么由你选。在你于某个账号上同意之前，那个账号上不会有任何改变。
+一遍又一遍把游戏设置成同样的样子，实在太费时间。Account Sync 替你做这件事。它有三项工作，你用得上哪项就用哪项：
+
+- **这台电脑上的多个账号。** 把一个账号设置成你喜欢的样子。你的其他账号照着复制：游戏设置、按键绑定、聊天外观、插件设置和窗口位置。复制什么由你选。
+- **一个账号上的多个角色。** 游戏为每个角色单独保存按键、设置和聊天窗口的位置。三个开关让你所有的角色用同一套。只有一个账号时也能用。
+- **设置方案。** 把游戏自己的设置用一个名称保存下来，比如“录制”，切换到它，然后一键回到平常的设置。
+
+在任何账号上，除非你在那个账号上同意，否则什么都不会改变。
 
 **视频教程：** 在我的视频里看看一切是怎么运作的。[在 YouTube 上观看](https://youtube.com/live/HGjhkhiogR4)。
 
@@ -23,7 +29,7 @@
 你需要两个小型库。它们是免费的，没有它们插件无法加载。请在 Minion 中逐个搜索并安装。
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html)（版本 43 或更新）。它用来生成设置页面。
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.29.08 或更新）。它包含所有 Fury 插件共用的外观、弹出窗口和设置窗口。
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html)（2026.12.29.08 或更新）。里面是 Fury 所有插件共用的外观、弹窗和设置窗口。
 
 本插件为键盘和鼠标设计，没有针对手柄模式开发或测试。
 
@@ -45,8 +51,8 @@
 - 你第一次打开 `/fas` 窗口时，它会自动打开。
 - **返回**、**下一步** 和 **跳过** 在底部。**跳过** 会永久关闭指南，X 只是暂时关闭。点击圆点可以跳到任意一步。
 - 在你于某个账号上同意之前，那个账号上不会有任何改变。自动快照标有 **（建议）**，适合第一次尝试；在你点击它之前，它一直是关闭的。一开始只勾选了可以安全复制的内容：游戏设置页面、按键绑定和聊天外观。
-- 最后一步会显示哪些已开启、哪些已关闭。
-- 第一步和最后一步有介绍视频的按钮。
+- 最后一步显示什么打开了，什么没打开。
+- 第一步和最后一步各有一个介绍视频的按钮。
 - 想再看一次？点击窗口标题栏中的 **从这里开始**，或输入 `/fas start`。
 
 7 个步骤：
@@ -66,8 +72,8 @@
 - 在主账号上，窗口会告诉你自上次快照以来是否有变化，这样你就知道什么时候该创建新快照。或者开启 **自动创建快照**，就不用再管了。每次你退出登录、重新加载界面或切换区域时，它都会创建一个新快照。
 - 在主账号上，窗口还会列出你的其他账号，以及它们是否已有最新快照。
 - 游戏 **按角色** 保存设置、按键绑定和聊天颜色。所以每个角色复制一次。选择 **自动** 时，每个角色在新快照之后第一次登录时会自动完成复制。
-- 复制之后，窗口会列出复制了哪些内容，以及游戏没有接受的内容。
-- 在其他账号上，窗口会准确列出 **应用** 会在你当前角色上更改的内容。**显示更改** 会重新算出这份列表。先查看，再复制。
+- 游戏**按角色**保存设置、按键绑定和聊天颜色。所以每个角色各复制一次。选择**自动**后，每个角色在新快照之后第一次登录时会自动完成。
+- 复制之后，窗口会列出复制了什么，以及游戏没有接受的内容。
 - 隐身模式开启时（所有 Fury 插件共用的一个开关，在 Fury's Command Center 里），你选择隐藏的账号在窗口中显示为“已隐藏”。
 
 **登录时**（在你的每个其他账号上）：
@@ -184,7 +190,7 @@
 - `/fas keys` 在主账号上：让此角色使用主角色的按键绑定
 - `/fas windows` 在主账号上：让此角色使用主角色的聊天窗口和显示条位置
 - `/fas game` 在主账号上：让此角色使用主角色的游戏设置和聊天外观
-- `/fas profile 名称` 把此角色切换到某个设置方案
+- `/fas profile NAME` 把这个角色切换到一个设置方案
 - `/fas normal` 从方案恢复到正常设置
 - `/fas undo` 把插件设置和窗口位置恢复为此账号复制之前的样子
 - `/fas undo NAME` 恢复一个插件的设置并取消勾选它
@@ -204,15 +210,24 @@
 
 ## Fury 的更多插件
 
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)：比军械库槽位更多的配装：技能、技能栏、属性、装备和勇士点数的变体不限数量，并按分步清单加载。
-- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html)：所有角色在一张面板上：技能线、制作、研究、每日委托、钱包和装备。
-- [Fury's Command Center](https://www.esoui.com/downloads/info5131.html)：一条小小的图标条，实时显示你所有 Fury 插件的计数（申请、银行警报、委托、背包空间等），外加一个为每个插件各配一张卡片的窗口。
-- [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html)：公会干部的工具箱：银行警报、成员和不活跃报告、商人周合计、抽奖、活动报名和招募。
-- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html)：你拥有的每件物品都在一个列表中，涵盖所有角色、银行和你的住宅，并可导出到 Excel。
-- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html)：日常游戏的小便利：分解时“全选”、提示正确鱼饵的钓鱼咬钩提醒、排队提醒，以及锁定你穿戴的所有物品。
-- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)：为坦克准备：目标未被嘲讽时的警告、带计时器的嘲讽列表、计量表、一页显示你的减伤与上限的对比，以及可保存的每场战斗完整分析。
+- [Fury's Addon Test Bench](https://www.esoui.com/downloads/info5329-FurysAddonTestBench.html)（Alpha）：给插件作者和好奇的人：哪个插件在报错，哪个在耗时间。
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html)：比军械库栏位更多的配置：技能、技能栏、属性、装备和勇士点数的方案数量不限，按一步一步的清单载入。
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html)：所有角色在一个面板上：技能线、制造、研究、每日委托、钱包和装备。
+- [Fury's Command Center](https://www.esoui.com/downloads/info5131.html)：一条小小的实时计数条，汇总你所有的 Fury 插件（申请、银行警报、委托、背包空间等），还有一个窗口，每个插件一张卡片。
+- [Fury's DPS Toolset](https://www.esoui.com/downloads/info5271-FurysDPSToolset.html)（Beta）：给 DPS：显示下一个技能的循环条、每场战斗后的循环回放，以及告诉你先改什么的两张表。
+- [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html)：公会官员的工具箱：银行警报、成员和不活跃报告、商人每周总数、抽奖、活动报名和招募。
+- [Fury's Healer Toolset](https://www.esoui.com/downloads/info5265.html)（Beta）：给治疗：一眼看清队伍增益、队伍需要什么的警报，以及每场战斗和每次死亡的分析。
+- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html)：你拥有的每件物品都在一个列表里，涵盖所有角色、银行和房屋，并可导出到 Excel。
+- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html)：一个装满小帮手的插件：替你做的杂事、及时的警报、更少的确认窗口、自己的条和窗口，以及有记忆的聊天。
+- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html)：给坦克：目标没被嘲讽时的警告、带计时的嘲讽列表、仪表、你的减伤与上限的对比，以及你保存的每场战斗的完整分析。
 
 全部在 ESOUI 和 Minion 上免费提供。
+
+<!-- md-only -->
+## 下载
+
+- 插件：[ESOUI](https://www.esoui.com/downloads/info5106.html) 或 Minion。
+- Windows 工具：[FurysAccountSync-WindowsTool-0.2.12.zip](https://github.com/AlbertHoffpauir/FurysAccountSync/raw/main/downloads/FurysAccountSync-WindowsTool-0.2.12.zip)。把它解压到游戏 AddOns 文件夹之外的任意位置，然后双击 **Fury's Account Sync.cmd**。
 
 ## 许可证
 
