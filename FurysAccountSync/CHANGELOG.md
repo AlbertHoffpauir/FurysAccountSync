@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027.01.01.01
+- **New switch: copy Guild Toolset's "Guilds to get alerts from", or keep it per account.** It is under 3. What to copy and starts turned off: each account keeps its own ticks, the same for all its characters, as it has been since 2026.12.27.03. Turned on, your other accounts get your main's list. Undo puts an account's own list back.
+- If an older version replaced the list on one of your accounts, tick the guilds there once more; they stay now.
+- A reload of the UI is enough.
+
 ## 2026.12.30.01
 - **Window spots in a profile now include the chat windows and Loot History of Fury's Quality of Life.** They move at once, without a reload. That addon keeps one spot for the whole PC, so they move for every account until you go back to normal. Needs Fury's Quality of Life 2026.12.30.02.
 - A reload of the UI is enough.

@@ -414,7 +414,9 @@ SI_FURYSACCOUNTSYNC_ADD_FROM_TEXT = "Add from text",
 
 -- Small words used inside other lines
 SI_FURYSACCOUNTSYNC_NEVER = "never",
-SI_FURYSACCOUNTSYNC_GUILD_TOOLSET_COPY_TIP = "Fury's Guild Toolset: its settings are copied. Each account keeps its own guild records (history, raffles, applications, bank alerts), its own list of guilds to get alerts from, the Guild rules of guilds your main isn't in, its own choice of whether a report opens at login, and its own choice for what acts by itself: auto-demote, raffle confirmation mails sent automatically, welcome mails sent without a click.",
+SI_FURYSACCOUNTSYNC_GUILD_TOOLSET_COPY_TIP = "Fury's Guild Toolset: its settings are copied. Each account keeps its own guild records (history, raffles, applications, bank alerts), its own list of guilds to get alerts from (unless you turn on copying it under What to copy), the Guild rules of guilds your main isn't in, its own choice of whether a report opens at login, and its own choice for what acts by itself: auto-demote, raffle confirmation mails sent automatically, welcome mails sent without a click.",
+SI_FURYSACCOUNTSYNC_GUILD_LIST = "Guild Toolset: copy \"Guilds to get alerts from\"",
+SI_FURYSACCOUNTSYNC_GUILD_LIST_TIP = "Off: each account keeps its own ticks in Fury's Guild Toolset settings > Guilds to get alerts from, the same for all characters on that account. On: your other accounts get your main's list with the next copy, in place of their own. Your main isn't in every guild of theirs, so look at the list there afterwards. Undo puts an account's own list back. Needs Addon settings above, and FuryGMT_SV ticked under Which addons. Starts turned off.",
 SI_FURYSACCOUNTSYNC_G_SNAP_STATUS = "Snapshot: <<1>>.",
 SI_FURYSACCOUNTSYNC_G_SNAP_TIP = "Saves the main account's setup as it is right now, from the character you're on. That character becomes the main character. Greyed out unless you're on the main account.",
 SI_FURYSACCOUNTSYNC_G_CAREFUL_TIP = "The settings of the ticked addons that are turned on for this account. Their stats, logs and collected data stay as this account has them. Ends with a UI reload.",

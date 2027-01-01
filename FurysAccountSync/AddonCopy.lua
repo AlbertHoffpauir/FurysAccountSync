@@ -315,12 +315,19 @@ local function CopyHarvest(e, undo, known, main, me)
     return 1
 end
 
+-- Notes this account's own guild list in its undo item before the main's replaces it the first time.
+local function KeepGuildList(item, old)
+    if not AS.CopiesGuildList(item.name) or item.guildList then return end
+    item.guildList = {}
+    for _, key in ipairs(AS.GUILD_LIST) do item.guildList[key] = CopyCapped(old[key]) end
+end
+
 function AS.CopyAddons(list, undo)
     local sv = AS.SV()
     local main, me = sv.main, GetDisplayName()
     local copied = 0
     local have = {}
-    for _, item in ipairs(undo.items) do have[item.name .. "/" .. tostring(item.profile)] = true end
+    for _, item in ipairs(undo.items) do have[item.name .. "/" .. tostring(item.profile)] = item end
     for _, e in ipairs(list) do
         local root = _G[e.name]
         local profile = type(root) == "table" and root[e.profile]
@@ -343,14 +350,18 @@ function AS.CopyAddons(list, undo)
             local new = Merge(mainWide, hadOld and old or nil, keep) or {}
             -- for undo: this account's settings without the kept parts
             local stash = false
-            if hadOld then stash = Merge(old, nil, keep) or {} end
+            local _, undoKeep = AS.CopyRule(e.name, true)
+            if hadOld then stash = Merge(old, nil, undoKeep) or {} end
             -- A new table, not a change to the old one: the running addon keeps writing to the old
             -- one until the reload, and that must not land on top of the copy.
             mine[WIDE] = new
             RememberCopy(AddonKey(e.name, e.profile), mainWide, keep)
-            if not have[e.name .. "/" .. tostring(e.profile)] then
-                undo.items[#undo.items + 1] = { name = e.name, profile = e.profile, old = stash, madeNode = madeNode or nil }
+            local item = have[e.name .. "/" .. tostring(e.profile)]
+            if not item then
+                item = { name = e.name, profile = e.profile, old = stash, madeNode = madeNode or nil }
+                undo.items[#undo.items + 1] = item
             end
+            if hadOld then KeepGuildList(item, old) end
             copied = copied + 1
         end
     end
@@ -526,12 +537,15 @@ local function RestoreItem(item, me)
     local profile = type(root) == "table" and root[item.profile]
     local mine = type(profile) == "table" and profile[me]
     if type(mine) ~= "table" then return false end
-    local _, keep = AS.CopyRule(item.name)
+    local _, keep = AS.CopyRule(item.name, true)
     local current = mine[WIDE]
     local old = type(item.old) == "table" and item.old or nil
     -- the kept parts (stats, logs) never left, so they stay as they are now
     local restored = Merge(old, type(current) == "table" and current or nil, keep)
     if old and not restored then restored = {} end
+    if restored and item.guildList then
+        for _, key in ipairs(AS.GUILD_LIST) do restored[key] = item.guildList[key] end
+    end
     mine[WIDE] = restored
     if item.madeNode and next(mine) == nil then profile[me] = nil end
     return true

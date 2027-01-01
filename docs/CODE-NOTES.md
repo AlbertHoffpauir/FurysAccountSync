@@ -202,6 +202,9 @@ sent without a click, welcome mails sent without a click. Each account turns tho
 The list of guilds with alerts and the two "open the report at login" switches stay too: accounts
 are in different guilds, and on older installs a guild that is not on the list counts as on.
 The Guild rules of a guild the main is not in stay as well ("+" in the keep list).
+Since 2027.01.01.01 sv.what.guildList (off) copies the guild list too: AS.CopyRule then leaves
+AS.GUILD_LIST out of the keep tree. Undo always treats the list as kept and puts it back from
+item.guildList, noted before the first copy that replaced it, so the switch can change in between.
 ```
 
 Above `if key ~= nil and rawget(_G, key) == nil then key = nil end`:

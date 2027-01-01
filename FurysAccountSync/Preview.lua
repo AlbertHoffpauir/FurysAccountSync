@@ -139,6 +139,7 @@ function AS.ReportLine()
     if what.keybinds then copies[#copies + 1] = "keybinds" end
     if what.chat then copies[#copies + 1] = "chat" end
     if what.addons then copies[#copies + 1] = "addons" end
+    if what.guildList then copies[#copies + 1] = "guild list" end
     if what.layout then copies[#copies + 1] = "layout" end
     local ticked = {}
     for _, name in ipairs(AS.SortedCopiedNames()) do

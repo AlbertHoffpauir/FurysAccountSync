@@ -23,6 +23,7 @@ local function Defaults()
             keybinds = true,
             chat     = true,
             addons   = false,   -- settings of the addons listed in Rules.lua (ends with a UI reload)
+            guildList = false,  -- Guild Toolset's "Guilds to get alerts from" (off: each account keeps its own)
             layout   = false,   -- base game chat window, meters, quest tracker and HUD positions (ends with a UI reload)
             panels   = { gameplay = true, camera = true, interface = true, nameplates = true,
                          social = true, combat = true, accessibility = true },

@@ -174,6 +174,13 @@ local function AddWhatToCopy(controls, sv)
         setFunc = function(v) sv.what.addons = v; AS.RefreshWindow() end,
     }
     controls[#controls + 1] = {
+        type = "checkbox", name = GetString(SI_FURYSACCOUNTSYNC_GUILD_LIST),
+        tooltip = GetString(SI_FURYSACCOUNTSYNC_GUILD_LIST_TIP),
+        disabled = function() return not sv.what.addons or not AS.IsPicked("FuryGMT_SV") end,
+        getFunc = function() return sv.what.guildList end,
+        setFunc = function(v) sv.what.guildList = v; AS.RefreshWindow() end,
+    }
+    controls[#controls + 1] = {
         type = "checkbox", name = GetString(SI_FURYSACCOUNTSYNC_CHAT_WINDOW_METERS_QUEST_TRACKER_AND),
         tooltip = GetString(SI_FURYSACCOUNTSYNC_WHERE_THE_BASE_GAME_S_CHAT),
         getFunc = function() return sv.what.layout end,
