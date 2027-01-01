@@ -14,7 +14,13 @@
 **Richte einen Account ein. Deine anderen kopieren ihn.**
 <!-- /md-only -->
 
-Du hast mehr als einen Account auf diesem PC? Jeden davon gleich einzurichten dauert ewig. Account Sync erledigt das für dich. Du richtest einen Account so ein, wie du ihn magst. Deine anderen Accounts kopieren ihn: Spieleinstellungen, Tastenbelegung, Chat-Aussehen, Addon-Einstellungen und wo deine Fenster sitzen. Du wählst aus, was. Auf keinem Account ändert sich etwas, bis du es dort sagst.
+Das Spiel immer wieder gleich einzurichten dauert ewig. Account Sync macht das für dich. Es hat drei Aufgaben, und du nutzt die, die du brauchst:
+
+- **Mehrere Accounts auf diesem PC.** Richte einen Account so ein, wie du ihn magst. Deine anderen Accounts kopieren ihn: Spieleinstellungen, Tastenbelegung, Chat-Aussehen, Addon-Einstellungen und wo deine Fenster sitzen. Du wählst, was.
+- **Mehrere Charaktere auf einem Account.** Das Spiel speichert Tasten, Einstellungen und den Platz des Chatfensters für jeden Charakter einzeln. Drei Schalter geben all deinen Charakteren dieselben. Das geht auch mit nur einem Account.
+- **Einstellungsprofile.** Speichere die Einstellungen des Spiels unter einem Namen, etwa Aufnahme, wechsle dorthin und mit einem Klick wieder zurück zu normal.
+
+Auf keinem Account ändert sich etwas, bis du es dort sagst.
 
 **Video-Anleitung:** Sieh in meinem Video, wie alles funktioniert. [Auf YouTube ansehen](https://youtube.com/live/HGjhkhiogR4) (Englisch).
 
@@ -23,7 +29,7 @@ Du hast mehr als einen Account auf diesem PC? Jeden davon gleich einzurichten da
 Du brauchst zwei kleine Bibliotheken. Sie sind kostenlos, und ohne sie lädt das Addon nicht. Suche in Minion nach jeder einzelnen und installiere sie.
 
 - [LibAddonMenu-2.0](https://www.esoui.com/downloads/info7-LibAddonMenu.html) (Version 43 oder neuer). Sie erstellt die Einstellungsseite.
-- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.29.08 oder neuer). Sie enthält den Look, die Pop-ups und Einstellungsfenster, die alle Fury-Addons teilen.
+- [LibFury](https://www.esoui.com/downloads/info5161-LibFury.html) (2026.12.29.08 oder neuer). Sie enthält das Aussehen, die Pop-ups und die Einstellungsfenster, die alle Fury-Addons teilen.
 
 Das Addon ist für Tastatur und Maus gemacht. Für den Gamepad-Modus ist es weder gebaut noch getestet.
 
@@ -66,8 +72,8 @@ Jeder Account auf demselben PC teilt die Speicherdatei dieses Addons. Dein Haupt
 - Auf dem Hauptaccount sagt dir das Fenster, wenn sich seit dem letzten Schnappschuss etwas geändert hat, damit du weißt, wann du einen neuen erstellen solltest. Oder schalte **Schnappschuss automatisch erstellen** ein und vergiss es. Es erstellt jedes Mal einen frischen, wenn du dich ausloggst, neu lädst oder die Zone wechselst.
 - Auf dem Hauptaccount listet das Fenster außerdem deine anderen Accounts auf und ob sie den neuesten Schnappschuss haben.
 - Das Spiel speichert Einstellungen, Tastenbelegung und Chatfarben **pro Charakter**. Deshalb kopiert jeder Charakter einmal. Mit **Automatisch** passiert das von selbst, wenn sich jeder Charakter nach einem neuen Schnappschuss zum ersten Mal einloggt.
-- Nach dem Kopieren listet das Fenster auf, was kopiert wurde, und alles, was das Spiel nicht angenommen hat.
-- Auf einem anderen Account listet das Fenster genau auf, was **Anwenden** auf dem Charakter ändern würde, auf dem du bist. **Änderungen zeigen** berechnet diese Liste neu. Erst ansehen, dann kopieren.
+- Das Spiel speichert Einstellungen, Tastenbelegung und Chatfarben **pro Charakter**. Also kopiert jeder Charakter einmal. Mit **Automatisch** passiert das von selbst, wenn sich ein Charakter nach einem neuen Schnappschuss zum ersten Mal einloggt.
+- Nach dem Kopieren listet das Fenster, was kopiert wurde, und alles, was das Spiel nicht angenommen hat.
 - Ist der Tarnmodus an (ein Schalter für alle Fury-Addons, in Fury's Command Center), steht bei Accounts, die du verbergen willst, im Fenster „Verborgen“.
 
 **Beim Login** (auf jedem deiner anderen Accounts):
@@ -184,7 +190,7 @@ Das Kopieren von Addon-Einstellungen startet aus. Sobald du es einschaltest, kop
 - `/fas keys` auf dem Hauptaccount: diesem Charakter die Tastenbelegung des Hauptcharakters geben
 - `/fas windows` auf dem Hauptaccount: diesem Charakter die Positionen von Chatfenster und Anzeigen des Hauptcharakters geben
 - `/fas game` auf dem Hauptaccount: diesem Charakter die Spieleinstellungen und das Chat-Aussehen des Hauptcharakters geben
-- `/fas profile NAME` diesen Charakter auf ein Einstellungsprofil umstellen
+- `/fas profile NAME` wechselt diesen Charakter zu einem Einstellungsprofil
 - `/fas normal` vom Profil zur normalen Einstellung zurückkehren
 - `/fas undo` die Addon-Einstellungen und Fensterpositionen wiederherstellen, die der Account vor dem Kopieren hatte
 - `/fas undo NAME` die Einstellungen eines Addons wiederherstellen und es abwählen
@@ -204,15 +210,24 @@ Ist [Fury's Command Center](https://www.esoui.com/downloads/info5131.html) insta
 
 ## Mehr von Fury
 
-- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): Mehr Zusammenstellungen, als das Arsenal Plätze hat: unbegrenzt viele Varianten von Fertigkeiten, Leisten, Attributen, Ausrüstung und Championpunkten, geladen mit einer Schritt-für-Schritt-Checkliste.
-- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): Jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Analyse, tägliche Schriebe, Geldbörse und Ausrüstung.
-- [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): eine kleine Leiste mit Live-Zählern aus all deinen Fury-Addons (Bewerbungen, Bankwarnungen, Schriebe, Inventarplatz und mehr) und ein Fenster mit einer Karte für jedes.
-- [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): Ein Werkzeugkasten für Offiziere: Bankwarnungen, Mitglieder- und Inaktivitätsberichte, Händler-Wochensummen, Verlosungen, Event-Anmeldungen und Anwerbung.
-- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html): Jeder Gegenstand, den du besitzt, in einer Liste, über alle Charaktere, die Bank und deine Häuser, mit Export nach Excel.
-- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): Kleine Annehmlichkeiten für jeden Tag: Alles auswählen beim Verwerten, ein Anbiss-Alarm beim Angeln mit dem richtigen Köder, ein Warteschlangen-Alarm und eine Sperre für alles, was du trägst.
-- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): Für Tanks: eine Warnung, wenn dein Ziel nicht verspottet ist, eine Spott-Liste mit Timern, ein Messgerät, eine Seite mit deiner Schadensminderung gegen die Obergrenzen und eine vollständige Auswertung jedes Kampfes, die du speichern kannst.
+- [Fury's Addon Test Bench](https://www.esoui.com/downloads/info5329-FurysAddonTestBench.html) (Alpha): für Addon-Autoren und Neugierige: welches Addon Fehler wirft und welches Zeit kostet.
+- [Fury's Armory Toolset](https://www.esoui.com/downloads/info5236-FurysArmory.html): mehr Builds, als die Waffenkammer Plätze hat: unbegrenzt viele Variationen von Fähigkeiten, Leisten, Attributen, Ausrüstung und Championpunkten, geladen mit einer Schritt-für-Schritt-Checkliste.
+- [Fury's Character Toolset](https://www.esoui.com/downloads/info5078.html): jeder Charakter auf einer Tafel: Fertigkeitslinien, Handwerk, Forschung, tägliche Schriebe, Geldbeutel und Ausrüstung.
+- [Fury's Command Center](https://www.esoui.com/downloads/info5131.html): eine kleine Leiste mit Live-Zahlen aus all deinen Fury-Addons (Bewerbungen, Bankalarme, Schriebe, Taschenplatz und mehr) und ein Fenster mit einer Karte für jedes.
+- [Fury's DPS Toolset](https://www.esoui.com/downloads/info5271-FurysDPSToolset.html) (Beta): für Schadensausteiler: eine Rotationsleiste, die deine nächste Fähigkeit zeigt, eine Wiedergabe deiner Rotation nach jedem Kampf und zwei Blätter, die sagen, was zuerst zu verbessern ist.
+- [Fury's Guild Toolset](https://www.esoui.com/downloads/info5063.html): ein Werkzeugkasten für Offiziere: Bankalarme, Mitglieder- und Inaktivitätsberichte, Wochensummen des Händlers, Verlosungen, Event-Anmeldungen und Anwerbung.
+- [Fury's Healer Toolset](https://www.esoui.com/downloads/info5265.html) (Beta): für Heiler: Gruppenbuffs auf einen Blick, Alarme für das, was die Gruppe braucht, und eine Auswertung jedes Kampfes und jedes Todes.
+- [Fury's Inventory Toolset](https://www.esoui.com/downloads/info5099.html): jeder Gegenstand, den du besitzt, in einer Liste, über alle deine Charaktere, die Bank und deine Häuser, mit Export nach Excel.
+- [Fury's Quality of Life](https://www.esoui.com/downloads/info5115.html): ein Addon voller kleiner Helfer: Arbeiten, die dir abgenommen werden, Alarme zur rechten Zeit, weniger Pop-ups, eigene Leisten und Fenster und ein Chat mit Gedächtnis.
+- [Fury's Tank Toolset](https://www.esoui.com/downloads/info5134-FurysTankTools.html): für Tanks: eine Warnung, wenn dein Ziel nicht verspottet ist, eine Spottliste mit Timern, eine Anzeige, deine Schadensminderung gegenüber den Obergrenzen und eine vollständige Auswertung jedes gespeicherten Kampfes.
 
 Alle kostenlos auf ESOUI und in Minion.
+
+<!-- md-only -->
+## Downloads
+
+- Das Addon: [ESOUI](https://www.esoui.com/downloads/info5106.html) oder Minion.
+- Das Windows-Tool: [FurysAccountSync-WindowsTool-0.2.12.zip](https://github.com/AlbertHoffpauir/FurysAccountSync/raw/main/downloads/FurysAccountSync-WindowsTool-0.2.12.zip). Entpacke es irgendwo außerhalb des AddOns-Ordners des Spiels und doppelklicke **Fury's Account Sync.cmd**.
 
 ## Lizenz
 
