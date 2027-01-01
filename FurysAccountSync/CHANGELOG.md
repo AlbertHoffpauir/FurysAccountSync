@@ -1,5 +1,9 @@
 # Changelog
 
+## 2027.01.01.02
+- Start here, last step: "One more thing to explore" now tells you about settings profiles and where to find them. It named the three switches that step 2 already shows.
+- A reload of the UI is enough.
+
 ## 2027.01.01.01
 - **New switch: copy Guild Toolset's "Guilds to get alerts from", or keep it per account.** It is under 3. What to copy and starts turned off: each account keeps its own ticks, the same for all its characters, as it has been since 2026.12.27.03. Turned on, your other accounts get your main's list. Undo puts an account's own list back.
 - If an older version replaced the list on one of your accounts, tick the guilds there once more; they stay now.
