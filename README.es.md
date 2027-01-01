@@ -8,8 +8,6 @@
 
 *Traducción automática del README en inglés. Si hay diferencias, vale el original en inglés. El addon muestra sus textos en el idioma de tu cliente del juego.*
 
-**Sobre la IA:** el código de este addon se escribió con la ayuda de un asistente de programación con IA (Claude de Anthropic), a partir de mis diseños e instrucciones. Pruebo cada versión en el juego con mis propias cuentas antes de publicarla, y la mantengo. Por favor, informa de cualquier problema en los comentarios.
-
 <!-- md-only -->
 **Configura una cuenta. Las demás la copian.**
 <!-- /md-only -->

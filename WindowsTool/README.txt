@@ -1,10 +1,6 @@
 Fury's Account Sync - Windows tool
 ==================================
 
-AI disclosure: This tool's code was written with the assistance of an AI coding assistant (Claude by
-Anthropic), working from my designs and instructions. I test every release on my own accounts before it
-goes up, and I maintain it. Please report any problem in the comments on ESOUI or on GitHub.
-
 WARNING
 -------
 Copying addon settings can break an addon. Some addons keep things that belong to one account or one

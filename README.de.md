@@ -8,8 +8,6 @@
 
 *Maschinelle Übersetzung des englischen README. Bei Abweichungen gilt das englische Original. Das Addon zeigt seine Texte in der Sprache deines Spielclients.*
 
-**KI-Hinweis:** Der Code dieses Addons wurde mit Hilfe eines KI-Programmierassistenten (Claude von Anthropic) nach meinen Entwürfen und Anweisungen geschrieben. Ich teste jede Version im Spiel mit meinen eigenen Accounts, bevor sie erscheint, und ich pflege sie. Bitte melde jedes Problem in den Kommentaren.
-
 <!-- md-only -->
 **Richte einen Account ein. Deine anderen kopieren ihn.**
 <!-- /md-only -->

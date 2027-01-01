@@ -6,8 +6,6 @@
 
 **Website:** guides, videos and what's new. [toolset.furyous.me](https://toolset.furyous.me/addons/accountsync.html)
 
-**AI disclosure:** This addon's code was written with the assistance of AI, working from my designs and direction. I test every release in game on my own accounts before it goes up, and I maintain it.
-
 <!-- md-only -->
 **Set up one account. Your others copy it.**
 <!-- /md-only -->
